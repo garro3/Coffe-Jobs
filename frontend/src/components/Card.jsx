@@ -5,7 +5,7 @@ const description = "Rejoignez notre équipe en tant que développeur React pour
 // Sélection aléatoire d'une description
 
 return (
-    <div className="bg-white rounded-xl shadow-md border-1 border-zinc-200 p-6 m-4">
+    <div className="bg-white rounded-xl shadow-md border-1 border-zinc-200 p-6 mb-4">
         <h2 className="text-xl">Titre</h2>
         <h3 className="text-zinc-600">Nom de la boite</h3>
         <p>{description}</p>
