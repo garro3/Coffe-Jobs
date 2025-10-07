@@ -1,8 +1,11 @@
+import { useState } from 'react';
 import Navbar from "./components/Navbar"
 import Card from "./components/Card"
 import BigCard from "./components/BigCard"
 import Searchbar from "./components/Searchbar"
 function App() {
+  // État pour contrôler l'affichage de la BigCard
+  const [showBigCard, setShowBigCard] = useState(false);
 
   return (
     <>
@@ -14,13 +17,17 @@ function App() {
         <div className="p-4 mx-[8%] mt-6">
           <div className="grid grid-cols-3 gap-4">
             <div className="col-span-1 flex flex-col">
-              <Card />
-              <Card />
-              <Card />
+              <Card onShowBigCard={() => setShowBigCard(true)} />
+              <Card onShowBigCard={() => setShowBigCard(true)} />
+              <Card onShowBigCard={() => setShowBigCard(true)} />
 
             </div>
             <div className="col-span-2">
-              <BigCard />
+              {showBigCard ? <BigCard /> : (
+                <div className="border rounded-lg border-zinc-200 p-4 flex items-center justify-center h-64">
+                  <p className="text-zinc-500 text-lg">Cliquez sur "Learn more" pour voir les détails</p>
+                </div>
+              )}
             </div>
           </div>
 

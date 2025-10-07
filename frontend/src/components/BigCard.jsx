@@ -1,4 +1,6 @@
 const BigCard = () => {
+
+    
     return (
         <div>
             <div className="border rounded-lg border-zinc-200 p-4">
