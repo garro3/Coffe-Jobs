@@ -10,7 +10,7 @@ return (
         <h3 className="text-zinc-600">Nom de la boite</h3>
         <p>{description}</p>
         <div className='flex justify-end'>
-            <button className="bg-purple-500 text-white px-4 py-2 rounded-xl ">
+            <button className="bg-purple-500 text-white px-4 py-2 rounded-xl font-bold mt-4">
                 Learn more
             </button>
         </div>
