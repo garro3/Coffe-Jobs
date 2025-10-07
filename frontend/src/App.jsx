@@ -1,6 +1,7 @@
 import Navbar from "./components/Navbar"
 import Card from "./components/Card"
 import BigCard from "./components/BigCard"
+import Searchbar from "./components/Searchbar"
 function App() {
 
   return (
@@ -9,7 +10,8 @@ function App() {
       <div>
 
         <Navbar />
-        <div className="p-4 mx-[8%]">
+        <Searchbar />
+        <div className="p-4 mx-[8%] mt-6">
           <div className="grid grid-cols-3 gap-4">
             <div className="col-span-1 flex flex-col">
               <Card />
