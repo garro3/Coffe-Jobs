@@ -12,7 +12,5 @@ router.get("/:id", users.findOne);
 router.put("/:id", users.update);
 // supprimer un user par son id
 router.delete("/:id", users.delete);
-// supprimer tous les users
-router.delete("/", users.deleteAll);
 
 module.exports = router;

@@ -13,7 +13,5 @@ router.get("/:id", jobs.findOne);
 router.put("/:id", jobs.update);
 // supprimer un job par son id
 router.delete("/:id", jobs.delete);
-// supprimer tous les jobs
-router.delete("/", jobs.deleteAll);
 
 module.exports = router;

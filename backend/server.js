@@ -24,6 +24,15 @@ app.get('/', (req, res) => {
 const jobsRoutes = require('./app/routes/jobs.routes.js')
 app.use("/api/jobs", jobsRoutes)
 
+const usersRoutes = require('./app/routes/users.routes.js')
+app.use("/api/users", usersRoutes)
+
+const companiesRoutes = require('./app/routes/compagnies.routes.js')
+app.use("/api/compagnies", companiesRoutes)
+
+const applicationsRoutes = require('./app/routes/applications.routes.js')
+app.use("/api/applications", applicationsRoutes)
+
 app.listen(port, () => {
     console.log(`Listening on port: ${port}`)
 })

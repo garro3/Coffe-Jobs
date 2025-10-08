@@ -12,7 +12,5 @@ router.get("/:id", applications.findOne);
 router.put("/:id", applications.update);
 // supprimer une application par son id
 router.delete("/:id", applications.delete);
-// supprimer tous les applications
-router.delete("/", applications.deleteAll);
 
 module.exports = router;
