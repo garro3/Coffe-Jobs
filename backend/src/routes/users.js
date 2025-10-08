@@ -1,1 +1,0 @@
-// pour les infos sur les personnes (admin, recruteur ect...)
