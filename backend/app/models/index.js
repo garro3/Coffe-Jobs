@@ -1,15 +1,19 @@
 const { Sequelize } = require('sequelize');
 
+// créer la connexion à la base de donnée
 const sequelize = new Sequelize('jobboard4', 'mysql', '2410', {
     host: 'localhost',
     dialect: 'mysql'
 })
 
+// faire un objet db pour centraliser la connexion sequelize et les modèles
 const db = {}
+// donne accès à la bibliothèque sequelize
 db.Sequelize = Sequelize;
+// contient l'instance de connexion à la BDD
 db.sequelize = sequelize;
 
-// Import des modèles
+// charger tous les modèles
 db.jobs = require('./jobs.models.js')(sequelize, Sequelize.DataTypes);
 db.users = require('./users.models.js')(sequelize, Sequelize.DataTypes);
 db.companies = require('./companies.models.js')(sequelize, Sequelize.DataTypes);

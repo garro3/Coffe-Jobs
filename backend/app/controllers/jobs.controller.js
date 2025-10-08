@@ -7,6 +7,7 @@ exports.create = (req, res) => {
         return res.status(400).send({ message: "Le titre ne peut pas être vide mon pote !"});
     }
 
+    // préparer le nouveau job (en faisant un objet)
     const job = {
         title: req.body.title,
         description: req.body.description || "",
@@ -15,6 +16,8 @@ exports.create = (req, res) => {
         company_id: req.body.company_id || null
     }
 
+    // insère les données dans la base grâce à sequelize
+    // ça l'envoi dans le model en question
     Job.create(job)
     .then(data => res.status(201).send(data))
     .catch(err => res.status(500).send({
@@ -23,6 +26,7 @@ exports.create = (req, res) => {
 }
 
 // Récupérer tous les jobs avec les entreprises
+// le findAll récupère toutes les données de la table
 exports.findAll = (req, res) => {
     Job.findAll({
         attributes: ['id', 'title', 'description', 'salary', 'location', 'company_id', 'created_at'],
@@ -43,16 +47,20 @@ exports.findOne = (req, res) => {
     const id = req.params.id;
 
     Job.findByPk(id, {
+        // le attributes spécifie les colonnes à inclure dans le résultat
         attributes: ['id', 'title', 'description', 'salary', 'location', 'company_id', 'created_at'],
+        // le include est là pour inclure des infos d'une autre table (SQL JOIN en gros)
         include: [{ 
             model: db.companies, 
             as: 'company',
             attributes: ['id', 'name', 'location', 'description']
         }]
     })
+    // si il trouve quelque chose, alors OK le job existe
     .then(data => {
         if(data) {
             res.send(data);
+        // sinon ça veut dire que le job existe pas
         } else {
             res.status(404).send({
                 message: `Job avec l'id=${id} introuvable !`
@@ -71,6 +79,8 @@ exports.update = (req, res) => {
     Job.update(req.body, {
         where: { id: id }
     })
+    // si num == 1 alors la ligne a bien été mise à jour
+    // si num == 0 alors ça veut dire que sequelize n'a pas trouver le job correspondant
     .then(num => {
         if(num == 1) {
             res.send({
