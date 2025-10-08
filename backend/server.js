@@ -1,0 +1,29 @@
+// démarrage du serveur
+// sur le port 4000
+
+const express = require('express');
+const db = require('./app/models/index.js')
+const cors = require("cors")
+const app = express();
+const port = 4000
+
+
+app.use(cors())
+app.use(express.json())
+
+db.sequelize.sync().then(() => {
+    console.log("caca connecter lol")
+}).catch((err) => {
+    console.log("ça fonctionne pas pipiprout: ", err)
+})
+
+app.get('/', (req, res) => {
+    res.send("API Launched au pipi prout du caca chiasse")
+})
+
+const jobsRoutes = require('./app/routes/jobs.routes.js')
+app.use("/api/jobs", jobsRoutes)
+
+app.listen(port, () => {
+    console.log(`Listening on port: ${port}`)
+})
