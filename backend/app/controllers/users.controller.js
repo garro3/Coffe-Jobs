@@ -12,7 +12,6 @@ exports.create = async (req, res) => {
 
     const existingUser = await User.findOne({ where: { email: req.body.email } });
     if (existingUser) {
-        console.log("Refuse user")
         return res.status(400).send({ message: "Un utilisateur avec cet email existe déjà !" });
     }
 
@@ -39,7 +38,6 @@ exports.login = async (req, res) => {
     try {
         // on vérifie si l'utilisateur existe dans la bdd
         const existingUser = await User.findOne({ where: { email: req.body.email } });
-        console.log("BODY :", req.body)
         
         const bodyHashPass = await bcrypt.hash(req.body.password, 10)
 
@@ -71,7 +69,6 @@ exports.login = async (req, res) => {
 }
 
 exports.getInfosByEmail = async (req, res) => {
-    console.log("REQ USER:", req.user)
     const user = await User.findOne({ where: { email: req.user.email } });
     if (!user) {
         return res.status(404).send({ message: "User not found" });
