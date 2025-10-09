@@ -71,7 +71,8 @@ exports.login = async (req, res) => {
 }
 
 exports.getInfosByEmail = async (req, res) => {
-    const user = await User.findOne({ where: { email: req.body.email } });
+    console.log("REQ USER:", req.user)
+    const user = await User.findOne({ where: { email: req.user.email } });
     if (!user) {
         return res.status(404).send({ message: "User not found" });
     }
