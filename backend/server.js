@@ -1,6 +1,28 @@
 // démarrage du serveur
 // sur le port 4000
 
+const swaggerJsdoc = require('swagger-jsdoc');
+const swaggerUI = require('swagger-ui-express');
+
+const swaggerOptions = {
+    definition: {
+        openapi: '3.0.0',
+        info: {
+            title: "API JobBoard",
+            version: "0.0.1",
+            description: "Documentation de l'API"
+        },
+        servers: [
+            {
+                url: "http://localhost:4000"
+            },
+        ],
+    },
+    apis: ["./app/routes/*.js"]
+};
+
+const swaggerSpec = swaggerJsdoc(swaggerOptions);
+
 const express = require('express');
 const db = require('./app/models/index.js')
 const cors = require("cors")
@@ -32,6 +54,8 @@ app.use("/api/compagnies", companiesRoutes)
 
 const applicationsRoutes = require('./app/routes/applications.routes.js')
 app.use("/api/applications", applicationsRoutes)
+
+app.use('/api-docs', swaggerUI.serve, swaggerUI.setup(swaggerSpec));
 
 app.listen(port, () => {
     console.log(`Listening on port: ${port}`)
