@@ -47,7 +47,8 @@ const Register = () => {
             {/* Moment de choisir */}
             <div className="p-4 flex flex-col justify-center items-center">
                 <div className="text-center">
-                    <h1 className="text-3xl font-bold">Enterprise or Applicator ?</h1>
+                    <h1 className="text-4xl font-bold mb-8">Register to our site!</h1>
+                    <h2 className="text-3xl font-semibold">Enterprise or Applicator ?</h2>
                     <h3 className="italic">choose one:</h3>
                 </div>
                 <div className="text-zinc-100 font-bold flex gap-6 mt-6">
