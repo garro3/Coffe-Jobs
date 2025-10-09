@@ -17,6 +17,8 @@ const Register = () => {
         console.log(choose)
     }
 
+    
+
     const onSubmitButton = async (event) => {
         event.preventDefault();
         setMessage("")

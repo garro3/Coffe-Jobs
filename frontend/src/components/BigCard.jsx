@@ -1,3 +1,5 @@
+import React from "react";
+import FormApply from "./FormApply";
 const BigCard = () => {
 
     
@@ -15,7 +17,9 @@ const BigCard = () => {
                     <div className="mt-4">
                         <button className="bg-purple-500 px-4 py-2 rounded-xl text-white font-bold">Postuler maintenant</button>
                     </div>
-
+                    <div>
+                        < FormApply />
+                    </div>
                 </div>
 
                 {/* Description  */}
