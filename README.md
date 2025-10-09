@@ -68,7 +68,7 @@ jobboard/
 └── database/    # Scripts SQL et schémas
 ```
 
-## 🚀 Installation
+## Installation
 
 ### Prérequis
 - Node.js (v16 ou supérieur)
@@ -236,7 +236,7 @@ Le projet utilise une branche principale `main` et des branches de fonctionnalit
 4. Push vers la branche (`git push origin feature/AmazingFeature`)
 5. Ouvrir une Pull Request
 
-## 📝 Notes de développement
+## Notes de développement
 
 ### Scripts disponibles
 
