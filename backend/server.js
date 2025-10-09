@@ -40,13 +40,13 @@ app.use(express.json())
 app.use(cookieParser())
 
 db.sequelize.sync().then(() => {
-    console.log("caca connecter lol")
+    console.log("[SUCCESS] Database Connected")
 }).catch((err) => {
-    console.log("ça fonctionne pas pipiprout: ", err)
+    console.log("Database error when connexion")
 })
 
 app.get('/', (req, res) => {
-    res.send("API Launched au pipi prout du caca chiasse")
+    res.send("API Launched")
 })
 
 const jobsRoutes = require('./app/routes/jobs.routes.js')
