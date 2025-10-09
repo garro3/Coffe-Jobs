@@ -1,8 +1,8 @@
-# Job Board Application 💼
+# Job Board Application 
 
 Une application web complète de gestion d'offres d'emploi développée avec React et Node.js.
 
-## 📋 Table des matières
+## Table des matières
 
 - [Aperçu](#aperçu)
 - [Technologies utilisées](#technologies-utilisées)
@@ -17,7 +17,7 @@ Une application web complète de gestion d'offres d'emploi développée avec Rea
 - [Workflow Git](#workflow-git)
 - [Contribution](#contribution)
 
-## 🎯 Aperçu
+## Aperçu
 
 Job Board est une plateforme permettant aux entreprises de publier des offres d'emploi et aux candidats de postuler. L'application offre une interface moderne et intuitive pour la gestion complète du processus de recrutement.
 
@@ -57,7 +57,7 @@ Job Board est une plateforme permettant aux entreprises de publier des offres d'
 -  Relations entre entités (entreprises, emplois, utilisateurs, candidatures)
 -  Gestion d'erreurs robuste
 
-## 🏗 Architecture
+## Architecture
 
 L'application suit une architecture client-serveur avec une séparation claire entre le frontend et le backend :
 
@@ -110,7 +110,7 @@ DB_NAME=jobboard4
 PORT=4000
 ```
 
-## 🎮 Utilisation
+## Utilisation
 
 ### Démarrer le backend
 ```bash
@@ -126,7 +126,7 @@ npm run dev
 ```
 L'application sera accessible sur `http://localhost:5173`
 
-## 📡 API Endpoints
+## API Endpoints
 
 ### Jobs
 - `GET /api/jobs` - Récupérer tous les emplois
@@ -156,7 +156,7 @@ L'application sera accessible sur `http://localhost:5173`
 - `PUT /api/applications/:id` - Mettre à jour une candidature
 - `DELETE /api/applications/:id` - Supprimer une candidature
 
-## 🗄️ Base de données
+## Base de données
 
 ### Modèle de données
 Le schéma de la base de données comprend 4 tables principales :
@@ -171,7 +171,7 @@ Le schéma de la base de données comprend 4 tables principales :
 - Un utilisateur peut avoir plusieurs candidatures (1:N)
 - Un emploi peut avoir plusieurs candidatures (1:N)
 
-## 📁 Structure du projet
+## Structure du projet
 
 ```
 jobboard/
@@ -220,7 +220,7 @@ jobboard/
     └── Untitled.png
 ```
 
-## 🔄 Workflow Git
+## Workflow Git
 
 Le projet utilise une branche principale `main` et des branches de fonctionnalités. Consultez `GIT_WORKFLOW.md` pour plus de détails sur le processus de contribution.
 
@@ -228,7 +228,7 @@ Le projet utilise une branche principale `main` et des branches de fonctionnalit
 - `main` - Branche principale
 - `btn-apply` - Fonctionnalité de candidature
 
-## 🤝 Contribution
+## Contribution
 
 1. Fork le projet
 2. Créer une branche pour votre fonctionnalité (`git checkout -b feature/AmazingFeature`)
@@ -254,13 +254,13 @@ Le projet utilise une branche principale `main` et des branches de fonctionnalit
 - Backend: `http://localhost:4000`
 - Base de données: `localhost:3306`
 
-## 🐛 Problèmes connus
+## Problèmes connus
 
 - Les messages d'erreur contiennent parfois des expressions familières (ex: "mon pote", "lol") qui devraient être standardisées
 - La validation des données pourrait être renforcée
 - L'authentification n'est pas encore implémentée
 
-## 📄 Licence
+## Licence
 
 Ce projet est développé dans le cadre d'un projet étudiant à Epitech.
 
