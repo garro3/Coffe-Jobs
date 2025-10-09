@@ -30,3 +30,7 @@ Thumbs.db
 # Build
 dist/
 build/
+
+# Vite
+.vite/
+**/.vite/**
