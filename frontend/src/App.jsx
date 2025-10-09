@@ -1,37 +1,18 @@
-import { useState } from 'react';
 import Navbar from "./components/Navbar"
-import Card from "./components/Card"
-import BigCard from "./components/BigCard"
-import Searchbar from "./components/Searchbar"
-function App() {
-  // État pour contrôler l'affichage de la BigCard
-  const [showBigCard, setShowBigCard] = useState(false);
+import Home from "./pages/Home"
+import SearchJob from "./pages/SearchJob"
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
+function App() {
   return (
     <>
-      {/* Ici, ajoutez tous vos components utile à la page principale */}
-      <div>
-
+      <Router>
         <Navbar />
-        <Searchbar />
-        <div className="p-4 mx-[8%] mt-6">
-          <div className="grid grid-cols-3 gap-4">
-            <div className="col-span-1 flex flex-col">
-              <Card onShowBigCard={() => setShowBigCard(true)} />
-
-            </div>
-            <div className="col-span-2">
-              {showBigCard ? <BigCard /> : (
-                <div className="border rounded-lg border-zinc-200 p-4 flex items-center justify-center h-64">
-                  <p className="text-zinc-500 text-lg">Cliquez sur "Learn more" pour voir les détails</p>
-                </div>
-              )}
-            </div>
-          </div>
-
-        </div>
-
-      </div>
+        <Routes>
+          <Route path="/" element={<Home />}></Route>
+          <Route path="/searchjob" element={<SearchJob />}></Route>
+        </Routes>
+      </Router>
     </>
   )
 }
