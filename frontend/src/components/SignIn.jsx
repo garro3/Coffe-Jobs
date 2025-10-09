@@ -25,6 +25,7 @@ const SignIn = () => {
             if(response.data.message === "Connexion etablished"){
                 setSuccess("Connexion etablished ! You're connected!")
             }
+            console.log(response)
         } catch (err) {
             console.log("Error when posting data: ", err.response)
             setMessage(err.response.data.message);
