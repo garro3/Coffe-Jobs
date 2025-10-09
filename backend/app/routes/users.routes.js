@@ -2,6 +2,7 @@ const express = require('express')
 const router = express.Router();
 const users = require('../controllers/users.controller')
 const verifyToken = require("../middleware/auth.middleware");
+const checkRole = require('../middleware/role.middleware');
 
 
 // récupérer un user par son email
@@ -22,7 +23,7 @@ router.post("/login", users.login);
 // récupérer tous les users
 router.get("/", verifyToken, users.findAll);
 // recupérer un user par son id
-router.get("/:id", users.findOne);
+router.get("/:id" , verifyToken, checkRole('admin'), users.findOne);
 
 // mettre à jour un user par son id
 router.put("/:id", verifyToken, users.update);
