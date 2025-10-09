@@ -19,24 +19,24 @@ const Register = () => {
 
     const onSubmitButton = async (event) => {
         event.preventDefault();
+        setMessage("")
+        setSuccess("")
         const role = choose === "enterprise" ? "recrutor" : "applicant"
         if(!name || !email || !password || !num){
             setMessage("Please fill properly the labels.")
         }
         try {
-            const createAccount = await axios.post('http://localhost:4000/api/users', {
+            await axios.post('http://localhost:4000/api/users', {
                 name: name,
                 email: email,
                 password_hash: password,
                 role: role,
                 num: num,
             })
-            const dataResponse = await createAccount.data;
-            console.log(dataResponse)
             setSuccess("Account created!")
         }catch(err){
-            console.log("Error when posting data: ", err)
-            setMessage(err.message);
+            console.log("Error when posting data: ", err.response)
+            setMessage(err.response.data.message);
         }
         
 
@@ -89,7 +89,7 @@ const Register = () => {
                             </div>
                             {choose === "enterprise" && (
                                 <div className="relative z-0 w-full mb-5 group">
-                                    <input type="text" name="floating_company" id="floating_company" className="block py-2.5 px-0 w-full text-sm  bg-transparent border-0 border-b-2 border-gray-300 appearance-none  dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " onChange={(e) => setEmail(e.target.value)} required />
+                                    <input type="text" name="floating_company" id="floating_company" className="block py-2.5 px-0 w-full text-sm  bg-transparent border-0 border-b-2 border-gray-300 appearance-none  dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " required />
                                     <label htmlFor="floating_company" className="peer-focus:font-medium absolute text-sm  dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Company (Ex. Google)</label>
                                 </div>
                             )}
@@ -97,8 +97,8 @@ const Register = () => {
                         </div>
                         <button type="submit" className="text-white bg-purple-700 hover:bg-purple-800 focus:ring-4 focus:outline-none focus:ring-purple-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-blue-800">Submit</button>
                     </form>
-                    <p className="text-red-700 font-semibold text-center">{message}</p>
-                    <p className="text-green-700 font-semibold text-center">{success}</p>
+                    {message && <p className="text-red-700 font-semibold text-center">{message}</p>}
+                    {success && <p className="text-green-700 font-semibold text-center">{success}</p>}
 
                 </div>
             )}
