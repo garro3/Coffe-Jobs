@@ -25,13 +25,19 @@ const swaggerSpec = swaggerJsdoc(swaggerOptions);
 
 const express = require('express');
 const db = require('./app/models/index.js')
+const cookieParser = require('cookie-parser');
 const cors = require("cors")
 const app = express();
 const port = 4000
 
+const corsOption = {
+    origin: "http://localhost:5173",
+    credentials: true,
+}
 
-app.use(cors())
+app.use(cors(corsOption))
 app.use(express.json())
+app.use(cookieParser())
 
 db.sequelize.sync().then(() => {
     console.log("caca connecter lol")
