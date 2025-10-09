@@ -1,7 +1,8 @@
 const { Sequelize } = require('sequelize');
+require('dotenv').config();
 
 // créer la connexion à la base de donnée
-const sequelize = new Sequelize('jobboard4', 'mysql', '2410', {
+const sequelize = new Sequelize(process.env.MYSQL_TABLE, process.env.MYSQL_USER, process.env.MYSQL_PASSWORD, {
     host: 'localhost',
     dialect: 'mysql'
 })
