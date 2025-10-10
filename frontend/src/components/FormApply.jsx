@@ -2,6 +2,7 @@ import { useState } from "react";
 import axios from "axios";
 
 export default function FormApply({ jobId }) {
+
   // ===== ÉTATS DU COMPOSANT =====
   const [message, setMessage] = useState(""); // Message de candidature
   const [loading, setLoading] = useState(false); // État de chargement
