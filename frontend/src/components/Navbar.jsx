@@ -70,8 +70,10 @@ const Navbar = () => {
                             </div>
                             {profilClick && (
                                 <div className="absolute bg-zinc-200 p-4 mt-8 w-44 h-auto rounded">
-                                    <p className="mb-2">You're an {infosOfUser.role}</p>
+                                    <p className="mb-2">{infosOfUser.role == "admin" ? `You're an Administrator` : `You're an ${infosOfUser.role}`}</p>
+                                    <div className="bg-zinc-400 h-0.5 rounded mb-2"></div>
                                     <ul>
+                                        {infosOfUser.role == "admin" && <li className="text-red-900 font-semibold">Admin Panel</li>}
                                         <li>Profil</li>
                                         <li><button onClick={onDisconnect}>Logout</button></li>
                                     </ul>
