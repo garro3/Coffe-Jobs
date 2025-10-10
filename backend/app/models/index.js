@@ -22,31 +22,31 @@ db.applications = require('./applications.models.js')(sequelize, Sequelize.DataT
 
 // Relations entre les modèles
 // Company -> Job (une company a plusieurs jobs)
-db.companies.hasMany(db.jobs, { 
+db.companies.hasMany(db.jobs, {
     foreignKey: 'company_id',
     as: 'jobs'
 });
-db.jobs.belongsTo(db.companies, { 
+db.jobs.belongsTo(db.companies, {
     foreignKey: 'company_id',
     as: 'company'
 });
 
 // User -> Application (un user a plusieurs applications)
-db.users.hasMany(db.applications, { 
+db.users.hasMany(db.applications, {
     foreignKey: 'user_id',
     as: 'applications'
 });
-db.applications.belongsTo(db.users, { 
+db.applications.belongsTo(db.users, {
     foreignKey: 'user_id',
     as: 'user'
 });
 
 // Job -> Application (un job a plusieurs applications)
-db.jobs.hasMany(db.applications, { 
+db.jobs.hasMany(db.applications, {
     foreignKey: 'job_id',
     as: 'applications'
 });
-db.applications.belongsTo(db.jobs, { 
+db.applications.belongsTo(db.jobs, {
     foreignKey: 'job_id',
     as: 'job'
 });

@@ -6,7 +6,8 @@ module.exports = (sequelize, DataTypes) => {
             autoIncrement: true
         },
         message: {
-            type: DataTypes.TEXT
+            type: DataTypes.TEXT,
+            allowNull: false
         },
         user_id: {
             type: DataTypes.INTEGER,
@@ -15,7 +16,7 @@ module.exports = (sequelize, DataTypes) => {
         job_id: {
             type: DataTypes.INTEGER
         }
-        
+
     }, {
         tableName: 'applications',
         timestamps: false // désactiver car la table a seulement created_at
