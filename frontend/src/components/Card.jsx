@@ -5,9 +5,9 @@ const Card = ({ onShowBigCard }) => {
     const [infos, setInfos] = useState([]);
     // Liste d'exemples de descriptions
 
-    // Fonction pour afficher la BigCard
-    function OnClickButton() {
-        onShowBigCard();
+    // Fonction pour afficher la BigCard avec les données du job
+    function OnClickButton(job) {
+        onShowBigCard(job); // Passe les données du job au parent
     }
 
     useEffect(() => {
@@ -28,7 +28,7 @@ const Card = ({ onShowBigCard }) => {
                         <h3 className="text-zinc-600">{item.company ? item.company.name : "Entreprise inconnue"}</h3>
                         <p>{item.description}</p>
                         <div className='flex justify-end'>
-                            <button onClick={OnClickButton} className="bg-purple-500 text-white px-4 py-2 rounded-xl font-bold mt-4">
+                            <button onClick={() => OnClickButton(item)} className="bg-purple-500 text-white px-4 py-2 rounded-xl font-bold mt-4">
                                 Learn more
                             </button>
                         </div>
