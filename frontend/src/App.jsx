@@ -1,4 +1,5 @@
 import Navbar from "./components/Navbar"
+import AdminPage from "./pages/AdminPage";
 import Home from "./pages/Home"
 import Login from "./pages/Login";
 import RegisterPage from "./pages/RegisterPage";
@@ -15,6 +16,7 @@ function App() {
           <Route path="/searchjob" element={<SearchJob />}></Route>
           <Route path="/login" element={<Login />}></Route>
           <Route path="/register" element={<RegisterPage />}></Route>
+          <Route path="/admin" element={<AdminPage />}></Route>
         </Routes>
       </Router>
     </>
