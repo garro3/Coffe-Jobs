@@ -31,7 +31,6 @@ const Navbar = () => {
         getInfos()
 
     }, [])
-    console.log(isConnected)
 
     const onDisconnect = async () => {
         try{
@@ -53,9 +52,9 @@ const Navbar = () => {
                         <span className="text-purple-600 text-7xl">C</span>offeeJob
                     </p>
                     <ul className="flex gap-x-[20px] font-bold text-xl">
-                        <li><a href="" className="hover:underline">Home</a></li>
-                        <li><a href="" className="hover:underline">Annonce</a></li>
-                        <li><a href="" className="hover:underline">Entreprise</a></li>
+                        <li><Link to="/">Home</Link></li>
+                        <li><Link to="/searchjob">Find a job</Link></li>
+                        <li><Link to="/">Enterprise</Link></li>
                     </ul>
                 </div>
 
@@ -87,7 +86,7 @@ const Navbar = () => {
                         <div className="flex items-center gap-x-4">
                             <Link to="/login">Sign In</Link>
                             <button className="bg-purple-500 hover:bg-purple-700 text-white font-semibold px-6 py-2 rounded">
-                                <Link to="/login">Sign Up</Link>
+                                <Link to="/register">Sign Up</Link>
                             </button>
                         </div>
                     )}

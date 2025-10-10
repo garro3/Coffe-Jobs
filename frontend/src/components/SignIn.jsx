@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faUserCheck, faCircleExclamation } from '@fortawesome/free-solid-svg-icons';
 import axios from "axios";
 import { useState } from "react";
 
@@ -23,7 +25,8 @@ const SignIn = () => {
                 password: password,
             })
             if(response.data.message === "Connexion etablished"){
-                setSuccess("Connexion etablished ! You're connected!")
+                setSuccess("Connexion etablished! Redirecting...")
+                setTimeout(() => window.location.reload(), 2000);
             }
             console.log(response)
         } catch (err) {
@@ -36,14 +39,6 @@ const SignIn = () => {
     return (
 
         <div className="mt-26">
-            {/* Moment de choisir */}
-            <div className="p-4 flex flex-col justify-center items-center">
-                <div className="text-center">
-                    <h1 className="text-4xl font-bold mb-8">Sign-In to our site!</h1>
-                    <h2 className="text-3xl font-semibold">Welcome back!</h2>
-                </div>
-
-            </div>
             {/* Enterprise */}
             <div className="mt-6">
                 <form className="max-w-md mx-auto" onSubmit={onSubmitButton}>
@@ -58,8 +53,18 @@ const SignIn = () => {
                    
                     <button type="submit" className="text-white bg-purple-700 hover:bg-purple-800 focus:ring-4 focus:outline-none focus:ring-purple-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-blue-800">Connexion</button>
                 </form>
-                {message && <p className="text-red-700 font-semibold text-center">{message}</p>}
-                {success && <p className="text-green-700 font-semibold text-center">{success}</p>}
+                {message && (
+                    <div className="bg-red-200 mt-8 p-4 w-[20%] mx-auto rounded-lg border border-red-500/20 flex items-center justify-center gap-2">
+                        <FontAwesomeIcon icon={faCircleExclamation} color="red"/>
+                        <p className="text-red-700 font-semibold text-center">{message}</p>
+                    </div>
+                )}
+                {success && (
+                    <div className="bg-green-200 mt-8 p-4 w-[20%] mx-auto rounded-lg border border-green-500/20 flex items-center justify-center gap-2">
+                        <FontAwesomeIcon icon={faUserCheck} color="green"/>
+                        <p className="text-green-700 font-semibold text-center">{success}</p>
+                    </div>
+                )}
 
             </div>
 
