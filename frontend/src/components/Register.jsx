@@ -45,7 +45,7 @@ const Register = () => {
     }
     return (
 
-        <div className="mt-26">
+        <div className="mt-10">
             {/* Moment de choisir */}
             <div className="p-4 flex flex-col justify-center items-center">
                 <div className="text-center">
