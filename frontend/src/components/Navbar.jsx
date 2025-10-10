@@ -1,16 +1,49 @@
+import axios from "axios";
+import { useEffect } from "react";
+import { useState } from "react";
+import { Link } from "react-router";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faUser } from '@fortawesome/free-solid-svg-icons';
 
-// Fonction principale de la nav, tout mettre à l'intérieur
-// ça c'est une fonction fléchée, c'est la même chose
-// que faire : function Nabar(){}
+
 const Navbar = () => {
-    // Ici mettez toute votre logique JS
-    // Petit exemple :
-    // (et regardez le lien 4 dans la navbar)
+
+    const [isConnected, setIsConnected] = useState();
+    const [infosOfUser, setInfosOfUser] = useState();
+    const [profilClick, setProfilClick] = useState(false);
+
+    useEffect(() => {
+        // récupérer les informations de l'utilisateur
+        const getInfos = async () => {
+            try {
+                const response = await axios.get("http://localhost:4000/api/users/getInfos");
+                if (response) {
+                    setIsConnected(true)
+                    setInfosOfUser(response.data)
+                }
+            } catch (err) {
+                if (err.status === 401) {
+                    console.log("User not connected")
+                }
+                console.log(err)
+            }
+        }
+        getInfos()
+
+    }, [])
+    console.log(isConnected)
+
+    const onDisconnect = async () => {
+        try{
+            await axios.post("http://localhost:4000/api/users/logout")
+            window.location.reload()
+        }catch(err){
+            console.log(err)
+        }
+    }
+
 
     return (
-        // Dans votre return, mettez votre code HTML
-        // ATTENTION: tout doit être dans une div principale
-        // vous pouvez mettre d'autres DIV
 
         <div className="bg-zinc-200 p-10">
             <nav className="text-zinc-900 flex items-center justify-between">
@@ -27,17 +60,39 @@ const Navbar = () => {
                 </div>
 
                 {/* Connexion + bouton */}
-                <div className="flex items-center gap-x-4">
-                    <a href="" className="font-bold text-xl hover:underline">Connexion</a>
-                    <button className="bg-purple-500 hover:bg-purple-700 text-white font-semibold px-6 py-2 rounded">
-                        S'inscrire
-                    </button>
-                </div>
+                {isConnected ?
+                    (
+                        <div className="flex flex-col">
+                            <div className="flex items-center gap-x-4">
+                                <p>Hello, {infosOfUser.name} !</p>
+                                <button onClick={() => setProfilClick(!profilClick)}><FontAwesomeIcon icon={faUser} size="xl" /></button>
+
+                            </div>
+                            {profilClick && (
+                                <div className="absolute bg-zinc-200 p-4 mt-8 w-44 h-auto rounded">
+                                    <p className="mb-2">You're an {infosOfUser.role}</p>
+                                    <ul>
+                                        <li>Profil</li>
+                                        <li><button onClick={onDisconnect}>Logout</button></li>
+                                    </ul>
+                                </div>
+                            )}
+
+                        </div>
+                    )
+                    :
+                    (
+                        <div className="flex items-center gap-x-4">
+                            <Link to="/login">Sign In</Link>
+                            <button className="bg-purple-500 hover:bg-purple-700 text-white font-semibold px-6 py-2 rounded">
+                                <Link to="/login">Sign Up</Link>
+                            </button>
+                        </div>
+                    )}
+
             </nav>
         </div>
-)}
-// Ici j'exporte ma fonction juste au dessus
-// pour qu'elle soit accessible partout dans mes fichiers
-// (donc réutilisable)
-// Faites le à chaque fois
+    )
+}
+
 export default Navbar;
