@@ -2,8 +2,6 @@ import axios from "axios";
 import { useEffect } from "react";
 import { useState } from "react";
 import { Link } from "react-router";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faUser } from '@fortawesome/free-solid-svg-icons';
 
 
 const Navbar = () => {
@@ -33,10 +31,10 @@ const Navbar = () => {
     }, [])
 
     const onDisconnect = async () => {
-        try{
+        try {
             await axios.post("http://localhost:4000/api/users/logout")
             window.location.reload()
-        }catch(err){
+        } catch (err) {
             console.log(err)
         }
     }
@@ -44,17 +42,17 @@ const Navbar = () => {
 
     return (
 
-        <div className="bg-zinc-200 p-10">
+        <div className="bg-zinc-50 p-4 border border-zinc-500/20">
             <nav className="text-zinc-900 flex items-center justify-between">
                 {/* Logo + liens principaux */}
-                <div className="flex items-center font-black gap-x-12 text-5xl">
-                    <p>
-                        <span className="text-purple-600 text-7xl">C</span>offeeJob
+                <div className="flex items-center font-black gap-x-12 text-2xl">
+                    <p className="ml-6">
+                        <span className="text-purple-600 text-3xl">C</span>offeeJob
                     </p>
-                    <ul className="flex gap-x-[20px] font-bold text-xl">
-                        <li><Link to="/">Home</Link></li>
-                        <li><Link to="/searchjob">Find a job</Link></li>
-                        <li><Link to="/">Enterprise</Link></li>
+                    <ul className="flex gap-x-10 font-normal text-lg">
+                        <li className="text-zinc-600 hover:text-zinc-900"><Link to="/">Home page</Link></li>
+                        <li className="text-zinc-600 hover:text-zinc-900"><Link to="/searchjob">Find a job</Link></li>
+                        <li className="text-zinc-600 hover:text-zinc-900"><Link to="/">Enterprise</Link></li>
                     </ul>
                 </div>
 
@@ -62,19 +60,25 @@ const Navbar = () => {
                 {isConnected ?
                     (
                         <div className="flex flex-col">
-                            <div className="flex items-center gap-x-4">
-                                <p>Hello, {infosOfUser.name} !</p>
-                                <button onClick={() => setProfilClick(!profilClick)}><FontAwesomeIcon icon={faUser} size="xl" /></button>
+                            <div className="relative flex items-center gap-x-4">
+                                <p className="text-zinc-700">Hello, {infosOfUser.name}! Want to get a job today?</p>
+                                <button onClick={() => setProfilClick(!profilClick)} className="z-10">
+                                    <img src="user.png" alt="" className="w-10 rounded-full border" />
+                                </button>
+                                <span class="absolute top-0.5 right-0.5 grid min-h-[24px] min-w-[24px] translate-x-2/4 -translate-y-2/4 z-15 place-items-center rounded-full bg-red-700 py-1 px-1 text-xs font-medium leading-none text-white content-['']">
+                                    5
+                                </span>
+
 
                             </div>
                             {profilClick && (
-                                <div className="absolute bg-zinc-200 p-4 mt-8 w-44 h-auto rounded">
-                                    <p className="mb-2">{infosOfUser.role == "admin" ? `You're an Administrator` : `You're an ${infosOfUser.role}`}</p>
-                                    <div className="bg-zinc-400 h-0.5 rounded mb-2"></div>
+                                <div className="absolute bg-zinc-50 border border-zinc-500/20 p-6 mt-14 ml-40.5 w-44 h-auto rounded z-5">
+                                    <p className="mb-2 text-center bg-red-800/80 border border-red-900 rounded-lg text-white">{infosOfUser.role == "admin" ? `Administrator` : `${infosOfUser.role}`}</p>
+                                    <div className="bg-zinc-200 h-0.5 rounded mb-2"></div>
                                     <ul>
-                                        {infosOfUser.role == "admin" && <li className="text-red-900 font-semibold">Admin Panel</li>}
-                                        <li>Profil</li>
-                                        <li><button onClick={onDisconnect}>Logout</button></li>
+                                        {infosOfUser.role == "admin" && <li className="text-red-900 font-semibold hover:bg-zinc-200 rounded"><button className="">Admin Panel</button></li>}
+                                        <li className="hover:bg-zinc-200 rounded"><button>Profil</button></li>
+                                        <li className="hover:bg-zinc-200 rounded" onClick={onDisconnect}><button>Logout</button></li>
                                     </ul>
                                 </div>
                             )}
