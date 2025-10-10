@@ -6,13 +6,21 @@ module.exports = (sequelize, DataTypes) => {
             autoIncrement: true
         },
         title: {
-            type: DataTypes.STRING
+            type: DataTypes.STRING,
+            allowNull: false
         },
         description: {
-            type: DataTypes.TEXT
+            type: DataTypes.TEXT,
+            allowNull: false
         },
         salary: {
-            type: DataTypes.INTEGER
+            type: DataTypes.INTEGER,
+            allowNull: false,
+            validate: {
+                min: 0,
+                isNumeric: true,
+                isInt: true
+            }
         },
         location: {
             type: DataTypes.STRING
@@ -20,7 +28,7 @@ module.exports = (sequelize, DataTypes) => {
         company_id: {
             type: DataTypes.INTEGER
         }
-        
+
     }, {
         tableName: 'jobs',
         timestamps: false // désactiver car la table a seulement created_at
