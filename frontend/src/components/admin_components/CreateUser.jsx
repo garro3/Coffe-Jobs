@@ -16,17 +16,17 @@ const CreateUser = () => {
             return;
         }
         try {
-            const response = await axios.post("http://localhost:4000/api/users", {
+            await axios.post("http://localhost:4000/api/users", {
                 name: firstName + " " + lastName,
                 email: email,
                 password_hash: password,
                 role: role,
                 num: num,
             })
-            setMessage(response.data.message)
+            setMessage("Account created!")
         } catch (err) {
             console.log(err)
-            setMessage(err.message)
+            setMessage(err.response.data.message)
         }
     }
 
