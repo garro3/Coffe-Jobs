@@ -1,11 +1,28 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ListUser from "../components/admin_components/ListUser";
+import axios from "axios";
 
 const AdminPage = () => {
     const [choose, setChoose] = useState("");
+    const [currentUser, setCurrentUser] = useState()
+
+
+    useEffect(() => {
+        const getInfos = async () => {
+            try {
+                const response = await axios.get("http://localhost:4000/api/users/getInfos")
+                setCurrentUser(response.data)
+            } catch (err) {
+                console.log(err)
+            }
+        }
+        getInfos()
+    }, [])
+
     return (
         <div>
-            <div className="grid grid-cols-5">
+            {currentUser?.role === "admin" ? (
+                <div className="grid grid-cols-5">
                 {/* Panneau gauche */}
                 <div className="col-span-1 bg-blue-900/80 h-screen w-full h-screen flex flex-col border-r-3 border-blue-900">
                     <div className="w-full text-center mt-12 text-zinc-50 text-3xl font-bold">
@@ -41,9 +58,16 @@ const AdminPage = () => {
                     <div className="col-span-4">
                         <ListUser />
                     </div>
-                    
+
                 )}
             </div>
+            ) : (
+                <div className="flex flex-col justify-center items-center h-screen">
+                    <h1 className="text-7xl font-bold text-red-800">Not Authorized</h1>
+                    <h2 className="text-3xl">You don't have the permission to see this page.</h2>
+                </div>
+            )}
+            
         </div>
     )
 }
