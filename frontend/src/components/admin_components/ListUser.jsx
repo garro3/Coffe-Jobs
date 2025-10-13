@@ -12,6 +12,11 @@ const ListUser = () => {
     const [newRole, setNewRole] = useState("");
     const [message, setMessage] = useState("");
 
+    const [page, setPage] = useState(1);
+    const perPage = 8;
+    const totalPages = Math.max(1, Math.ceil(users.length / perPage));
+    const paginatedUsers = users.slice((page - 1) * perPage, page * perPage);
+
     useEffect(() => {
         const getAllUsers = async () => {
             try {
@@ -59,7 +64,7 @@ const ListUser = () => {
         if (newUser === "") {
             return;
         }
-        
+
         try {
             const response = await axios({
                 method: "put",
@@ -86,7 +91,7 @@ const ListUser = () => {
 
                 <div className="gap-4 grid grid-cols-2">
 
-                    {users && users.map((item, key) => {
+                    {paginatedUsers && paginatedUsers.map((item, key) => {
                         return (
 
                             <div className="bg-white shadow-lg border border-zinc-200 rounded p-4 flex flex-col" key={key}>
@@ -100,7 +105,9 @@ const ListUser = () => {
 
                         )
                     })}
+
                 </div>
+
 
                 {currentUser && (
                     <div className="bg-white shadow-xl border border-zinc-200 rounded p-8">
@@ -126,7 +133,7 @@ const ListUser = () => {
                             </div>
                             <div>
                                 <h1 className="font-bold">Change the role</h1>
-                                <select id="countries" onChange={(e) => setNewRole(e.target.value)} class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                                <select id="countries" onChange={(e) => setNewRole(e.target.value)} className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
                                     <option selected>Applicant</option>
                                     <option value="admin">Administrator</option>
                                     <option value="recrutor">Recrutor</option>
@@ -164,6 +171,28 @@ const ListUser = () => {
 
 
 
+            </div>
+            <div className="grid grid-cols-2">
+                <div className="flex justify-center mt-8">
+                    <div className="flex">
+                        <a href="#" className="flex items-center justify-center px-3 h-8 me-3 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 hover:text-gray-700" onClick={() => setPage(p => Math.max(1, p - 1))}
+                            disabled={page === 1}>
+                            <svg className="w-3.5 h-3.5 me-2 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5H1m0 0 4 4M1 5l4-4" />
+                            </svg>
+                            Previous
+                        </a>
+                        <a href="#" className="flex items-center justify-center px-3 h-8 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 hover:text-gray-700" 
+                        onClick={() => setPage(p => Math.min(totalPages, p + 1))}
+        disabled={page === totalPages}>
+                            Next
+                            <svg className="w-3.5 h-3.5 ms-2 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9" />
+                            </svg>
+                        </a>
+                    </div>
+
+                </div>
             </div>
         </div>
     )

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import ListUser from "../components/admin_components/ListUser";
 import axios from "axios";
+import ListUser from "../components/admin_components/ListUser";
+import CreateUser from "../components/admin_components/CreateUser";
 
 const AdminPage = () => {
     const [choose, setChoose] = useState("");
@@ -33,7 +34,7 @@ const AdminPage = () => {
                         <h1 className="font-bold text-xl">Manage user</h1>
                         <ul className="ml-2 mt-2">
                             <li><button className="" onClick={() => setChoose("list_user")}>List of user</button></li>
-                            <li>Create user</li>
+                            <li><button className="" onClick={() => setChoose("create_user")}>Create user</button></li>
                         </ul>
 
                         <h1 className="font-bold text-xl mt-8">Manage enterprise</h1>
@@ -57,6 +58,13 @@ const AdminPage = () => {
                 {choose == "list_user" && (
                     <div className="col-span-4">
                         <ListUser />
+                    </div>
+
+                )}
+
+                {choose == "create_user" && (
+                    <div className="col-span-4">
+                        <CreateUser />
                     </div>
 
                 )}
