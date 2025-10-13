@@ -38,7 +38,7 @@ const AdminPage = () => {
                     </div>
                 )}
                 {choose == "list_user" && (
-                    <div>
+                    <div className="col-span-4">
                         <ListUser />
                     </div>
                     
