@@ -9,7 +9,7 @@ const Searchbar = () => {
 
 return (
     // Conteneur principal
-    <div className="flex justify-center items-center bg-zinc-10 mt-10">
+    <div className="flex justify-center items-center bg-zinc-10 m-10">
         {/* Barre de recherche principale */}
         <div className="flex items-center bg-white border border-zinc-300 shadow-md gap-4 w-[800px] p-4 ">
             
