@@ -76,7 +76,7 @@ const Navbar = () => {
                                     <p className="mb-2 text-center bg-red-800/80 border border-red-900 rounded-lg text-white">{infosOfUser.role == "admin" ? `Administrator` : `${infosOfUser.role}`}</p>
                                     <div className="bg-zinc-200 h-0.5 rounded mb-2"></div>
                                     <ul>
-                                        {infosOfUser.role == "admin" && <li className="text-red-900 font-semibold hover:bg-zinc-200 rounded"><button className="">Admin Panel</button></li>}
+                                        {infosOfUser.role == "admin" && <li className="text-red-900 font-semibold hover:bg-zinc-200 rounded"><Link to="/admin">Admin Panel</Link></li>}
                                         <li className="hover:bg-zinc-200 rounded"><button>Profil</button></li>
                                         <li className="hover:bg-zinc-200 rounded" onClick={onDisconnect}><button>Logout</button></li>
                                     </ul>
