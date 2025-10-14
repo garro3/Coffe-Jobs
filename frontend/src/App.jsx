@@ -18,7 +18,8 @@ function App() {
           <Route path="/login" element={<Login />}></Route>
           <Route path="/register" element={<RegisterPage />}></Route>
           <Route path="/admin" element={<AdminPage />}></Route>
-          <Route path="/user-panel" element={<User_panel />}></Route>
+          <Route path="/compagnie" element={<CompagniePanel />}></Route>
+          <Route path="/user_panel" element={<User_panel />}></Route>
         </Routes>
       </Router>
     </>

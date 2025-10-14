@@ -20,14 +20,16 @@ router.post("/logout", (req, res) => {
 router.post("/", users.create);
 // login user
 router.post("/login", users.login);
+// login unifié (user ou company)
+router.post("/unified-login", users.unifiedLogin);
 // récupérer tous les users
 router.get("/", verifyToken, users.findAll);
 // recupérer un user par son id
 router.get("/:id" , verifyToken, checkRole('admin'), users.findOne);
 
 // mettre à jour un user par son id
-router.put("/:id", verifyToken, users.update);
+router.put("/:id", verifyToken, checkRole('admin'), users.update);
 // supprimer un user par son id
-router.delete("/:id", verifyToken, users.delete);
+router.delete("/:id", verifyToken, checkRole('admin'), users.delete);
 
 module.exports = router;

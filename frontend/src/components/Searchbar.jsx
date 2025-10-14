@@ -8,27 +8,27 @@ const Searchbar = () => {
     // (et regardez le lien 4 dans la navbar)
 
 return (
-    // Conteneur principal
-    <div className="flex justify-center items-center bg-zinc-10 mt-10">
+    // Conteneur principal avec sticky  
+    <div className="sticky top-0 z-50 flex justify-center items-center bg-zinc-10">
         {/* Barre de recherche principale */}
-        <div className="flex items-center bg-white border border-zinc-300 shadow-md gap-4 w-[800px] p-4 ">
+        <div className="flex items-center bg-white rounded-md gap-4 w-[800px] p-5 ">
             
             {/* Première barre */}
             <input
                 type="text"
                 placeholder="Search for a job"
-                className="flex-1 bg-zinc-100 border border-zinc-300 px-4 py-2 outline-none text-zinc-700 placeholder-zinc-500 "
+                className="flex-1 bg-zinc-100 border rounded-xl  border-zinc-300 px-4 py-2 outline-none text-zinc-700 placeholder-zinc-500 "
             />
 
             {/* Deuxième barre */}
             <input
                 type="text"
                 placeholder="Search by company"
-                className="flex-1 bg-zinc-100 border border-zinc-300 px-4 py-2 outline-none text-zinc-700 placeholder-zinc-500 "
+                className="flex-1 bg-zinc-100 border rounded-xl border-zinc-300 px-4 py-2 outline-none text-zinc-700 placeholder-zinc-500 "
             />
 
             {/* Bouton */}
-            <button className="bg-purple-500 hover:bg-purple-700 text-white font-semibold px-6 py-2 ">
+            <button className="bg-purple-500 border rounded-xl hover:bg-purple-700 text-white font-semibold px-6 py-2 ">
                 Rechercher
             </button>
         </div>

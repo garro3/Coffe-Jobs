@@ -9,6 +9,7 @@ const Navbar = () => {
     const [isConnected, setIsConnected] = useState();
     const [infosOfUser, setInfosOfUser] = useState();
     const [profilClick, setProfilClick] = useState(false);
+    // const [isCompanie, setIsCompanie] = useState(false);
 
     useEffect(() => {
         // récupérer les informations de l'utilisateur
@@ -39,6 +40,17 @@ const Navbar = () => {
         }
     }
 
+    // const getCompanie = async () => {
+    //     try {
+    //         const response = await axios.get("http://localhost:4000/api/companies");
+    //         if (response) {
+    //             setIsCompanie(true);
+    //         }
+    //     } catch (err) {
+    //         console.log(err);
+    //     }
+    //     getCompanie();
+    // }
 
     return (
 
@@ -77,7 +89,8 @@ const Navbar = () => {
                                     <div className="bg-zinc-200 h-0.5 rounded mb-2"></div>
                                     <ul>
                                         {infosOfUser.role == "admin" && <li className="text-red-900 font-semibold hover:bg-zinc-200 rounded"><Link to="/admin">Admin Panel</Link></li>}
-                                        <li className="hover:bg-zinc-200 rounded"><Link to="/user-panel">Profil</Link></li>
+                                        {/* {isCompanie && infosOfUser.role != "admin" && <li className="text-purple-900 font-semibold hover:bg-zinc-200 rounded"><Link to="/compagnie">Companie Panel</Link></li>} */}
+                                        <li className="hover:bg-zinc-200 rounded"><button>Profil</button></li>
                                         <li className="hover:bg-zinc-200 rounded" onClick={onDisconnect}><button>Logout</button></li>
                                     </ul>
                                 </div>

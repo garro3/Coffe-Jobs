@@ -1,11 +1,30 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import axios from "axios";
 import ListUser from "../components/admin_components/ListUser";
+import CreateUser from "../components/admin_components/CreateUser";
+import ListCompanies from "../components/admin_components/ListCompanies";
 
 const AdminPage = () => {
     const [choose, setChoose] = useState("");
+    const [currentUser, setCurrentUser] = useState()
+
+
+    useEffect(() => {
+        const getInfos = async () => {
+            try {
+                const response = await axios.get("http://localhost:4000/api/users/getInfos")
+                setCurrentUser(response.data)
+            } catch (err) {
+                console.log(err)
+            }
+        }
+        getInfos()
+    }, [])
+
     return (
         <div>
-            <div className="grid grid-cols-5">
+            {currentUser?.role === "admin" ? (
+                <div className="grid grid-cols-5">
                 {/* Panneau gauche */}
                 <div className="col-span-1 bg-blue-900/80 h-screen w-full h-screen flex flex-col border-r-3 border-blue-900">
                     <div className="w-full text-center mt-12 text-zinc-50 text-3xl font-bold">
@@ -16,12 +35,12 @@ const AdminPage = () => {
                         <h1 className="font-bold text-xl">Manage user</h1>
                         <ul className="ml-2 mt-2">
                             <li><button className="" onClick={() => setChoose("list_user")}>List of user</button></li>
-                            <li>Create user</li>
+                            <li><button className="" onClick={() => setChoose("create_user")}>Create user</button></li>
                         </ul>
 
                         <h1 className="font-bold text-xl mt-8">Manage enterprise</h1>
                         <ul className="ml-2 mt-2">
-                            <li>List of enterprise</li>
+                            <li><button className="" onClick={() => setChoose("list_enterprise")}>List of enterprise</button></li>
                             <li>Approve enterprise</li>
                             <li>Create enterprise</li>
                         </ul>
@@ -38,12 +57,33 @@ const AdminPage = () => {
                     </div>
                 )}
                 {choose == "list_user" && (
-                    <div>
+                    <div className="col-span-4">
                         <ListUser />
                     </div>
-                    
+
+                )}
+
+                {choose == "create_user" && (
+                    <div className="col-span-4">
+                        <CreateUser />
+                    </div>
+
+                )}
+
+                {choose == "list_enterprise" && (
+                    <div className="col-span-4">
+                        <ListCompanies />
+                    </div>
+
                 )}
             </div>
+            ) : (
+                <div className="flex flex-col justify-center items-center h-screen">
+                    <h1 className="text-7xl font-bold text-red-800">Not Authorized</h1>
+                    <h2 className="text-3xl">You don't have the permission to see this page.</h2>
+                </div>
+            )}
+            
         </div>
     )
 }
