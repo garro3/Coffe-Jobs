@@ -6,14 +6,12 @@ import TutoJob from "../components/TutoJob";
 
 const Home = () => {
   return (
-    <div className="min-h-screen flex flex-col">
-      <div>
-        <Searchbar />
-      </div>
-      <div className="flex flex-col items-center justify-center flex-1 h-50">
-        <main className="flex flex-col items-center justify-center w-full flex-1 text-center">
+    <div>
+      <Searchbar />
+      <div className="flex flex-col items-center justify-center">
+        <main className="flex flex-col items-center justify-center w-full flex-1 text-center -mt-20.5">
           <div
-            className="w-full h-130 bg-cover bg-center flex flex-col items-center justify-center"
+            className="w-full h-160 bg-cover bg-center flex flex-col items-center justify-center"
             style={{ backgroundImage: "url('/2.jpg')" }}
           >
             <h1 className="text-6xl font-bold bg-white/75 p-4 rounded-xl">

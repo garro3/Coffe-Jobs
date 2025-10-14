@@ -2,26 +2,74 @@ import axios from 'axios'
 import { useEffect, useState } from 'react';
 
 const Card = ({ onShowBigCard }) => {
-    const [infos, setInfos] = useState([]);
-    // Liste d'exemples de descriptions
+    const [infoJobs, setinfoJobs] = useState([]);
+    const [infoApply, setInfoApply] = useState([]);
+    const [infoUserID, setInfoUserID] = useState([]);
 
     // Fonction pour afficher la BigCard avec les données du job
     function OnClickButton(job) {
         onShowBigCard(job); // Passe les données du job au parent
     }
 
+    // Récupérer les jobs
     useEffect(() => {
-        const getInfos = async () => {
+        const getJobs = async () => {
             const response = await axios.get('http://localhost:4000/api/jobs');
-            setInfos(response.data)
+            setinfoJobs(response.data)
+            console.log('ALL Jobs :', response.data);
             return response.data;
         }
-        getInfos();
+        getJobs();
     }, [])
+
+    // Current User
+    useEffect(() => {
+        const getUser = async () => {
+            const response = await axios.get(`http://localhost:4000/api/users/getInfos`);
+            console.log('User info :', response.data);
+            console.log('User ID info :', response.data.id);
+            setInfoUserID(response.data.id);
+        };
+        getUser();
+    }, []);
+
+    // Récupérer les Applications
+    useEffect(() => {
+        const getApplications = async () => {
+            const response = await axios.get(`http://localhost:4000/api/applications`);
+            console.log('ALL Applications :', response.data);
+            setInfoApply(response.data);
+        };
+        getApplications();
+    }, []);
+
+    // Fonction pour filtrer les jobs non postulés par l'utilisateur
+    const getJobsNotApplied = () => {
+        if (!infoUserID || !infoApply.length || !infoJobs.length) {
+            return infoJobs;
+        }
+        // Récupérer les IDs des jobs auxquels l'utilisateur a postulé
+        const appliedJobIds = infoApply
+            .filter(application => application.user_id === infoUserID)
+            .map(application => application.job_id);
+
+        console.log('Jobs ID postulé par user :', appliedJobIds);
+
+        // Filtrer les jobs pour ne garder que ceux non postulés
+        const jobsNotApplied = infoJobs.filter(job => !appliedJobIds.includes(job.id));
+        
+        console.log('Jobs non postulés :', jobsNotApplied);
+        return jobsNotApplied;
+    };
+
+    // liste des jobs filtrés
+    const filteredJobs = getJobsNotApplied();
+
+
 
     return (
         <div>
-            {infos.map((item, key) => {
+            {filteredJobs.map((item, key) => {
                 return (
                     <div className="bg-white rounded-xl shadow-md border-1 border-zinc-200 p-6 mb-4" key={key}>
                         <h2>{item.title}</h2>
