@@ -63,6 +63,8 @@ app.use("/api/applications", applicationsRoutes)
 
 app.use('/api-docs', swaggerUI.serve, swaggerUI.setup(swaggerSpec));
 
+
+
 app.listen(port, () => {
     console.log(`Listening on port: ${port}`)
 })

@@ -8,6 +8,7 @@ const User_panel = () => {
 
         <div>
             <User />
+            <Photo_profil />
         </div>
     );
 
