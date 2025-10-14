@@ -39,8 +39,6 @@ exports.login = async (req, res) => {
         // on vérifie si l'utilisateur existe dans la bdd
         const existingUser = await User.findOne({ where: { email: req.body.email } });
         
-        const bodyHashPass = await bcrypt.hash(req.body.password, 10)
-
         if (!existingUser) {
             return res.status(404).send({ message: "This account doesn't exist" })
         }
@@ -64,6 +62,83 @@ exports.login = async (req, res) => {
         res.status(200).send({ message: "Connexion etablished" })
 
     } catch (err) {
+        res.status(500).send({ message: `Error when login: ${err}` });
+    }
+}
+
+// Login unifié (user ou company)
+exports.unifiedLogin = async (req, res) => {
+    try {
+        const { email, password } = req.body;
+        console.log("=== UNIFIED LOGIN DEBUG ===");
+        console.log("Email:", email);
+        console.log("Password:", password ? "***" : "EMPTY");
+        
+        // 1. Chercher d'abord dans users
+        const existingUser = await User.findOne({ where: { email } });
+        console.log("User found:", existingUser ? "YES" : "NO");
+        if (existingUser) {
+            console.log("User data:", { id: existingUser.id, email: existingUser.email, role: existingUser.role });
+            const isPasswordValid = await bcrypt.compare(password, existingUser.password_hash);
+            console.log("User password valid:", isPasswordValid);
+            if (isPasswordValid) {
+                const token = jwt.sign({
+                    id: existingUser.id,
+                    email: existingUser.email,
+                    role: existingUser.role,
+                    type: 'user'
+                }, process.env.JWT_TOKEN, { expiresIn: '1h' });
+
+                res.cookie('token', token, { httpOnly: true });
+                return res.status(200).send({ 
+                    message: "Connexion etablished",
+                    type: 'user',
+                    role: existingUser.role
+                });
+            }
+        }
+
+        // 2. Si pas trouvé dans users, chercher dans companies
+        const existingCompany = await db.companies.findOne({ where: { email } });
+        console.log("Company found:", existingCompany ? "YES" : "NO");
+        if (existingCompany) {
+            console.log("Company data:", { id: existingCompany.id, email: existingCompany.email, role: existingCompany.role });
+            
+            // Vérifier si c'est un hash bcrypt ou mot de passe en clair
+            let isPasswordValid = false;
+            if (existingCompany.password_hash.startsWith('$2b$')) {
+                // C'est un hash bcrypt
+                isPasswordValid = await bcrypt.compare(password, existingCompany.password_hash);
+            } else {
+                // C'est un mot de passe en clair (fallback temporaire)
+                isPasswordValid = (password === existingCompany.password_hash);
+                console.log("WARNING: Using plain text password comparison!");
+            }
+            
+            console.log("Company password valid:", isPasswordValid);
+            if (isPasswordValid) {
+                const token = jwt.sign({
+                    id: existingCompany.id,
+                    email: existingCompany.email,
+                    role: existingCompany.role,
+                    type: 'company'
+                }, process.env.JWT_TOKEN, { expiresIn: '1h' });
+
+                res.cookie('token', token, { httpOnly: true });
+                return res.status(200).send({ 
+                    message: "Connexion etablished",
+                    type: 'company',
+                    role: existingCompany.role
+                });
+            }
+        }
+
+        // 3. Si rien trouvé ou mot de passe incorrect
+        console.log("=== LOGIN FAILED ===");
+        return res.status(401).send({ message: "Invalid email or password" });
+
+    } catch (err) {
+        console.log("=== LOGIN ERROR ===", err);
         res.status(500).send({ message: `Error when login: ${err}` });
     }
 }

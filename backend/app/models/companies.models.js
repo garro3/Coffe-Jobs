@@ -15,9 +15,31 @@ module.exports = (sequelize, DataTypes) => {
             type: DataTypes.STRING,
             allowNull: true
         },
+        siret: {
+            type: DataTypes.INTEGER,
+            allowNull: true
+        },
         description: {
             type: DataTypes.TEXT,
             allowNull: false
+        },
+        approved: {
+            type: DataTypes.BOOLEAN,
+            allowNull: false
+        },
+        email: {
+            type: DataTypes.STRING,
+            allowNull: false,
+            unique: true,
+            validate: {
+                isEmail: true // doit être une adresse email valide
+            }
+        },
+        password_hash: {
+            type: DataTypes.TEXT
+        },
+        role: {
+            type: DataTypes.STRING
         }
 
     }, {
