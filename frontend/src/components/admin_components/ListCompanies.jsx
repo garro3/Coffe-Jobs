@@ -2,7 +2,6 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 
 const ListCompanies = () => {
-    const [users, setUsers] = useState([]);
     const [companies, setCompanies] = useState([]);
     const [applications, setApplications] = useState([]);
     const [jobs, setJobs] = useState([]);
@@ -16,17 +15,6 @@ const ListCompanies = () => {
     const paginatedUsers = companies.slice((page - 1) * perPage, page * perPage);
 
     useEffect(() => {
-        const getAllUsers = async () => {
-            try {
-                const response = await axios.get("http://localhost:4000/api/users")
-                const data = response.data
-                const usersArray = Array.isArray(data) ? data : (data.rows || [])
-                setUsers(usersArray)
-            } catch (err) {
-                console.log(err)
-            }
-        }
-        getAllUsers()
 
         const getAllCompanies = async () => {
             try {

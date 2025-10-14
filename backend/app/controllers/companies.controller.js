@@ -10,6 +10,11 @@ exports.create = (req, res) => {
     const company = {
         name: req.body.name,
         location: req.body.location || "",
+        siret: req.body.siret || "",
+        approved: req.body.approved || false,
+        email: req.body.email || "",
+        password_hash: req.body.password_hash || "",
+        role: req.body.role || "recrutor",
         description: req.body.description || ""
     }
 
@@ -18,6 +23,39 @@ exports.create = (req, res) => {
     .catch(err => res.status(500).send({
         message: err.message || "Erreur lors de la création de la company"
     }))
+}
+
+// Login d'une enterprise
+exports.login = async (req, res) => {
+    try {
+        // on vérifie si l'utilisateur existe dans la bdd
+        const existingUser = await Company.findOne({ where: { email: req.body.email } });
+        
+
+        if (!existingUser) {
+            return res.status(404).send({ message: "This company doesn't exist" })
+        }
+
+        const isPasswordValid = await bcrypt.compare(req.body.password, existingUser.password_hash);
+        if (!isPasswordValid) {
+            return res.status(401).send({ message: "Invalid password!" })
+        }
+
+        const token = jwt.sign({
+            id: existingUser.id,
+            email: existingUser.email,
+        },
+            process.env.JWT_TOKEN, { expiresIn: '1h' });
+
+        res.cookie('token', token, {
+            httpOnly: true
+        })
+
+        res.status(200).send({ message: "Connexion etablished" })
+
+    } catch (err) {
+        res.status(500).send({ message: `Error when login: ${err}` });
+    }
 }
 
 // Récupérer toutes les companies avec leurs jobs
