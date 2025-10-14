@@ -20,6 +20,8 @@ router.post("/logout", (req, res) => {
 router.post("/", users.create);
 // login user
 router.post("/login", users.login);
+// login unifié (user ou company)
+router.post("/unified-login", users.unifiedLogin);
 // récupérer tous les users
 router.get("/", verifyToken, users.findAll);
 // recupérer un user par son id

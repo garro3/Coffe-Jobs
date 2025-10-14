@@ -53,7 +53,7 @@ const Register = () => {
                     siret: siret,
                     location: location,
                 })
-                setSuccess("Account created!")
+                setSuccess("Company created!")
             }
         } catch (err) {
             console.log("Error when posting data: ", err.response)
