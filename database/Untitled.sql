@@ -22,6 +22,7 @@ CREATE TABLE `users` (
   `password_hash` text,
   `role` varchar(20),
   `num` int
+  
 );
 
 CREATE TABLE `applications` (
