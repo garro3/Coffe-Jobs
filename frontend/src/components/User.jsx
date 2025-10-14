@@ -1,145 +1,39 @@
-
-import React, { useEffect, useState } from 'react';
-import axios from 'axios';
-
+// panel Utilisateur
 const User = () => {
-    const [userInfo, setUserInfo] = useState(null);
-    const [error, setError] = useState(null);
-
-    useEffect(() => {
-        const getUserInfo = async () => {
-            try {
-                const response = await axios.get('http://localhost:4000/api/users/getInfos', {
-                    withCredentials: true
-                });
-                setUserInfo(response.data);
-            } catch (error) {
-                console.error("Erreur:", error);
-                setError(error.response?.data?.message || "Erreur de chargement");
-            }
-        };
-
-        getUserInfo();
-    }, []);
 
     return (
-        <div
-            style={{
-                width: "70vw",
-                height: "70vh",
-                margin: "100px auto",
-                position: "relative",
-                backgroundColor: "#a855f7",
-                borderRadius: "20px",
-                boxShadow: "0 4px 10px rgba(0,0,0,0.3)",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                paddingTop: "150px",
-                marginTop: "200px",
-            }}
-        >
-            {/* Cercle avec photo de profil */}
-            <div
-                style={{
-                    width: "300px",
-                    height: "300px",
-                    backgroundColor: "white",
-                    borderRadius: "50%",
-                    border: "2px solid black",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    fontSize: "2rem",
-                    color: "#a855f7",
-                    fontWeight: "bold",
-                    position: "absolute",
-                    top: "-160px",
-                    boxShadow: "0 4px 10px rgba(0,0,0,0.3)",
-                }}
-            >
-                <img
-                    src="/profil(1).png"
-                    alt="Avatar"
-                    style={{
-                        width: "98%",
-                        height: "98%",
-                        borderRadius: "50%",
-                        objectFit: "cover",
-                    }}
-                />
-            </div>
-
-            {/* Informations de l'utilisateur */}
-            <h1
-                style={{
-                    fontSize: "2rem",
-                    color: "black",
-                    backgroundColor: "#ffffffff",
-                    borderRadius: "50px",
-                    padding: "10px 20px",
-                }}
-            >
-                {userInfo ? `${userInfo.name}` : 'Chargement...'}
-            </h1>
-            <h2
-                style={{
-                    fontSize: "2rem",
-                    color: "black",
-                    backgroundColor: "#ffffffff",
-                    borderRadius: "50px",
-                    padding: "10px 20px",
-                    alignSelf: "flex-start",
-                    marginLeft: "50px",
-                    marginTop: "20px",
-                }}
-            >
-                {userInfo ? `Téléphone: ${userInfo.num || 'Non renseigné'}` : 'Chargement...'}
-            </h2>
-            <h3
-                style={{
-                    fontSize: "2rem",
-                    color: "black",
-                    backgroundColor: "#ffffffff",
-                    borderRadius: "50px",
-                    padding: "10px 20px",
-                    alignSelf: "flex-start",
-                    marginLeft: "50px",
-                    marginTop: "20px",
-                }}
-            >
-                {userInfo ? `Email: ${userInfo.email}` : 'Chargement...'}
-            </h3>
-            <h4
-                style={{
-                    fontSize: "2rem",
-                    color: "black",
-                    backgroundColor: "#ffffffff",
-                    borderRadius: "50px",
-                    padding: "10px 20px",
-                    alignSelf: "flex-start",
-                    marginLeft: "50px",
-                    marginTop: "20px",
-                }}
-            >
-                {userInfo ? `Rôle: ${userInfo.role === 'admin' ? 'Administrateur' : 
-                            userInfo.role === 'recruiter' ? 'Recruteur' : 
-                            'Candidat'}` : 'Chargement...'}
-            </h4>
-            
-            {error && (
-                <div style={{
-                    color: 'red',
-                    backgroundColor: '#ffffffff',
-                    padding: '10px 20px',
-                    borderRadius: '50px',
-                    marginTop: '20px'
-                }}>
-                    {error}
+        <div>
+            <div class="bg-zinc-100 h-screen items-center justify-center flex">
+                <div class="bg-zinc-300 h-[80%] w-[500px] flex justify-center">
+                    <button class=" bg-purple-400 rounded-full w-60 h-60 mt-14  "></button>
                 </div>
-            )}
+                <div class="bg-zinc-100 h-screen items-center justify-center flex">
+                    <div class="bg-zinc-200 h-[80%] w-[900px] flex-col flex items-center">
+                        <a class="  mb-20 font-bold text-6xl">Change your informations</a>
+                        <div class="flex gap-30 mb-5">
+                            <div>
+                                <a class="text-5xl flex flex-col">First Name</a>
+                                <input type="text" placeholder="Search" class=" bg-amber-50 w-60 h-15 rounded-lg " />
+                            </div>
+                            <div>
+                                <a class="  text-5xl flex flex-col">Last Name</a>
+                                <input type="text" placeholder="Search" class=" bg-amber-50 w-60 h-15 rounded-lg " />
+                            </div>
+                        </div>
+                        <div class="flex gap-30">
+                            <div>
+                            <a class="   text-5xl flex flex-col">Password</a>
+                            <input type="text" placeholder="Search" class=" bg-amber-50 w-60 h-10 rounded-lg " />
+                        </div>
+                        <div>
+                            <button class=" bg-green-400 square-full w-60 h-10 mt-12 rounded-2xl font-bold text-2xl text-white  ">Change</button>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     );
-};
 
+};
 export default User;
