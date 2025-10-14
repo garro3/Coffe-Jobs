@@ -82,24 +82,33 @@ exports.update = (req, res) => {
 }
 
 // Supprimer une company
-exports.delete = (req, res) => {
-    const id = req.params.id;
+exports.delete = async (req, res) => {
+  const id = req.params.id;
+  const t = await db.sequelize.transaction();
+  try {
+    // récupérer les jobs liés à la company
+    const jobs = await db.jobs.findAll({ where: { company_id: id }, transaction: t });
+    const jobIds = jobs.map(j => j.id);
 
-    Company.destroy({
-        where: { id: id }
-    })
-    .then(num => {
-        if(num == 1) {
-            res.send({
-                message: "Company supprimée avec succès !"
-            });
-        } else {
-            res.send({
-                message: `Impossible de supprimer la company avec l'id=${id}. Company introuvable !`
-            });
-        }
-    })
-    .catch(err => res.status(500).send({
-        message: "Impossible de supprimer la company id=" + id
-    }))
+    // supprimer les applications liées aux jobs (si existent)
+    if (jobIds.length) {
+      await db.applications.destroy({ where: { job_id: jobIds }, transaction: t });
+    }
+
+    // supprimer les jobs
+    await db.jobs.destroy({ where: { company_id: id }, transaction: t });
+
+    // supprimer la company
+    const num = await db.companies.destroy({ where: { id }, transaction: t });
+
+    await t.commit();
+
+    if (num === 1) return res.status(200).send({ message: "Company et données liées supprimées." });
+    return res.status(404).send({ message: `Company id=${id} introuvable.` });
+
+  } catch (err) {
+    await t.rollback();
+    console.error(err);
+    return res.status(500).send({ message: `Impossible de supprimer la company id=${id} (${err.message})` });
+  }
 }
