@@ -9,7 +9,6 @@ const Navbar = () => {
     const [isConnected, setIsConnected] = useState();
     const [infosOfUser, setInfosOfUser] = useState();
     const [profilClick, setProfilClick] = useState(false);
-    // const [isCompanie, setIsCompanie] = useState(false);
 
     
 
@@ -33,6 +32,8 @@ const Navbar = () => {
         getInfos()
 
     }, [])
+
+
 
     const onDisconnect = async () => {
         try {
@@ -94,7 +95,8 @@ const Navbar = () => {
                                     <div className="bg-zinc-200 h-0.5 rounded mb-2"></div>
                                     <ul>
                                         {fullProfile.role == "admin" && <li className="text-red-900 font-semibold hover:bg-zinc-200 rounded"><Link to="/admin">Admin Panel</Link></li>}
-                                        {/* {isCompanie && infosOfUser.role != "admin" && <li className="text-purple-900 font-semibold hover:bg-zinc-200 rounded"><Link to="/compagnie">Companie Panel</Link></li>} */}
+                                        {fullProfile.role == "recrutor" && <li className="text-purple-900 font-semibold hover:bg-zinc-200 rounded"><Link to="/company">Companie Panel</Link></li>}
+
                                         <li className="hover:bg-zinc-200 rounded"><button>Profil</button></li>
                                         <li className="hover:bg-zinc-200 rounded" onClick={onDisconnect}><button>Logout</button></li>
                                     </ul>
