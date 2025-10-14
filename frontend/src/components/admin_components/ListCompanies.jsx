@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 const ListCompanies = () => {
     const [users, setUsers] = useState([]);
     const [companies, setCompanies] = useState([]);
+    const [applications, setApplications] = useState([]);
+    const [jobs, setJobs] = useState([]);
     const [currentCompany, setCurrentUser] = useState(null);
     const [newName, setnewName] = useState("");
     const [message, setMessage] = useState("");
@@ -36,12 +38,38 @@ const ListCompanies = () => {
         }
         getAllCompanies();
 
+        const getAllApplications = async () => {
+            try {
+                const response = await axios.get(`http://localhost:4000/api/applications`);
+                setApplications(response.data)
+            } catch (err) {
+                console.log(err)
+            }
+        }
+        getAllApplications();
+
+        const getAllJobs = async () => {
+            try {
+                const response = await axios.get(`http://localhost:4000/api/jobs`);
+                setJobs(response.data)
+            } catch (err) {
+                console.log(err)
+            }
+        }
+        getAllJobs();
+
     }, [])
 
-    const handleDelete = async (id) => {
+    const handleDelete = async (company) => {
+        // d'abord récupérer l'entreprise visée et son ID
+        // récupérer toutes les candidatures avec le job_id de l'entreprise
+        // supprimer ces candidatures
+        // supprimer les jobs postés par l'entreprise
+        // supprimer l'entreprise
+
         try {
-            await axios.delete(`http://localhost:4000/api/compagnies/${id}`)
-            window.location.reload()
+            const response = await axios.delete(`http://localhost:4000/api/compagnies/${company.id}`)
+            console.log(response.data)
         } catch (err) {
             console.log(err)
         }
@@ -77,7 +105,9 @@ const ListCompanies = () => {
         }
     }
 
-    console.log(users)
+    console.log("COMPANIES : ", companies)
+    console.log("APPLICATIONS : ", applications)
+    console.log("JOBS : ", jobs)
 
 
     return (
@@ -96,7 +126,7 @@ const ListCompanies = () => {
                                 <h3 className="text-zinc-600">{item.role}</h3>
                                 <div className="mt-6 flex gap-2 text-white justify-end">
                                     <button className="bg-green-600/90 px-6 py-2 rounded" onClick={() => handleEdit(item.id)}>Edit</button>
-                                    <button className="bg-red-700/90 px-6 py-2 rounded" onClick={() => handleDelete(item.id)}>Delete</button>
+                                    <button className="bg-red-700/90 px-6 py-2 rounded" onClick={() => handleDelete(item)}>Delete</button>
                                 </div>
                             </div>
 

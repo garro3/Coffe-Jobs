@@ -12,8 +12,8 @@ const checkRole = (required) => {
 
         // vérifier que c'est une array à chaque fois
         const allowed = Array.isArray(required) ? required : [required];
-        if (!allowed.includes(required)) {
-            res.status(403).send({ message: "Access denied: insufficient permission" })
+        if (!allowed.includes(userRole)) {
+            return res.status(403).send({ message: "Access denied: insufficient permission" })
         }
 
         next()
