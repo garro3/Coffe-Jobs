@@ -3,6 +3,7 @@ const bcrypt = require('bcrypt');
 const jwt = require("jsonwebtoken")
 require('dotenv').config();
 const User = db.users;
+const Company = db.companies;
 
 // Créer un nouveau user
 exports.create = async (req, res) => {
@@ -38,7 +39,7 @@ exports.login = async (req, res) => {
     try {
         // on vérifie si l'utilisateur existe dans la bdd
         const existingUser = await User.findOne({ where: { email: req.body.email } });
-        
+
         if (!existingUser) {
             return res.status(404).send({ message: "This account doesn't exist" })
         }
@@ -66,15 +67,13 @@ exports.login = async (req, res) => {
     }
 }
 
-// Login unifié (user ou company)
 exports.unifiedLogin = async (req, res) => {
     try {
         const { email, password } = req.body;
         console.log("=== UNIFIED LOGIN DEBUG ===");
         console.log("Email:", email);
         console.log("Password:", password ? "***" : "EMPTY");
-        
-        // 1. Chercher d'abord dans users
+
         const existingUser = await User.findOne({ where: { email } });
         console.log("User found:", existingUser ? "YES" : "NO");
         if (existingUser) {
@@ -90,7 +89,7 @@ exports.unifiedLogin = async (req, res) => {
                 }, process.env.JWT_TOKEN, { expiresIn: '1h' });
 
                 res.cookie('token', token, { httpOnly: true });
-                return res.status(200).send({ 
+                return res.status(200).send({
                     message: "Connexion etablished",
                     type: 'user',
                     role: existingUser.role
@@ -98,23 +97,19 @@ exports.unifiedLogin = async (req, res) => {
             }
         }
 
-        // 2. Si pas trouvé dans users, chercher dans companies
         const existingCompany = await db.companies.findOne({ where: { email } });
         console.log("Company found:", existingCompany ? "YES" : "NO");
         if (existingCompany) {
             console.log("Company data:", { id: existingCompany.id, email: existingCompany.email, role: existingCompany.role });
-            
-            // Vérifier si c'est un hash bcrypt ou mot de passe en clair
+
             let isPasswordValid = false;
             if (existingCompany.password_hash.startsWith('$2b$')) {
-                // C'est un hash bcrypt
                 isPasswordValid = await bcrypt.compare(password, existingCompany.password_hash);
             } else {
-                // C'est un mot de passe en clair (fallback temporaire)
                 isPasswordValid = (password === existingCompany.password_hash);
                 console.log("WARNING: Using plain text password comparison!");
             }
-            
+
             console.log("Company password valid:", isPasswordValid);
             if (isPasswordValid) {
                 const token = jwt.sign({
@@ -125,7 +120,7 @@ exports.unifiedLogin = async (req, res) => {
                 }, process.env.JWT_TOKEN, { expiresIn: '1h' });
 
                 res.cookie('token', token, { httpOnly: true });
-                return res.status(200).send({ 
+                return res.status(200).send({
                     message: "Connexion etablished",
                     type: 'company',
                     role: existingCompany.role
@@ -133,24 +128,46 @@ exports.unifiedLogin = async (req, res) => {
             }
         }
 
-        // 3. Si rien trouvé ou mot de passe incorrect
-        console.log("=== LOGIN FAILED ===");
         return res.status(401).send({ message: "Invalid email or password" });
 
     } catch (err) {
-        console.log("=== LOGIN ERROR ===", err);
         res.status(500).send({ message: `Error when login: ${err}` });
     }
 }
 
 exports.getInfosByEmail = async (req, res) => {
-    const user = await User.findOne({ where: { email: req.user.email } });
-    if (!user) {
-        return res.status(404).send({ message: "User not found" });
+    try {
+        const email = req.user.email;
+        const userType = req.user.type;
+
+        if (userType === 'company') {
+            const company = await Company.findOne({ where: { email } });
+            if (company) {
+                return res.status(200).send({ 
+                    type: 'company',
+                    data: company 
+                });
+            } else {
+                return res.status(404).send({ message: "Company not found" });
+            }
+        } else {
+            const user = await User.findOne({ where: { email } });
+            if (user) {
+                return res.status(200).send({ 
+                    type: 'user',
+                    data: user 
+                });
+            } else {
+                return res.status(404).send({ message: "User not found" });
+            }
+        }
+
+    } catch (err) {
+        console.log("Error in getInfosByEmail:", err);
+        res.status(500).send({ message: "Error retrieving user/company info" });
     }
-    res.status(200).send(user);
 }
-// Récupérer tous les users avec leurs applications
+
 exports.findAll = (req, res) => {
     User.findAll({
         include: [{

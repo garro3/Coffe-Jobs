@@ -32,7 +32,7 @@ const Register = () => {
             setMessage("Please fill properly the labels.")
         }
         try {
-            if (choose === "applicant") {
+            if (choose === "applicator") {
 
                 await axios.post('http://localhost:4000/api/users', {
                     name: name,

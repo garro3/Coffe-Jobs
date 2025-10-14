@@ -1,4 +1,4 @@
-import Compagnie from "../components/Compagnie";
+import Compagnie from "../components/companie_components/Companie";
 
 const CompagniePanel = () => {
 

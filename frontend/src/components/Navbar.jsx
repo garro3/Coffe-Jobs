@@ -11,6 +11,8 @@ const Navbar = () => {
     const [profilClick, setProfilClick] = useState(false);
     // const [isCompanie, setIsCompanie] = useState(false);
 
+    
+
     useEffect(() => {
         // récupérer les informations de l'utilisateur
         const getInfos = async () => {
@@ -19,6 +21,7 @@ const Navbar = () => {
                 if (response) {
                     setIsConnected(true)
                     setInfosOfUser(response.data)
+                    console.log("RESPONSE DATA : ", response.data)
                 }
             } catch (err) {
                 if (err.status === 401) {
@@ -40,17 +43,19 @@ const Navbar = () => {
         }
     }
 
-    // const getCompanie = async () => {
-    //     try {
-    //         const response = await axios.get("http://localhost:4000/api/companies");
-    //         if (response) {
-    //             setIsCompanie(true);
-    //         }
-    //     } catch (err) {
-    //         console.log(err);
-    //     }
-    //     getCompanie();
-    // }
+    const fullProfile = {
+        id: infosOfUser?.data.id,
+        name: infosOfUser?.data.name,
+        approved: infosOfUser?.data.approved || false,
+        email: infosOfUser?.data.email || "",
+        role: infosOfUser?.data.role || "",
+        location: infosOfUser?.data.location || "",
+        siret: infosOfUser?.data.siret || "",
+        description: infosOfUser?.data.description || "",
+
+    }
+
+    console.log("USER INFO", fullProfile)
 
     return (
 
@@ -73,7 +78,7 @@ const Navbar = () => {
                     (
                         <div className="flex flex-col">
                             <div className="relative flex items-center gap-x-4">
-                                <p className="text-zinc-700">Hello, {infosOfUser.name}! Want to get a job today?</p>
+                                <p className="text-zinc-700">Hello, {fullProfile.name}! Want to get a job today?</p>
                                 <button onClick={() => setProfilClick(!profilClick)} className="z-10">
                                     <img src="user.png" alt="" className="w-10 rounded-full border" />
                                 </button>
@@ -85,10 +90,10 @@ const Navbar = () => {
                             </div>
                             {profilClick && (
                                 <div className="absolute bg-zinc-50 border border-zinc-500/20 p-6 mt-14 ml-40.5 w-44 h-auto rounded z-5">
-                                    <p className="mb-2 text-center bg-red-800/80 border border-red-900 rounded-lg text-white">{infosOfUser.role == "admin" ? `Administrator` : `${infosOfUser.role}`}</p>
+                                    <p className="mb-2 text-center bg-red-800/80 border border-red-900 rounded-lg text-white">{fullProfile.role == "admin" ? `Administrator` : `${fullProfile.role}`}</p>
                                     <div className="bg-zinc-200 h-0.5 rounded mb-2"></div>
                                     <ul>
-                                        {infosOfUser.role == "admin" && <li className="text-red-900 font-semibold hover:bg-zinc-200 rounded"><Link to="/admin">Admin Panel</Link></li>}
+                                        {fullProfile.role == "admin" && <li className="text-red-900 font-semibold hover:bg-zinc-200 rounded"><Link to="/admin">Admin Panel</Link></li>}
                                         {/* {isCompanie && infosOfUser.role != "admin" && <li className="text-purple-900 font-semibold hover:bg-zinc-200 rounded"><Link to="/compagnie">Companie Panel</Link></li>} */}
                                         <li className="hover:bg-zinc-200 rounded"><button>Profil</button></li>
                                         <li className="hover:bg-zinc-200 rounded" onClick={onDisconnect}><button>Logout</button></li>

@@ -21,9 +21,11 @@ const AdminPage = () => {
         getInfos()
     }, [])
 
+    console.log("currentUser", currentUser)
+
     return (
         <div>
-            {currentUser?.role === "admin" ? (
+            {currentUser?.data.role === "admin" ? (
                 <div className="grid grid-cols-5">
                 {/* Panneau gauche */}
                 <div className="col-span-1 bg-blue-900/80 h-screen w-full h-screen flex flex-col border-r-3 border-blue-900">

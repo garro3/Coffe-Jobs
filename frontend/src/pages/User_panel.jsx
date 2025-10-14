@@ -1,7 +1,6 @@
 // Page de lutilisateur du site
 
-import User from "../components/user";
-
+import User from "../components/User";
 
 const User_panel = () => {
 
