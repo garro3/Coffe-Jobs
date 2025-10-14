@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import axios from "axios";
 
-const Companie = () => {
+const Company = () => {
 
     useEffect(() => {
         const getInfos = async () => {
@@ -19,14 +19,10 @@ const Companie = () => {
 
     return (
         <div>
-            
             <h1>Companie panel</h1>
-        
-        
-        
         </div>
          
     )
 }
 
-export default Companie;
+export default Company;
