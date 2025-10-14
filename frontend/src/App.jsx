@@ -4,7 +4,6 @@ import Home from "./pages/Home"
 import Login from "./pages/Login";
 import RegisterPage from "./pages/RegisterPage";
 import SearchJob from "./pages/SearchJob"
-import CompaniePanel from "./pages/CompagniePanel"
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import User_panel from "./pages/User_panel";
 import CompanyPanel from "./pages/CompanyPanel";
