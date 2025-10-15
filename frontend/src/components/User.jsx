@@ -1,5 +1,28 @@
-// panel Utilisateur
+import { useState, useEffect } from 'react';
+
+import axios from 'axios';
+
+
 const User = () => {
+    const [currentUser, setCurrentUser] = useState()
+
+
+
+    useEffect(() => {
+        const getInfos = async () => {
+            try {
+                const response = await axios.get("http://localhost:4000/api/users/getInfos", { withCredentials: true, });
+                console.log("réponse API:", response.data);
+                setCurrentUser(response.data)
+            } catch (err) {
+                console.log(err);
+            }
+        };
+        getInfos();
+    }, []);
+
+    console.log("currentUser", currentUser)
+
 
     return (
         <div>
@@ -9,20 +32,30 @@ const User = () => {
 
                     <div class="flex gap-10 mt-10">
                         <div>
-                            <a class="text-2xl flex flex-col">First Name</a>
+                            <a class="text-2xl flex flex-col"><span>{currentUser?.data.name || "Inconnu"}</span></a>
+
 
                         </div>
                         <div>
-                            <a class="  text-2xl flex flex-col">Last Name</a>
+                            <a class="  text-2xl flex flex-col"> <span>{currentUser?.data.lastName || "Inconnu"}</span></a>
+
 
                         </div>
                     </div>
 
-                    <div class="  w-full flex flex-col items-start px-4 mt-10">
-                        <a class="text-2xl flex flex-col mb-5 ">Email:</a>
-                        <a class="  text-2xl flex flex-col mb-5">Phone:</a>
-                        <a class="  text-2xl flex flex-col mb-5">Role:</a>
+                    <div className="w-full flex flex-col items-start px-4 mt-10">
+                        <a className="text-2xl flex flex-col mb-5">
+                            Email: {currentUser?.data?.email || "Inconnu"}
+                        </a>
+                        <a className="text-2xl flex flex-col mb-5">
+                            Phone: 0{currentUser?.data?.num || "Inconnu"}
+                        </a>
+                        <a className="text-2xl flex flex-col mb-5">
+                            Role: {currentUser?.data?.role || "Inconnu"}
+                        </a>
                     </div>
+
+
                     <div class="flex justify-center w-full mt-4">
                         <button class="w-50 h-20 text-4xl flex items-center justify-center">➡️Application </button>
                     </div>
