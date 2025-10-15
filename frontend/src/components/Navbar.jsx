@@ -1,3 +1,4 @@
+
 import axios from "axios";
 import { useEffect } from "react";
 import { useState } from "react";
@@ -52,7 +53,6 @@ const Navbar = () => {
         location: infosOfUser?.data.location || "",
         siret: infosOfUser?.data.siret || "",
         description: infosOfUser?.data.description || "",
-
     }
 
     console.log("USER INFO", fullProfile)
@@ -88,6 +88,7 @@ const Navbar = () => {
 
 
                             </div>
+                            {/* Menu déroulant */}
                             {profilClick && (
                                 <div className="absolute bg-zinc-50 border border-zinc-500/20 p-6 mt-14 ml-40.5 w-44 h-auto rounded z-5">
                                     <p className="mb-2 text-center bg-red-800/80 border border-red-900 rounded-lg text-white">{fullProfile.role == "admin" ? `Administrator` : `${fullProfile.role}`}</p>

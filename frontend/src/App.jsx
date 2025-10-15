@@ -4,7 +4,6 @@ import Home from "./pages/Home"
 import Login from "./pages/Login";
 import RegisterPage from "./pages/RegisterPage";
 import SearchJob from "./pages/SearchJob"
-import CompaniePanel from "./pages/CompagniePanel"
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import User_panel from "./pages/User_panel";
 import CompanyPanel from "./pages/CompanyPanel";
@@ -18,7 +17,7 @@ function App() {
           <Route path="/" element={<Home />}></Route>
           <Route path="/searchjob" element={<SearchJob />}></Route>
           <Route path="/login" element={<Login />}></Route>
-          <Route path="/register" element={<RegisterPage />}></Route>
+          <Route path="/register" element={<RegisterPage />}></Route>œ
           <Route path="/admin" element={<AdminPage />}></Route>
           <Route path="/company" element={<CompanyPanel />}></Route>
           <Route path="/user_panel" element={<User_panel />}></Route>
