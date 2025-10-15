@@ -23,7 +23,7 @@ const CompanyMessage = () => {
         }
         fetchData();
     }, [])
-    console.log(company)
+    console.log(jobs)
 
 
     return (
