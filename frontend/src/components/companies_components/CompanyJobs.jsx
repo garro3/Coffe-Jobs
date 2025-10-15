@@ -1,12 +1,25 @@
 import { createJob } from "../../services/api";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import axios from "axios";
 
-const CompanyJobs = ({ companyId }) => {
+const CompanyJobs = () => {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [salary, setSalary] = useState("");
   const [location, setLocation] = useState("");
   const [message, setMessage] = useState("");
+    const [companyId, setCompanyId] = useState(null);
+
+  useEffect(() => {
+    const CompanyId = async () => {
+      const companyID = await axios.get(
+        "http://localhost:4000/api/users/getInfos"
+      );
+      console.log(companyID.data.data.id);
+      setCompanyId(companyID.data.data.id);
+    };
+    CompanyId();
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -25,7 +38,7 @@ const CompanyJobs = ({ companyId }) => {
       setSalary("");
       setLocation("");
     } catch (err) {
-      setMessage("Error creating job");
+      setMessage("Error creating job: " + err.message);
     }
   };
 
@@ -84,8 +97,6 @@ const CompanyJobs = ({ companyId }) => {
         )}
       </form>
     </div>
-
-
   );
 };
 
