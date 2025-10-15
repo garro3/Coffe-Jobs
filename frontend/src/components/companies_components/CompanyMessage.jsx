@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import { getAllJobs } from "../../services/api";
 
 const CompanyMessage = () => {
 
@@ -7,15 +7,11 @@ const CompanyMessage = () => {
 
     useEffect(() => {
         // récupérer les jobs
-        const getAllJobsOfCompany = async () => {
-            try{
-                const response = await axios.get(`http://localhost:4000/api/compagnies/`);
-                setJobs(response.data)
-            }catch(err){
-                console.log(err)
-            }
+        const fetchData = async () => {
+            const jobsData = await getAllJobs();
+            setJobs(jobsData);
         }
-        getAllJobsOfCompany();
+        fetchData();
     }, [])
 
     console.log(jobs)
