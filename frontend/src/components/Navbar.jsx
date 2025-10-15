@@ -1,3 +1,4 @@
+
 import axios from "axios";
 import { useEffect } from "react";
 import { useState } from "react";
@@ -9,7 +10,6 @@ const Navbar = () => {
     const [isConnected, setIsConnected] = useState();
     const [infosOfUser, setInfosOfUser] = useState();
     const [profilClick, setProfilClick] = useState(false);
-    // const [isCompanie, setIsCompanie] = useState(false);
 
     
 
@@ -34,6 +34,8 @@ const Navbar = () => {
 
     }, [])
 
+
+
     const onDisconnect = async () => {
         try {
             await axios.post("http://localhost:4000/api/users/logout")
@@ -52,7 +54,6 @@ const Navbar = () => {
         location: infosOfUser?.data.location || "",
         siret: infosOfUser?.data.siret || "",
         description: infosOfUser?.data.description || "",
-
     }
 
     console.log("USER INFO", fullProfile)
@@ -88,15 +89,16 @@ const Navbar = () => {
 
 
                             </div>
+                            {/* Menu déroulant */}
                             {profilClick && (
                                 <div className="absolute bg-zinc-50 border border-zinc-500/20 p-6 mt-14 ml-40.5 w-44 h-auto rounded z-5">
                                     <p className="mb-2 text-center bg-red-800/80 border border-red-900 rounded-lg text-white">{fullProfile.role == "admin" ? `Administrator` : `${fullProfile.role}`}</p>
                                     <div className="bg-zinc-200 h-0.5 rounded mb-2"></div>
                                     <ul>
                                         {fullProfile.role == "admin" && <li className="text-red-900 font-semibold hover:bg-zinc-200 rounded"><Link to="/admin">Admin Panel</Link></li>}
-                                        {/* {isCompanie && infosOfUser.role != "admin" && <li className="text-purple-900 font-semibold hover:bg-zinc-200 rounded"><Link to="/compagnie">Companie Panel</Link></li>} */}
-                                        <li className="hover:bg-zinc-200 rounded"><button> <Link to="/user_panel">Profil</Link></button></li>
+                                        {fullProfile.role == "recrutor" && <li className="text-purple-900 font-semibold hover:bg-zinc-200 rounded"><Link to="/company">Companie Panel</Link></li>}
 
+                                        <li className="hover:bg-zinc-200 rounded"><button>Profil</button></li>
                                         <li className="hover:bg-zinc-200 rounded" onClick={onDisconnect}><button>Logout</button></li>
                                     </ul>
                                 </div>
