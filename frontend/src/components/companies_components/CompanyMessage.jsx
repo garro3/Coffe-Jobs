@@ -6,6 +6,7 @@ const CompanyMessage = () => {
 
     const [jobs, setJobs] = useState([]);
     const [company, setCompany] = useState([]);
+    const [infosUser, setInfosUser] = useState([]);
 
     useEffect(() => {
         // récupérer les jobs
@@ -16,15 +17,13 @@ const CompanyMessage = () => {
             ])
 
             const companyData = await getCompanyById(getInfo.data.id)
-
+            setInfosUser(getInfo)
             setCompany(companyData)
             setJobs(jobsData);
         }
         fetchData();
     }, [])
-
-    console.log(jobs)
-    console.log(company.jobs)
+    console.log(company)
 
 
     return (
