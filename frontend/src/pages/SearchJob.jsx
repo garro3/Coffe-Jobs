@@ -23,16 +23,16 @@ const SearchJob = () => {
 
                         </div>
                         <div className="col-span-2">
-                            {showBigCard ? <BigCard job={selectedJob} /> : (
-                                <div className="border rounded-lg border-zinc-200 p-4 flex items-center justify-center h-64">
-                                    <p className="text-zinc-500 text-lg">Cliquez sur "Learn more" pour voir les détails</p>
-                                </div>
-                            )}
+                            <div className="sticky top-22">
+                                {showBigCard ? <BigCard job={selectedJob} /> : (
+                                    <div className="border rounded-lg border-zinc-200 p-4 flex items-center justify-center h-64 bg-white">
+                                        <p className="text-zinc-500 text-lg">Cliquez sur "Learn more" pour voir les détails</p>
+                                    </div>
+                                )}
+                            </div>
                         </div>
                     </div>
-
                 </div>
-
             </div>
         </>
     )
