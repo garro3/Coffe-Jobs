@@ -24,8 +24,6 @@ const Company = () => {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-4">Company Panel</h1>
-      <p className="mb-6">Welcome, {companyInfo?.data?.name}</p>
       <div className="flex flex-col items-center justify-center bg-gray-50">
         <nav>
           <ul className="flex space-x-8">
