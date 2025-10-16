@@ -5,9 +5,7 @@ import { Link } from "react-router-dom";
 const User2 = () => {
     const [currentUser, setCurrentUser] = useState();
 
-    const [firstNameInput, setFirstNameInput] = useState('');
-    const [lastNameInput, setLastNameInput] = useState('');
-    const [passwordInput, setPassword] = useState('');
+   
 
     // Récupérer les infos de l'utilisateur connecté
     useEffect(() => {
@@ -23,13 +21,7 @@ const User2 = () => {
         getInfos();
     }, []);
 
-    // Initialiser les inputs avec les infos de l'utilisateur
-    useEffect(() => {
-        if (currentUser) {
-            setFirstNameInput(currentUser.name || '');
-            setLastNameInput(currentUser.lastName || '');
-        }
-    }, [currentUser]);
+  
 
    
     console.log("currentUser", currentUser)
@@ -57,7 +49,7 @@ const User2 = () => {
                             <span className="text-white text-lg md:text-xl font-bold">{currentUser?.data.name || "Unknown"}</span>
                         </div>
                         <div className="backdrop-blur-sm bg-white/30 p-3 md:p-4 rounded-2xl shadow-lg hover:bg-white/40 transition-all duration-300 flex-1 text-center">
-                            <span className="text-white text-lg md:text-xl font-bold">{currentUser?.data.lastName || "Unknown"}</span>
+                            <span className="text-white text-lg md:text-xl font-bold">{currentUser?.data.lastname || "Unknown"}</span>
                         </div>
                     </div>
 

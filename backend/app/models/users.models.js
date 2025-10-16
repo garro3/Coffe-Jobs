@@ -13,6 +13,14 @@ module.exports = (sequelize, DataTypes) => {
                 is: /^[a-zA-ZÀ-ÿ '-]+$/i // le nom ne doit contenir que des lettres, espaces, apostrophes et tirets
             }
         },
+        lastname: {
+            type: DataTypes.STRING,
+            allowNull: false,
+            validate: {
+                len: [2, 50], // le nom doit contenir entre 2 et 50 caractères
+                is: /^[a-zA-ZÀ-ÿ '-]+$/i // le nom ne doit contenir que des lettres, espaces, apostrophes et tirets
+            }
+        },
         email: {
             type: DataTypes.STRING,
             allowNull: false,
