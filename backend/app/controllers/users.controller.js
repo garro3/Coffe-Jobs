@@ -145,9 +145,9 @@ exports.getInfosByEmail = async (req, res) => {
         if (userType === 'company') {
             const company = await Company.findOne({ where: { email } });
             if (company) {
-                return res.status(200).send({ 
+                return res.status(200).send({
                     type: 'company',
-                    data: company 
+                    data: company
                 });
             } else {
                 return res.status(404).send({ message: "Company not found" });
@@ -155,9 +155,9 @@ exports.getInfosByEmail = async (req, res) => {
         } else {
             const user = await User.findOne({ where: { email } });
             if (user) {
-                return res.status(200).send({ 
+                return res.status(200).send({
                     type: 'user',
-                    data: user 
+                    data: user
                 });
             } else {
                 return res.status(404).send({ message: "User not found" });
@@ -216,8 +216,12 @@ exports.findOne = (req, res) => {
 }
 
 // Mettre à jour un user
-exports.update = (req, res) => {
+exports.update =  async (req, res) => {
     const id = req.params.id;
+
+     if (req.body.password_hash) {
+        req.body.password_hash = await bcrypt.hash(req.body.password_hash, 10);
+    }
 
     User.update(req.body, {
         where: { id: id }

@@ -5,6 +5,7 @@ import axios from "axios";
 const User = () => {
     const [user, setUser] = useState(null);
 
+    // Récupérer les infos de l'utilisateur connecté
     useEffect(() => {
         axios.get("/api/users/getInfos", { withCredentials: true })
             .then(res => setUser(res.data))
