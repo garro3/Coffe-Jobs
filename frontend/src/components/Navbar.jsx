@@ -51,23 +51,20 @@ const Navbar = () => {
     }
 
     let actualRole = "";
-    if(fullProfile.role === "admin"){
+    if (fullProfile.role === "admin") {
         actualRole = "Administrator";
-    }else if(fullProfile.role === "recrutor"){
+    } else if (fullProfile.role === "recrutor") {
         actualRole = "Company";
-    }else if (fullProfile.role === "applicant"){
+    } else if (fullProfile.role === "applicant") {
         actualRole = "Applicant";
     }
-    
 
-    console.log("USER INFO", fullProfile)
-    console.log(infosOfUser?.data)
 
     return (
         <div className="bg-white shadow-lg border-b border-gray-200 sticky top-0 z-50">
             <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-16">
-                    
+
                     {/* Logo */}
                     <div className="flex-shrink-0 flex items-center">
                         <Link to="/" className="flex items-center space-x-2 group">
@@ -83,16 +80,21 @@ const Navbar = () => {
                     {/* Navigation Links - Desktop */}
                     <div className="hidden md:block">
                         <div className="ml-10 flex items-baseline space-x-8">
-                            <Link 
-                                to="/" 
+                            <Link
+                                to="/"
                                 className="relative text-gray-600 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 group"
                             >
-                                <span className="relative z-10">Home</span>
+                                <span className="relative z-10 flex items-center">
+                                    <svg class="w-4 h-4 mr-2 transition-transform duration-300 group-hover:scale-110" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m4 12 8-8 8 8M6 10.5V19a1 1 0 0 0 1 1h3v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h3a1 1 0 0 0 1-1v-8.5" />
+                                    </svg>
+                                    <span className="relative z-10">Home</span>
+                                </span>
                                 <div className="absolute inset-0 bg-gradient-to-r from-purple-100 to-blue-100 rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                                 <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-600 to-blue-600 group-hover:w-full transition-all duration-300"></div>
                             </Link>
-                            <Link 
-                                to="/searchjob" 
+                            <Link
+                                to="/searchjob"
                                 className="relative text-gray-600 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 group"
                             >
                                 <span className="relative z-10 flex items-center">
@@ -104,8 +106,8 @@ const Navbar = () => {
                                 <div className="absolute inset-0 bg-gradient-to-r from-purple-100 to-blue-100 rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                                 <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-600 to-blue-600 group-hover:w-full transition-all duration-300"></div>
                             </Link>
-                            <Link 
-                                to="/" 
+                            <Link
+                                to="/"
                                 className="relative text-gray-600 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 group"
                             >
                                 <span className="relative z-10 flex items-center">
@@ -127,17 +129,17 @@ const Navbar = () => {
                                 <div className="text-sm text-gray-600">
                                     Hello, <span className="font-semibold text-gray-900">{fullProfile.name}</span>!
                                 </div>
-                                
+
                                 {/* Profile Dropdown */}
                                 <div className="relative">
-                                    <button 
+                                    <button
                                         onClick={() => setProfilClick(!profilClick)}
                                         className="relative flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-50 transition-colors duration-200"
                                     >
                                         <div className="relative">
-                                            <img 
-                                                src={`${infosOfUser?.data?.profile_image !== null && "http://localhost:4000" + infosOfUser?.data?.profile_image || '/user.png'}`} 
-                                                alt="Profile" 
+                                            <img
+                                                src={`${infosOfUser?.data?.profile_image !== null && "http://localhost:4000" + infosOfUser?.data?.profile_image || '/user.png'}`}
+                                                alt="Profile"
                                                 className="w-10 h-10 rounded-full border-2 border-gray-200 object-cover"
                                             />
                                         </div>
@@ -148,13 +150,12 @@ const Navbar = () => {
                                         <div className="absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
                                             {/* Role Badge */}
                                             <div className="px-4 py-2 border-b border-gray-100">
-                                                <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                                                    fullProfile.role === "admin" 
-                                                        ? "bg-red-100 text-red-800" 
-                                                        : fullProfile.role === "recrutor"
+                                                <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${fullProfile.role === "admin"
+                                                    ? "bg-red-100 text-red-800"
+                                                    : fullProfile.role === "recrutor"
                                                         ? "bg-purple-100 text-purple-800"
                                                         : "bg-blue-100 text-blue-800"
-                                                }`}>
+                                                    }`}>
                                                     {actualRole}
                                                 </span>
                                             </div>
@@ -162,8 +163,8 @@ const Navbar = () => {
                                             {/* Menu Items */}
                                             <div className="py-1">
                                                 {fullProfile.role === "admin" && (
-                                                    <Link 
-                                                        to="/admin" 
+                                                    <Link
+                                                        to="/admin"
                                                         className="flex items-center px-4 py-2 text-sm text-red-700 hover:bg-red-50 transition-colors duration-200"
                                                     >
                                                         <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -174,8 +175,8 @@ const Navbar = () => {
                                                     </Link>
                                                 )}
                                                 {fullProfile.role === "recrutor" && (
-                                                    <Link 
-                                                        to="/company" 
+                                                    <Link
+                                                        to="/company"
                                                         className="flex items-center px-4 py-2 text-sm text-purple-700 hover:bg-purple-50 transition-colors duration-200"
                                                     >
                                                         <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -184,8 +185,8 @@ const Navbar = () => {
                                                         Company Panel
                                                     </Link>
                                                 )}
-                                                <Link 
-                                                    to="/user_panel" 
+                                                <Link
+                                                    to="/user_panel"
                                                     className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors duration-200"
                                                 >
                                                     <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -193,7 +194,7 @@ const Navbar = () => {
                                                     </svg>
                                                     Profile
                                                 </Link>
-                                                <button 
+                                                <button
                                                     onClick={onDisconnect}
                                                     className="flex items-center w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors duration-200"
                                                 >
@@ -209,14 +210,14 @@ const Navbar = () => {
                             </div>
                         ) : (
                             <div className="flex items-center space-x-4">
-                                <Link 
-                                    to="/login" 
+                                <Link
+                                    to="/login"
                                     className="text-gray-600 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200"
                                 >
                                     Sign In
                                 </Link>
-                                <Link 
-                                    to="/register" 
+                                <Link
+                                    to="/register"
                                     className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-medium px-6 py-2 rounded-lg text-sm transition-all duration-200 transform hover:scale-105"
                                 >
                                     Sign Up
@@ -246,15 +247,15 @@ const Navbar = () => {
                 {mobileMenuOpen && (
                     <div className="md:hidden bg-white border-t border-gray-200">
                         <div className="px-2 pt-2 pb-3 space-y-1">
-                            <Link 
-                                to="/" 
+                            <Link
+                                to="/"
                                 className="relative block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-purple-600 hover:bg-gray-50 transition-all duration-300 group overflow-hidden"
                             >
                                 <span className="relative z-10">Home</span>
                                 <div className="absolute left-0 top-0 w-1 h-0 bg-gradient-to-b from-purple-600 to-blue-600 group-hover:h-full transition-all duration-300"></div>
                             </Link>
-                            <Link 
-                                to="/searchjob" 
+                            <Link
+                                to="/searchjob"
                                 className="relative block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-purple-600 hover:bg-gray-50 transition-all duration-300 group overflow-hidden"
                             >
                                 <span className="relative z-10 flex items-center">
@@ -265,8 +266,8 @@ const Navbar = () => {
                                 </span>
                                 <div className="absolute left-0 top-0 w-1 h-0 bg-gradient-to-b from-purple-600 to-blue-600 group-hover:h-full transition-all duration-300"></div>
                             </Link>
-                            <Link 
-                                to="/" 
+                            <Link
+                                to="/"
                                 className="relative block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-purple-600 hover:bg-gray-50 transition-all duration-300 group overflow-hidden"
                             >
                                 <span className="relative z-10 flex items-center">
@@ -284,9 +285,9 @@ const Navbar = () => {
                             <div className="pt-4 pb-3 border-t border-gray-200">
                                 <div className="flex items-center px-5">
                                     <div className="flex-shrink-0">
-                                        <img 
-                                            className="h-10 w-10 rounded-full border-2 border-gray-200 object-cover" 
-                                            src={`http://localhost:4000${infosOfUser?.data?.profile_image || '/user.png'}`} 
+                                        <img
+                                            className="h-10 w-10 rounded-full border-2 border-gray-200 object-cover"
+                                            src={`http://localhost:4000${infosOfUser?.data?.profile_image || '/user.png'}`}
                                             alt="Profile"
                                         />
                                     </div>
@@ -297,28 +298,28 @@ const Navbar = () => {
                                 </div>
                                 <div className="mt-3 px-2 space-y-1">
                                     {fullProfile.role === "admin" && (
-                                        <Link 
-                                            to="/admin" 
+                                        <Link
+                                            to="/admin"
                                             className="block px-3 py-2 rounded-md text-base font-medium text-red-700 hover:bg-red-50 transition-colors duration-200"
                                         >
                                             Admin Panel
                                         </Link>
                                     )}
                                     {fullProfile.role === "recrutor" && (
-                                        <Link 
-                                            to="/company" 
+                                        <Link
+                                            to="/company"
                                             className="block px-3 py-2 rounded-md text-base font-medium text-purple-700 hover:bg-purple-50 transition-colors duration-200"
                                         >
                                             Company Panel
                                         </Link>
                                     )}
-                                    <Link 
-                                        to="/user_panel" 
+                                    <Link
+                                        to="/user_panel"
                                         className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 transition-colors duration-200"
                                     >
                                         Profile
                                     </Link>
-                                    <button 
+                                    <button
                                         onClick={onDisconnect}
                                         className="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 transition-colors duration-200"
                                     >
@@ -328,14 +329,14 @@ const Navbar = () => {
                             </div>
                         ) : (
                             <div className="pt-4 pb-3 border-t border-gray-200 px-2 space-y-1">
-                                <Link 
-                                    to="/login" 
+                                <Link
+                                    to="/login"
                                     className="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-purple-600 hover:bg-gray-50 transition-colors duration-200"
                                 >
                                     Sign In
                                 </Link>
-                                <Link 
-                                    to="/register" 
+                                <Link
+                                    to="/register"
                                     className="block px-3 py-2 rounded-md text-base font-medium bg-gradient-to-r from-purple-600 to-blue-600 text-white text-center transition-all duration-200"
                                 >
                                     Sign Up

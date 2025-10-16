@@ -64,7 +64,7 @@ const AdminPage = () => {
                         <div className="p-6 border-b border-blue-700/30">
                             <div className="flex items-center space-x-3">
                                 <img 
-                                    src={`http://localhost:4000${currentUser?.data?.profile_image || '/uploads/default-profile.png'}`}
+                                    src={`${currentUser?.data?.profile_image !== null && "http://localhost:4000" + currentUser?.data?.profile_image || '/user.png'}`}
                                     alt="Admin"
                                     className="w-12 h-12 rounded-full border-2 border-blue-300/30 object-cover"
                                 />
