@@ -140,130 +140,133 @@ const CompanyJobs = () => {
   console.log(jobs);
 
   return (
-    <div className="container mx-auto p-4">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* Section de création/édition de job */}
-        
-
-        {/* Section d'affichage des jobs */}
-        <div className="bg-white p-6 rounded-lg shadow-md">
-          <h1 className="text-center font-bold text-xl mb-4">Jobs list</h1>
-          {Array.isArray(company.jobs) && company.jobs.length === 0 ? (
-            <div className="text-center text-zinc-600">
-              You don't have posted a job yet. <br />
-              Go to <span className="text-blue-400">Jobs section</span> and add
-              some job!
-            </div>
-          ) : (
-            <div className="space-y-4 overflow-y-auto max-h-125">
-              {Array.isArray(company.jobs) &&
-                company.jobs.map((item, key) => {
-                  return (
-                    <div
-                      className="w-full border border-zinc-400 rounded p-4 hover:bg-gray-50"
-                      key={key}
-                    >
-                      <div className="flex justify-between items-center">
-                        <h1 className="font-bold text-lg">{item?.title}</h1>
-                        <button
-                          onClick={() => startEditJob(item)}
-                          className="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600 text-sm"
-                        >
-                          Edit
-                        </button>
+    <div className="min-h-screen w-full bg-gradient-to-br from-purple-100 via-zinc-50 to-blue-100 py-12">
+      <div className="max-w-6xl mx-auto px-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Section d'affichage des jobs */}
+          <div className="bg-white rounded-xl shadow border border-zinc-100 p-6">
+            <h1 className="text-center font-bold text-xl text-zinc-800 mb-4">Jobs List</h1>
+            <div className="bg-zinc-200 h-0.5 rounded mb-4"></div>
+            
+            {Array.isArray(company.jobs) && company.jobs.length === 0 ? (
+              <div className="text-center text-zinc-500 text-sm py-8">
+                You don't have posted a job yet. <br />
+                Go to <span className="text-purple-600 font-medium">Jobs section</span> and add some job!
+              </div>
+            ) : (
+              <div className="space-y-3 overflow-y-auto max-h-96">
+                {Array.isArray(company.jobs) &&
+                  company.jobs.map((item, key) => {
+                    return (
+                      <div
+                        className="w-full border border-zinc-200 rounded-lg p-4 hover:shadow-md transition"
+                        key={key}
+                      >
+                        <div className="flex justify-between items-center mb-2">
+                          <h1 className="font-bold text-lg text-zinc-800">{item?.title}</h1>
+                          <button
+                            onClick={() => startEditJob(item)}
+                            className="bg-purple-600 text-white px-3 py-1 rounded-lg hover:bg-purple-700 text-sm transition"
+                          >
+                            Edit
+                          </button>
+                        </div>
+                        <p className="text-sm text-zinc-600 line-clamp-2">
+                          {item?.description}
+                        </p>
                       </div>
-                      <p className="text-sm text-zinc-500 mt-2">
-                        {item?.description}
-                      </p>
-                    </div>
-                  );
-                })}
-            </div>
-          )}
-        </div>
-        <div className="bg-white p-6 rounded-lg shadow-md">
-          <h3 className="text-lg font-semibold mb-4">
-            {isEditing ? "Edit Job" : "Create a Job"}
-          </h3>
+                    );
+                  })}
+              </div>
+            )}
+          </div>
 
-          <form
-            onSubmit={
-              isEditing ? (e) => handleEditJob(e, editingJobId) : handleSubmit
-            }
-            className="grid grid-cols-1 gap-4"
-          >
-            {/* Champ Titre */}
-            <div>
-              <label className="block font-bold mb-2">Title</label>
-              <input
-                type="text"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                className="w-full p-2 border border-gray-300 rounded focus:ring-blue-500 focus:border-blue-500"
-                required
-              />
-            </div>
+          {/* Section de création/édition de job */}
+          <div className="bg-white rounded-xl shadow border border-zinc-100 p-6">
+            <h3 className="text-xl font-bold text-zinc-800 mb-4 text-center">
+              {isEditing ? "Edit Job" : "Create a Job"}
+            </h3>
+            <div className="bg-zinc-200 h-0.5 rounded mb-6"></div>
 
-            {/* Champ Description */}
-            <div>
-              <label className="block font-bold mb-2">Description</label>
-              <textarea
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                className="w-full p-2 border border-gray-300 rounded focus:ring-blue-500 focus:border-blue-500"
-                rows="3"
-                required
-              />
-            </div>
-
-            {/* Champ Salaire */}
-            <div>
-              <label className="block font-bold mb-2">Salary</label>
-              <input
-                type="number"
-                value={salary}
-                onChange={(e) => setSalary(e.target.value)}
-                className="w-full p-2 border border-gray-300 rounded focus:ring-blue-500 focus:border-blue-500"
-                required
-              />
-            </div>
-
-            {/* Champ Localisation */}
-            <div>
-              <label className="block font-bold mb-2">Location</label>
-              <input
-                type="text"
-                value={location}
-                onChange={(e) => setLocation(e.target.value)}
-                className="w-full p-2 border border-gray-300 rounded focus:ring-blue-500 focus:border-blue-500"
-                required
-              />
-            </div>
-
-            {/* Bouton de soumission */}
-            <button
-              type="submit"
-              className="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 mt-4"
+            <form
+              onSubmit={
+                isEditing ? (e) => handleEditJob(e, editingJobId) : handleSubmit
+              }
+              className="grid grid-cols-1 gap-4"
             >
-              {isEditing ? "Update Job" : "Create Job"}
-            </button>
+              {/* Champ Titre */}
+              <div>
+                <label className="block font-semibold text-zinc-700 mb-2">Title</label>
+                <input
+                  type="text"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  className="w-full p-3 border border-zinc-300 rounded-lg focus:ring-purple-500 focus:border-purple-500"
+                  required
+                />
+              </div>
 
-            {/* Bouton d'annulation en mode édition */}
-            {isEditing && (
+              {/* Champ Description */}
+              <div>
+                <label className="block font-semibold text-zinc-700 mb-2">Description</label>
+                <textarea
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  className="w-full p-3 border border-zinc-300 rounded-lg focus:ring-purple-500 focus:border-purple-500"
+                  rows="3"
+                  required
+                />
+              </div>
+
+              {/* Champ Salaire */}
+              <div>
+                <label className="block font-semibold text-zinc-700 mb-2">Salary</label>
+                <input
+                  type="number"
+                  value={salary}
+                  onChange={(e) => setSalary(e.target.value)}
+                  className="w-full p-3 border border-zinc-300 rounded-lg focus:ring-purple-500 focus:border-purple-500"
+                  required
+                />
+              </div>
+
+              {/* Champ Localisation */}
+              <div>
+                <label className="block font-semibold text-zinc-700 mb-2">Location</label>
+                <input
+                  type="text"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  className="w-full p-3 border border-zinc-300 rounded-lg focus:ring-purple-500 focus:border-purple-500"
+                  required
+                />
+              </div>
+
+              {/* Bouton de soumission */}
               <button
-                type="button"
-                onClick={cancelEdit}
-                className="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600 mt-2"
+                type="submit"
+                className="bg-purple-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-purple-700 transition mt-2"
               >
-                Cancel
+                {isEditing ? "Update Job" : "Create Job"}
               </button>
-            )}
 
-            {/* Message de retour */}
-            {message && (
-              <p className="mt-2 text-green-600 font-semibold">{message}</p>
-            )}
-          </form>
+              {/* Bouton d'annulation en mode édition */}
+              {isEditing && (
+                <button
+                  type="button"
+                  onClick={cancelEdit}
+                  className="bg-zinc-400 text-white px-4 py-2 rounded-lg font-medium hover:bg-zinc-500 transition"
+                >
+                  Cancel
+                </button>
+              )}
+
+              {/* Message de retour */}
+              {message && (
+                <p className="mt-2 text-green-600 font-semibold text-center">{message}</p>
+              )}
+            </form>
+          </div>
         </div>
       </div>
     </div>
