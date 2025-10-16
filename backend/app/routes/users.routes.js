@@ -3,6 +3,10 @@ const router = express.Router();
 const users = require('../controllers/users.controller')
 const verifyToken = require("../middleware/auth.middleware");
 const checkRole = require('../middleware/role.middleware');
+const multer = require('multer');
+const path = require('path');
+const db = require('../models')
+const User = db.users;
 
 
 // récupérer un user par son email
@@ -25,11 +29,37 @@ router.post("/unified-login", users.unifiedLogin);
 // récupérer tous les users
 router.get("/", verifyToken, users.findAll);
 // recupérer un user par son id
-router.get("/:id" , verifyToken, checkRole('admin'), users.findOne);
+router.get("/:id", verifyToken, checkRole('admin'), users.findOne);
 
 // mettre à jour un user par son id
 router.put("/:id", verifyToken, checkRole('admin'), users.update);
 // supprimer un user par son id
 router.delete("/:id", verifyToken, checkRole('admin'), users.delete);
+
+// multer config
+const storage = multer.diskStorage({
+    destination: (req, file, cb) => {
+        cb(null, '../uploads/');
+    },
+    filename: (req, file, cb) => {
+        cb(null, `${Date.now()}-${file.originalname}`)
+    }
+})
+
+const upload = multer({ storage })
+
+// route pour upload l'image
+router.post('/upload-profile-image', verifyToken, upload.single('profile_image'), async (req, res) => {
+    try {
+        console.log("fichier reçu :", req.file)
+        const userId = req.user.id;
+        const imagePath = `/uploads/${req.file.filename}`;
+
+        await User.update({ profile_image: imagePath }, { where: { id: userId } });
+        res.status(200).send({ message: "Image uploded successfully.", profile_image: imagePath })
+    } catch (err) {
+        console.log("Error when upload image: ", err)
+    }
+})
 
 module.exports = router;
