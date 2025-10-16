@@ -52,17 +52,17 @@ const ListUser = () => {
     }, [])
 
     const handleDelete = async (id) => {
-        if (!window.confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?')) {
+        if (!window.confirm('Are you sure you want to delete this user?')) {
             return;
         }
         try {
             await axios.delete(`http://localhost:4000/api/users/${id}`)
             setUsers(users.filter(user => user.id !== id))
-            setMessage("Utilisateur supprimé avec succès")
+            setMessage("User deleted successfully")
             setTimeout(() => setMessage(""), 3000)
         } catch (err) {
             console.log(err)
-            setMessage("Erreur lors de la suppression")
+            setMessage("Error deleting user")
             setTimeout(() => setMessage(""), 3000)
         }
     }
@@ -78,7 +78,7 @@ const ListUser = () => {
 
     const sendChange = async (id) => {
         if (newUser === "" && newRole === "") {
-            setMessage("Veuillez remplir au moins un champ")
+            setMessage("Please fill at least one field")
             setTimeout(() => setMessage(""), 3000)
             return;
         }
@@ -94,17 +94,16 @@ const ListUser = () => {
                 data: updateData
             })
             
-            // Update local state
             setUsers(users.map(user => 
                 user.id === id ? { ...user, ...updateData } : user
             ))
             setCurrentUser({ ...currentUser, ...updateData })
             
-            setMessage("Modifications sauvegardées avec succès")
+            setMessage("Changes saved successfully")
             setTimeout(() => setMessage(""), 3000)
 
         } catch (err) {
-            setMessage("Erreur lors de la modification")
+            setMessage("Error updating user")
             setTimeout(() => setMessage(""), 3000)
             console.log(err)
         }
@@ -147,7 +146,7 @@ const ListUser = () => {
             {/* Alert Messages */}
             {message && (
                 <div className={`mb-6 p-4 rounded-lg border ${
-                    message.includes('succès') || message.includes('sauvegardées') 
+                    message.includes('successfully') 
                         ? 'bg-green-50 border-green-200 text-green-800' 
                         : 'bg-red-50 border-red-200 text-red-800'
                 }`}>
@@ -233,7 +232,7 @@ const ListUser = () => {
                             <div className="px-4 py-3 border-t border-gray-200 bg-gray-50">
                                 <div className="flex items-center justify-between">
                                     <div className="text-sm text-gray-700">
-                                        Page <span className="font-medium">{page}</span> sur <span className="font-medium">{totalPages}</span>
+                                        Page <span className="font-medium">{page}</span> of <span className="font-medium">{totalPages}</span>
                                     </div>
                                     <div className="flex gap-2">
                                         <button
@@ -241,7 +240,7 @@ const ListUser = () => {
                                             disabled={page === 1}
                                             className="relative inline-flex items-center px-3 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
                                         >
-                                            Before
+                                            Previous
                                         </button>
                                         <button
                                             onClick={() => setPage(p => Math.min(totalPages, p + 1))}
@@ -281,8 +280,8 @@ const ListUser = () => {
                                             currentUser.role === 'recrutor' ? 'bg-purple-100 text-purple-800' :
                                             'bg-green-100 text-green-800'
                                         }`}>
-                                            {currentUser.role === 'admin' ? 'Administrateur' : 
-                                             currentUser.role === 'recrutor' ? 'Recruteur' : 'Candidat'}
+                                            {currentUser.role === 'admin' ? 'Administrator' : 
+                                             currentUser.role === 'recrutor' ? 'Recruiter' : 'Applicant'}
                                         </span>
                                     </div>
                                 </div>
@@ -301,7 +300,7 @@ const ListUser = () => {
                                     </div>
                                     
                                     <div>
-                                        <label className="block text-sm font-medium text-gray-700 mb-2">Rôle</label>
+                                        <label className="block text-sm font-medium text-gray-700 mb-2">Role</label>
                                         <select
                                             value={newRole}
                                             onChange={(e) => setNewRole(e.target.value)}

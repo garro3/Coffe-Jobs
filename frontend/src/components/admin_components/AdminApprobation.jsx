@@ -34,7 +34,6 @@ const AdminApprobation = () => {
                 approved: approveState,
             })
             
-            // Update local state
             setCompagnies(compagnies.map(company => 
                 company.id === id ? { ...company, approved: approveState } : company
             ));
@@ -55,7 +54,6 @@ const AdminApprobation = () => {
         try{
             await axios.delete(`http://localhost:4000/api/compagnies/${id}`)
             
-            // Update local state
             setCompagnies(compagnies.filter(company => company.id !== id));
             
             setMessage("Company deleted successfully");
@@ -67,7 +65,6 @@ const AdminApprobation = () => {
         }
     }
 
-    // Filter companies based on search term
     const filteredCompanies = compagnies.filter(company => 
         company.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         company.location?.toLowerCase().includes(searchTerm.toLowerCase()) ||

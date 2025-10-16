@@ -34,17 +34,17 @@ const ListCompanies = () => {
     }, [])
 
     const handleDelete = async (company) => {
-        if (!window.confirm(`Êtes-vous sûr de vouloir supprimer l'entreprise "${company.name}" ?`)) {
+        if (!window.confirm(`Are you sure you want to delete the company "${company.name}"?`)) {
             return;
         }
         try {
             await axios.delete(`http://localhost:4000/api/compagnies/${company.id}`)
             setCompanies(companies.filter(c => c.id !== company.id))
-            setMessage("Entreprise supprimée avec succès")
+            setMessage("Company deleted successfully")
             setTimeout(() => setMessage(""), 3000)
         } catch (err) {
             console.log(err)
-            setMessage("Erreur lors de la suppression")
+            setMessage("Error deleting company")
             setTimeout(() => setMessage(""), 3000)
         }
     }
@@ -74,17 +74,16 @@ const ListCompanies = () => {
                 }
             })
             
-            // Update local state
             setCompanies(companies.map(company => 
                 company.id === id ? { ...company, name: newName } : company
             ))
             setCurrentCompany({ ...currentCompany, name: newName })
             
-            setMessage("Modifications sauvegardées avec succès")
+            setMessage("Changes saved successfully")
             setTimeout(() => setMessage(""), 3000)
 
         } catch (err) {
-            setMessage("Erreur lors de la modification")
+            setMessage("Error updating company")
             setTimeout(() => setMessage(""), 3000)
             console.log(err)
         }
@@ -126,7 +125,7 @@ const ListCompanies = () => {
             {/* Alert Messages */}
             {message && (
                 <div className={`mb-6 p-4 rounded-lg border ${
-                    message.includes('succès') || message.includes('sauvegardées') 
+                    message.includes('successfully') 
                         ? 'bg-green-50 border-green-200 text-green-800' 
                         : 'bg-red-50 border-red-200 text-red-800'
                 }`}>
@@ -155,7 +154,7 @@ const ListCompanies = () => {
                                     </svg>
                                     <h3 className="mt-2 text-sm font-medium text-gray-900">Aucune entreprise trouvée</h3>
                                     <p className="mt-1 text-sm text-gray-500">
-                                        {searchTerm ? "Essayez de modifier votre recherche" : "Aucune entreprise n'est encore enregistrée"}
+                                        {searchTerm ? "Try modifying your search" : "No companies registered yet"}
                                     </p>
                                 </div>
                             ) : (
@@ -193,7 +192,7 @@ const ListCompanies = () => {
                                                 }}
                                                 className="flex-1 bg-purple-600 hover:bg-purple-700 text-white text-sm font-medium py-2 px-3 rounded-md transition-colors"
                                             >
-                                                Modifier
+                                                Edit
                                             </button>
                                             <button
                                                 onClick={(e) => {
