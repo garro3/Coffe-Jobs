@@ -59,31 +59,86 @@ const CompanyProfil = () => {
 
   return (
     <div>
-      {/* Titre de la section profil */}
-      <h2 className="text-xl font-semibold mb-4">Company Profile</h2>
-
       {/* Section d'affichage des informations actuelles de la société */}
-      <div className="bg-white p-6 rounded-lg shadow-md w-1/2 m-10">
-        <p>Name: {companyInfo?.data?.name}</p>
-        <p>Email: {companyInfo?.data?.email}</p>
-        <p>Address: {companyInfo?.data?.location}</p>
-        <p>Description: {companyInfo?.data?.description}</p>
-        <p>SIRET: {companyInfo?.data?.siret}</p>
+      <div className="mt-10">
+        <div className="bg-white rounded-xl shadow-md border border-gray-200 p-6 max-w-md mx-auto">
+          {/* Logo de l'entreprise */}
+          <div className="flex justify-center mb-4">
+            <img
+              src={companyInfo?.data?.logo || "default-logo.png"}
+              alt={`${companyInfo?.data?.name} logo`}
+              className="w-24 h-24 object-cover rounded-full border-4 border-purple-500 shadow-lg"
+            />
+          </div>
 
-        {/* Bouton pour déclencher l'édition */}
-        <div className="mt-4">
-          <button
-            onClick={() => setIsEditing(true)}
-            className="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700"
-          >
-            Edit Profile
-          </button>
+          {/* Nom de l'entreprise */}
+          <h1 className="text-2xl font-bold text-center text-gray-800 mb-2">
+            {companyInfo?.data?.name || "Nom de l'entreprise"}
+          </h1>
+
+          {/* Localisation */}
+          <p className="text-center text-gray-600 text-sm mb-4">
+            {companyInfo?.data?.location || "Localisation inconnue"}
+          </p>
+
+          {/* Description */}
+          <p className="text-gray-700 text-sm leading-relaxed mb-4">
+            {companyInfo?.data?.description ||
+              "Cette entreprise n'a pas encore ajouté de description."}
+          </p>
+          {/* SIRET */}
+          <p className="text-gray-700 text-sm leading-relaxed mb-4">
+            <strong>SIRET :</strong>{" "}
+            {companyInfo?.data?.siret ||
+              "Cette entreprise n'a pas encore ajouté de SIRET."}
+          </p>
+
+          {/* Informations supplémentaires */}
+          <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
+            <h2 className="text-lg font-semibold text-purple-700 mb-2">
+              Informations supplémentaires
+            </h2>
+            <ul className="text-sm text-gray-600 space-y-1">
+              <li>
+                <strong>Nombre d'employés :</strong>{" "}
+                {companyInfo?.data?.employees || "N/A"}
+              </li>
+              <li>
+                <strong>Site web :</strong>{" "}
+                {companyInfo?.data?.website ? (
+                  <a
+                    href={companyInfo.data.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-purple-600 hover:underline"
+                  >
+                    {companyInfo.data.website}
+                  </a>
+                ) : (
+                  "Non disponible"
+                )}
+              </li>
+              <li>
+                <strong>Industrie :</strong>{" "}
+                {companyInfo?.data?.industry || "Non spécifiée"}
+              </li>
+            </ul>
+          </div>
+
+          {/* Bouton pour déclencher l'édition */}
+          <div className="mt-4">
+            <button
+              onClick={() => setIsEditing(true)}
+              className="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700"
+            >
+              Edit Profile
+            </button>
+          </div>
         </div>
       </div>
-
       {/* Formulaire d'édition - s'affiche seulement si isEditing est true */}
       {isEditing && (
-        <div className="bg-white p-6 rounded-lg shadow-md w-1/2 m-10">
+        <div className="bg-white p-6 rounded-lg shadow-md w-1/2 max-w-md mx-auto mt-10">
           <h3 className="text-lg font-semibold mb-4">
             Edit Company Information
           </h3>
