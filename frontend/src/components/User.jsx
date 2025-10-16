@@ -88,106 +88,119 @@ const User = () => {
 
     return (
         <div>
-            <div class="bg-zinc-100 h-screen items-center justify-center flex">
-                <div class="bg-gradient-to-b from-purple-300 to-purple-400  p-5 rounded-xl w-[500px] flex-col flex items-center">
-                    <button class=" bg-purple-400 rounded-full w-60 h-60  border border-black mt-10 "></button>
-
-                    <div class="flex gap-10 mt-10">
-                        <div>
-                            <a class="text-white text-2xl font-bold bg-white/25 p-2 mb-1 rounded-xl w-fit"><span>{currentUser?.data.name || "Inconnu"}</span></a>
-
-
-                        </div>
-                        <div>
-                            <a class=" text-white text-2xl font-bold bg-white/25 p-2 mb-1 rounded-xl w-fit"> <span>{currentUser?.data.lastName || "Inconnu"}</span></a>
-
-
+            <div className="bg-gradient-to-br from-zinc-50 to-zinc-100 min-h-screen p-4 md:p-8 flex flex-col lg:flex-row gap-4 md:gap-8 items-center lg:items-start justify-center">
+                {/* Profile Card */}
+                <div className="bg-gradient-to-br from-purple-400 to-purple-500 p-4 md:p-8 rounded-2xl w-full max-w-[500px] flex-col flex items-center shadow-xl">
+                    {/* Profile Picture */}
+                    <div className="relative">
+                        <button className="bg-white rounded-full w-48 h-48 border-4 border-purple-200 shadow-lg hover:scale-105 transition-transform duration-300 overflow-hidden">
+                            {/* Add profile picture here */}
+                        </button>
+                        <div className="absolute -bottom-2 right-0 bg-purple-600 p-2 rounded-full shadow-lg">
+                            <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                            </svg>
                         </div>
                     </div>
 
-                    <div className="w-full flex flex-col items-start px-4 mt-10">
-                        <a className="text-white text-2xl font-bold bg-white/25 p-2 mb-1 rounded-xl w-fit">
-                            Email: {currentUser?.data?.email || "Inconnu"}
-                        </a>
-                        <a className=" text-white text-2xl font-bold bg-white/25 p-2 mb-1 rounded-xl w-fit">
-                            Phone: 0{currentUser?.data?.num || "Inconnu"}
-                        </a>
-                        <a className="text-white text-2xl font-bold bg-white/25 p-2 mb-1 rounded-xl w-fit">
-                            Role: {currentUser?.data?.role || "Inconnu"}
-                        </a>
+                    {/* Name Section */}
+                    <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 mt-8 w-full">
+                        <div className="backdrop-blur-sm bg-white/30 p-3 md:p-4 rounded-2xl shadow-lg hover:bg-white/40 transition-all duration-300 flex-1 text-center">
+                            <span className="text-white text-lg md:text-xl font-bold">{currentUser?.data.name || "Unknown"}</span>
+                        </div>
+                        <div className="backdrop-blur-sm bg-white/30 p-3 md:p-4 rounded-2xl shadow-lg hover:bg-white/40 transition-all duration-300 flex-1 text-center">
+                            <span className="text-white text-lg md:text-xl font-bold">{currentUser?.data.lastName || "Unknown"}</span>
+                        </div>
                     </div>
 
+                    {/* User Info */}
+                    <div className="w-full space-y-4 mt-8">
+                        <div className="backdrop-blur-sm bg-white/30 p-4 rounded-2xl shadow-lg hover:bg-white/40 transition-all duration-300">
+                            <span className="text-white text-xl font-bold">
+                                Email: {currentUser?.data?.email || "Unknown"}
+                            </span>
+                        </div>
+                        <div className="backdrop-blur-sm bg-white/30 p-4 rounded-2xl shadow-lg hover:bg-white/40 transition-all duration-300">
+                            <span className="text-white text-xl font-bold">
+                                Phone: {currentUser?.data?.num ? `0${currentUser.data.num}` : "Unknown"}
+                            </span>
+                        </div>
+                        <div className="backdrop-blur-sm bg-white/30 p-4 rounded-2xl shadow-lg hover:bg-white/40 transition-all duration-300">
+                            <span className="text-white text-xl font-bold">
+                                Role: {currentUser?.data?.role || "Unknown"}
+                            </span>
+                        </div>
+                    </div>
 
-                    <div class="flex justify-center w-full mt-4">
-                        <button class="text-white text-2xl font-bold bg-white/25 p-2 mb-1 rounded-xl w-fit flex items-center justify-center"><Link to="/user_panel2">➡️Application</Link></button>
+                    {/* Application Button */}
+                    <div className="mt-8 w-full">
+                        <Link to="/user_panel2" className="block">
+                            <button className="w-full backdrop-blur-sm bg-purple-600/90 p-4 rounded-2xl shadow-lg text-white text-xl font-bold hover:bg-purple-700/90 transition-all duration-300 flex items-center justify-center gap-2">
+                                Applications <span className="text-2xl">➡️</span>
+                            </button>
+                        </Link>
                     </div>
                 </div>
 
-
-
-                <div class="bg-zinc-100 h-screen items-center justify-center flex">
-                    <div class=" h-[85%] w-[900px] flex-col flex items-center">
-                        <a class="  mb-15 font-bold text-6xl">Change your informations</a>
-                        <div class="bg-gradient-to-b from-purple-300 to-purple-400  p-5 rounded-xl">
-                            <div class="flex gap-30 mb-5">
-                                <div>
-                                    <a class=" text-2xl font-bold bg-white/25 p-2 mb-1 rounded-xl w-fit flex flex-col">First Name</a>
-                                    <input type="text" placeholder="Search" class=" bg-white w-60 h-10 rounded-lg "
-                                        value={firstNameInput}
-                                        onChange={e => setFirstNameInput(e.target.value)} />
-                                </div>
-                                <div>
-                                    <a class="   text-2xl font-bold bg-white/25 p-2 mb-1 rounded-xl w-fit flex flex-col">Last Name</a>
-                                    <input type="text" placeholder="Search" class=" bg-white w-60 h-10 rounded-lg "
-                                        value={lastNameInput}
-                                        onChange={e => setLastNameInput(e.target.value)} />
-                                </div>
-                            </div>
-                            <div class="flex gap-30">
-                                <div>
-                                    <a class="    text-2xl font-bold bg-white/25 p-2 mb-1 rounded-xl w-fit flex flex-col">Password</a>
-                                    <input type="text" placeholder="Search" class=" bg-white w-60 h-10 rounded-lg "
-                                        value={passwordInput}
-                                        onChange={e => setPassword(e.target.value)} />
-
-                                </div>
-                                <div>
-
-                                    <button onClick={handleChange}
-                                        class=" bg-green-400 square-full w-60 h-10 mt-12 rounded-xl font-bold text-2xl text-white  hover:border hover:border-black">Change</button>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        <div className="bg-zinc-100 h-[600px] w-[500px] flex flex-col items-center p-4">
-                            <h1 className="mt-2 font-bold text-4xl mb-4">Reception Box</h1>
-
-                            {/* Zone scrollable - hauteur fixe + overflow visible en permanence */}
-                            <div
-                                className="bg-gradient-to-b from-purple-300 to-purple-400   max-w-[500px] overflow-y-scroll rounded-2xl border border-black h-[300px] p-4"
-                                style={{
-                                    scrollbarWidth: "none", // Firefox
-                                    msOverflowStyle: "none" // IE 10+
-                                }}
-                            >
-                                {Array.from({ length: 15 }).map((_, i) => (
-                                    <div
-                                        key={i}
-                                        className="h-[80px] w-[400px] max-w-full flex-shrink-0 flex items-center  justify-center mb-5 rounded-md bg-zinc-100"
-                                        style={{ WebkitScrollbar: "none" }} // Chrome/Safari
-                                    >
-                                        Item {i + 1}
+                {/* Edit Profile Section */}
+                <div className="flex flex-col gap-4 md:gap-8 w-full lg:w-auto">
+                    {/* Change Information Form */}
+                    <div className="bg-white p-4 md:p-8 rounded-2xl shadow-xl w-full max-w-[900px]">
+                        <h2 className="text-2xl md:text-4xl font-bold text-purple-600 mb-4 md:mb-8">Update Your Profile</h2>
+                        <div className="bg-gradient-to-br from-purple-400 to-purple-500 p-8 rounded-2xl space-y-6">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
+                                {/* Input Fields */}
+                                {[
+                                    { label: "First Name", value: firstNameInput, onChange: setFirstNameInput },
+                                    { label: "Last Name", value: lastNameInput, onChange: setLastNameInput },
+                                    { label: "Password", value: passwordInput, onChange: setPassword, type: "password" }
+                                ].map((field) => (
+                                    <div key={field.label} className="space-y-2">
+                                        <label className="block text-white text-lg font-semibold bg-white/20 p-2 rounded-xl">
+                                            {field.label}
+                                        </label>
+                                        <input
+                                            type={field.type || "text"}
+                                            value={field.value}
+                                            onChange={(e) => field.onChange(e.target.value)}
+                                            className="w-full h-12 rounded-xl px-4 border-2 border-transparent focus:border-purple-600 outline-none transition-all duration-300"
+                                            placeholder={`Enter your ${field.label.toLowerCase()}`}
+                                        />
                                     </div>
                                 ))}
                             </div>
+                            
+                            {/* Save Button */}
+                            <button
+                                onClick={handleChange}
+                                className="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 rounded-xl shadow-lg transition-all duration-300 text-xl mt-6"
+                            >
+                                Save Changes
+                            </button>
+                        </div>
+                    </div>
 
+                    {/* Reception Box */}
+                    <div className="bg-white p-4 md:p-8 rounded-2xl shadow-xl w-full max-w-[900px]">
+                        <h2 className="text-2xl md:text-4xl font-bold text-purple-600 mb-4 md:mb-8">Messages</h2>
+                        <div className="bg-gradient-to-br from-purple-400 to-purple-500 rounded-2xl p-6">
+                            <div className="bg-white/10 backdrop-blur-sm h-[400px] rounded-xl overflow-hidden">
+                                <div className="h-full overflow-y-auto scrollbar-hide p-4 space-y-4">
+                                    {Array.from({ length: 15 }).map((_, i) => (
+                                        <div
+                                            key={i}
+                                            className="bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-all duration-300"
+                                        >
+                                            Message {i + 1}
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     );
-
 };
 export default User;

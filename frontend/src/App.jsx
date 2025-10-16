@@ -10,27 +10,27 @@ import User_panel2 from "./pages/User_panel2";
 import CompanyPanel from "./pages/CompanyPanel";
 import Footer from "./components/Footer";
 
-
-
 function App() {
   return (
-    <>
+    <div className="flex flex-col min-h-screen">
       <Router>
         <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />}></Route>
-          <Route path="/searchjob" element={<SearchJob />}></Route>
-          <Route path="/login" element={<Login />}></Route>
-          <Route path="/register" element={<RegisterPage />}></Route>œ
-          <Route path="/admin" element={<AdminPage />}></Route>
-          <Route path="/company" element={<CompanyPanel />}></Route>
-          <Route path="/user_panel" element={<User_panel />}></Route>
-          <Route path="/user_panel2" element={<User_panel2 />}></Route>
-        </Routes>
+        <main className="flex-grow">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/searchjob" element={<SearchJob />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/admin" element={<AdminPage />} />
+            <Route path="/company" element={<CompanyPanel />} />
+            <Route path="/user_panel" element={<User_panel />} />
+            <Route path="/user_panel2" element={<User_panel2 />} />
+          </Routes>
+        </main>
         <Footer />
       </Router>
-    </>
-  )
+    </div>
+  );
 }
 
-export default App
+export default App;
