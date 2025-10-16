@@ -114,7 +114,7 @@ Créer un fichier `.env` dans le dossier backend :
 DB_HOST=localhost
 DB_USER=mysql
 DB_PASSWORD=your_password
-DB_NAME=jobboard4
+DB_NAME=jobboard
 PORT=4000
 JWT_TOKEN=your_secret_jwt_key
 ```
