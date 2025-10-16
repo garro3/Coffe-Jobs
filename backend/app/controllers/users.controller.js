@@ -19,11 +19,13 @@ exports.create = async (req, res) => {
     // encryption bcrypt
     const hashpass = await bcrypt.hash(req.body.password_hash, 10)
 
+    const roleChoosen = req.body.role !== "applicant" || "recrutor" ? "applicant" : req.body.role;
+
     const user = {
         name: req.body.name || "",
         email: req.body.email,
         password_hash: hashpass,
-        role: req.body.role || "applicant",
+        role: roleChoosen || "applicant",
         num: req.body.num || null
     }
 

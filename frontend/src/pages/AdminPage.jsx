@@ -3,6 +3,7 @@ import axios from "axios";
 import ListUser from "../components/admin_components/ListUser";
 import CreateUser from "../components/admin_components/CreateUser";
 import ListCompanies from "../components/admin_components/ListCompanies";
+import AdminApprobation from "../components/admin_components/AdminApprobation";
 
 const AdminPage = () => {
     const [choose, setChoose] = useState("");
@@ -43,7 +44,7 @@ const AdminPage = () => {
                         <h1 className="font-bold text-xl mt-8">Manage enterprise</h1>
                         <ul className="ml-2 mt-2">
                             <li><button className="" onClick={() => setChoose("list_enterprise")}>List of enterprise</button></li>
-                            <li>Approve enterprise</li>
+                            <li><button className="" onClick={() => setChoose("admin_approb")}>Approbe enterprise</button></li>
                             <li>Create enterprise</li>
                         </ul>
                     </div>
@@ -75,6 +76,13 @@ const AdminPage = () => {
                 {choose == "list_enterprise" && (
                     <div className="col-span-4">
                         <ListCompanies />
+                    </div>
+
+                )}
+
+                {choose == "admin_approb" && (
+                    <div className="col-span-4">
+                        <AdminApprobation />
                     </div>
 
                 )}

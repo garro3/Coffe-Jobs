@@ -27,7 +27,7 @@ exports.create = async (req, res) => {
             approved: req.body.approved || false,
             email: req.body.email || "",
             password_hash: hashpass,
-            role: req.body.role || "recrutor",
+            role: "recrutor",
             description: req.body.description || ""
         }
 
