@@ -51,46 +51,141 @@ const Register = ({ onRegistrationSuccess }) => {
         }
     }
     return (
+        <div className="w-full">
+            <div className="bg-white rounded-lg p-6 border border-zinc-200">
+                <h2 className="text-2xl font-bold text-zinc-800 mb-2 text-center">Create Your Account</h2>
+                <p className="text-sm text-zinc-600 text-center mb-6">Join us to start your application</p>
+                
+                <form className="space-y-4" onSubmit={onSubmitButton}>
+                    {/* Email */}
+                    <div>
+                        <label htmlFor="floating_email" className="block text-sm font-semibold text-zinc-700 mb-2">
+                            Email Address
+                        </label>
+                        <input 
+                            type="email" 
+                            name="floating_email" 
+                            id="floating_email" 
+                            className="w-full bg-white border-2 border-zinc-200 rounded-lg py-2.5 px-4 text-zinc-700 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition-all duration-200" 
+                            placeholder="your.email@example.com" 
+                            onChange={(e) => setEmail(e.target.value)} 
+                            required 
+                        />
+                    </div>
 
-        <div className="mt-10">
-            <div className="mt-6">
-                <h2 className="text-2xl font-bold text-center mb-4">Create your account</h2>
-                    <form className="max-w-md mx-auto" onSubmit={onSubmitButton}>
-                        <div className="relative z-0 w-full mb-5 group">
-                            <input type="email" name="floating_email" id="floating_email" className="block py-2.5 px-0 w-full text-sm  bg-transparent border-0 border-b-2 border-gray-300 appearance-none  dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " onChange={(e) => setEmail(e.target.value)} required />
-                            <label htmlFor="floating_email" className="peer-focus:font-medium absolute text-sm  dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Email address</label>
-                        </div>
-                        <div className="relative z-0 w-full mb-5 group">
-                            <input type="password" name="floating_password" id="floating_password" className="block py-2.5 px-0 w-full text-sm  bg-transparent border-0 border-b-2 border-gray-300 appearance-none  dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " required />
-                            <label htmlFor="floating_password" className="peer-focus:font-medium absolute text-sm  dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Password</label>
-                        </div>
-                        <div className="relative z-0 w-full mb-5 group">
-                            <input type="password" name="repeat_password" id="floating_repeat_password" className="block py-2.5 px-0 w-full text-sm  bg-transparent border-0 border-b-2 border-gray-300 appearance-none  dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " onChange={(e) => setPassword(e.target.value)} required />
-                            <label htmlFor="floating_repeat_password" className="peer-focus:font-medium absolute text-sm  dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Confirm password</label>
-                        </div>
-                        <div className="grid md:grid-cols-2 md:gap-6">
-                            <div className="relative z-0 w-full mb-5 group">
-                                <input type="text" name="floating_first_name" id="floating_first_name" className="block py-2.5 px-0 w-full text-sm  bg-transparent border-0 border-b-2 border-gray-300 appearance-none  dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " onChange={(e) => setName(e.target.value)} required />
-                                <label htmlFor="floating_first_name" className="peer-focus:font-medium absolute text-sm  dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">First name</label>
-                            </div>
-                            <div className="relative z-0 w-full mb-5 group">
-                                <input type="text" name="floating_last_name" id="floating_last_name" className="block py-2.5 px-0 w-full text-sm  bg-transparent border-0 border-b-2 border-gray-300 appearance-none  dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " required />
-                                <label htmlFor="floating_last_name" className="peer-focus:font-medium absolute text-sm  dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Last name</label>
-                            </div>
-                        </div>
-                        <div className="grid md:grid-cols-2 md:gap-6">
-                            <div className="relative z-0 w-full mb-5 group">
-                                <input type="tel" name="floating_phone" id="floating_phone" className="block py-2.5 px-0 w-full text-sm  bg-transparent border-0 border-b-2 border-gray-300 appearance-none  dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " onChange={(e) => setNum(e.target.value)} required />
-                                <label htmlFor="floating_phone" className="peer-focus:font-medium absolute text-sm  dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Phone number (123-456-7890)</label>
-                            </div>
-                        </div>
-                        <button type="submit" className="text-white bg-purple-700 hover:bg-purple-800 focus:ring-4 focus:outline-none focus:ring-purple-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-blue-800">Submit</button>
-                    </form>
-                    {message && <p className="text-red-700 font-semibold text-center">{message}</p>}
-                    {success && <p className="text-green-700 font-semibold text-center">{success}</p>}
+                    {/* Password */}
+                    <div>
+                        <label htmlFor="floating_password" className="block text-sm font-semibold text-zinc-700 mb-2">
+                            Password
+                        </label>
+                        <input 
+                            type="password" 
+                            name="floating_password" 
+                            id="floating_password" 
+                            className="w-full bg-white border-2 border-zinc-200 rounded-lg py-2.5 px-4 text-zinc-700 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition-all duration-200" 
+                            placeholder="••••••••" 
+                            required 
+                        />
+                    </div>
 
-                </div>
+                    {/* Confirm Password */}
+                    <div>
+                        <label htmlFor="floating_repeat_password" className="block text-sm font-semibold text-zinc-700 mb-2">
+                            Confirm Password
+                        </label>
+                        <input 
+                            type="password" 
+                            name="repeat_password" 
+                            id="floating_repeat_password" 
+                            className="w-full bg-white border-2 border-zinc-200 rounded-lg py-2.5 px-4 text-zinc-700 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition-all duration-200" 
+                            placeholder="••••••••" 
+                            onChange={(e) => setPassword(e.target.value)} 
+                            required 
+                        />
+                    </div>
 
+                    {/* Name Fields */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label htmlFor="floating_first_name" className="block text-sm font-semibold text-zinc-700 mb-2">
+                                First Name
+                            </label>
+                            <input 
+                                type="text" 
+                                name="floating_first_name" 
+                                id="floating_first_name" 
+                                className="w-full bg-white border-2 border-zinc-200 rounded-lg py-2.5 px-4 text-zinc-700 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition-all duration-200" 
+                                placeholder="John" 
+                                onChange={(e) => setName(e.target.value)} 
+                                required 
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="floating_last_name" className="block text-sm font-semibold text-zinc-700 mb-2">
+                                Last Name
+                            </label>
+                            <input 
+                                type="text" 
+                                name="floating_last_name" 
+                                id="floating_last_name" 
+                                className="w-full bg-white border-2 border-zinc-200 rounded-lg py-2.5 px-4 text-zinc-700 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition-all duration-200" 
+                                placeholder="Doe" 
+                                required 
+                            />
+                        </div>
+                    </div>
+
+                    {/* Phone Number */}
+                    <div>
+                        <label htmlFor="floating_phone" className="block text-sm font-semibold text-zinc-700 mb-2">
+                            Phone Number
+                        </label>
+                        <input 
+                            type="tel" 
+                            name="floating_phone" 
+                            id="floating_phone" 
+                            className="w-full bg-white border-2 border-zinc-200 rounded-lg py-2.5 px-4 text-zinc-700 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition-all duration-200" 
+                            placeholder="123-456-7890" 
+                            onChange={(e) => setNum(e.target.value)} 
+                            required 
+                        />
+                    </div>
+
+                    {/* Messages */}
+                    {message && (
+                        <div className="bg-red-50 border-l-4 border-red-500 p-3 rounded">
+                            <div className="flex items-center">
+                                <svg className="w-5 h-5 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <span className="text-red-700 text-sm font-medium">{message}</span>
+                            </div>
+                        </div>
+                    )}
+                    
+                    {success && (
+                        <div className="bg-green-50 border-l-4 border-green-500 p-3 rounded">
+                            <div className="flex items-center">
+                                <svg className="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <span className="text-green-700 text-sm font-medium">{success}</span>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Submit Button */}
+                    <button 
+                        type="submit" 
+                        className="w-full bg-purple-500 hover:bg-purple-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2"
+                    >
+                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                        </svg>
+                        Create Account
+                    </button>
+                </form>
+            </div>
         </div>
     )
 
