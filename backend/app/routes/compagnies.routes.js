@@ -17,7 +17,7 @@ router.post("/login", compagnies.login);
 // récupérer tous les users
 
 // mettre à jour une compagnie par son id
-router.put("/:id", verifyToken, checkRole('recrutor'), compagnies.update);
+router.put("/:id", verifyToken, checkRole(['recrutor', 'admin']), compagnies.update);
 // supprimer une compagnie par son id
 router.delete("/:id", verifyToken, checkRole('admin'), compagnies.delete);
 
