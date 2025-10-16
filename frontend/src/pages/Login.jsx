@@ -30,13 +30,7 @@ const Login = () => {
             {!infos ? (
                 <div>
                     {/* Moment de choisir */}
-                    <div className="p-4 flex flex-col justify-center items-center mt-4">
-                        <div className="text-center">
-                            <h1 className="text-4xl font-bold mb-8">Sign-In to our site!</h1>
-                            <h2 className="text-3xl font-semibold">Welcome back!</h2>
-                        </div>
-
-                    </div>
+                    
                     <SignIn />
                 </div>
             ) : <Navigate to="/searchjob" />}
