@@ -28,7 +28,7 @@ router.get("/", verifyToken, users.findAll);
 router.get("/:id" , verifyToken, checkRole('admin'), users.findOne);
 
 // mettre à jour un user par son id
-router.put("/:id", verifyToken, checkRole('admin'), users.update);
+router.put("/:id", verifyToken, users.update);
 // supprimer un user par son id
 router.delete("/:id", verifyToken, checkRole('admin'), users.delete);
 

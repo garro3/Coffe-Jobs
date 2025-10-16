@@ -6,7 +6,10 @@ import RegisterPage from "./pages/RegisterPage";
 import SearchJob from "./pages/SearchJob"
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import User_panel from "./pages/User_panel";
+import User_panel2 from "./pages/User_panel2";
 import CompanyPanel from "./pages/CompanyPanel";
+
+
 
 function App() {
   return (
@@ -21,6 +24,7 @@ function App() {
           <Route path="/admin" element={<AdminPage />}></Route>
           <Route path="/company" element={<CompanyPanel />}></Route>
           <Route path="/user_panel" element={<User_panel />}></Route>
+          <Route path="/user_panel2" element={<User_panel2 />}></Route>
         </Routes>
       </Router>
     </>
