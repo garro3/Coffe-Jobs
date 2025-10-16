@@ -140,9 +140,6 @@ const Navbar = () => {
                                                 alt="Profile" 
                                                 className="w-10 h-10 rounded-full border-2 border-gray-200 object-cover"
                                             />
-                                            <span className="absolute -top-1 -right-1 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">
-                                                5
-                                            </span>
                                         </div>
                                     </button>
 
