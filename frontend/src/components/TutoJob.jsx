@@ -18,40 +18,35 @@ const TutoJob = () => {
         ></div>
         <div className="mb-10 text-left bg-gradient-to-b from-purple-300 to-purple-400 p-5 rounded-xl">
           <h1 className="text-white text-2xl font-bold bg-white/25 p-2 mb-1 rounded-xl w-fit">
-            Comment faire ?
+            Discover Your Path
           </h1>
           <p className="text-zinc-100 text-md">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            Before applying anywhere, take time to understand what you really
+            want. Identify your skills, interests, and the type of company
+            culture that fits you best.
           </p>
           <p className="text-zinc-100 text-md">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            Build a clear and updated resume that reflects your strengths and
+            ambitions. Every detail should tell a story of growth and
+            motivation.
           </p>
           <p className="text-zinc-100 text-md">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            Knowing where you want to go is the first step to finding a job that
+            feels right for you.
           </p>
         </div>
         <div className="mb-10 text-left bg-gradient-to-b from-purple-400 to-blue-400 p-5 rounded-xl">
           <h1 className="text-white text-2xl font-bold bg-white/25 p-2 mb-1 rounded-xl w-fit">
-            Traverse la rue
+            Connect and Apply
           </h1>
           <p className="text-zinc-100 text-md">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            Don’t just send applications — build connections. Reach out to
+            professionals, join online communities, and attend events related to
+            your field.
           </p>
           <p className="text-zinc-100 text-md">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua.
-          </p>
-          <p className="text-zinc-100 text-md">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua.
-          </p>
-          <p className="text-zinc-100 text-md">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            Remember, job hunting is not only about being qualified, but also
+            about being visible and genuine.
           </p>
         </div>
         <div
@@ -70,11 +65,19 @@ const TutoJob = () => {
         ></div>
         <div className="mb-10 text-left bg-gradient-to-b from-blue-400 to-blue-200 p-5 rounded-xl">
           <h1 className="text-white text-2xl font-bold bg-white/25 p-2 mb-1 rounded-xl w-fit">
-            Trouve un job
+            Prepare and Succeed
           </h1>
           <p className="text-zinc-100 text-md">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            Research each company before your interview — know their products,
+            challenges, and values. This shows commitment and curiosity.
+          </p>
+          <p className="text-zinc-100 text-md">
+            During the interview, be authentic and confident. Employers
+            appreciate honesty and enthusiasm more than rehearsed answers.
+          </p>
+          <p className="text-zinc-100 text-md">
+            Once you receive an offer, take time to evaluate it. Choose a role
+            that aligns with your goals, not just your needs.
           </p>
         </div>
       </div>
