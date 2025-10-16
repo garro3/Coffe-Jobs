@@ -39,6 +39,11 @@ module.exports = (sequelize, DataTypes) => {
                     }
                 }
             }
+        },
+        profile_image: { 
+            type: DataTypes.STRING,
+            allowNull: true, 
+            
         }
 
     }, {
