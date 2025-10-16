@@ -23,6 +23,7 @@ exports.create = async (req, res) => {
 
     const user = {
         name: req.body.name || "",
+        lastname: req.body.lastname || "",
         email: req.body.email,
         password_hash: hashpass,
         role: roleChoosen || "applicant",

@@ -27,7 +27,7 @@ const User = () => {
     useEffect(() => {
         if (currentUser) {
             setFirstNameInput(currentUser.name || '');
-            setLastNameInput(currentUser.lastName || '');
+            setLastNameInput(currentUser.lastname || '');
         }
     }, [currentUser]);
 
@@ -47,8 +47,10 @@ const User = () => {
             const payload = {
                 password_hash: passwordInput,
                 name: firstNameInput,
-                lastName: lastNameInput
+                lastname: lastNameInput
             };
+
+
 
 
 
@@ -70,7 +72,7 @@ const User = () => {
                 data: {
                     ...prev.data,
                     name: firstNameInput,
-                    lastName: lastNameInput,
+                    lastname: lastNameInput,
                     password: passwordInput
                 }
             }));
@@ -98,7 +100,7 @@ const User = () => {
                         </button>
                         <div className="absolute -bottom-2 right-0 bg-purple-600 p-2 rounded-full shadow-lg">
                             <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                             </svg>
                         </div>
                     </div>
@@ -109,7 +111,7 @@ const User = () => {
                             <span className="text-white text-lg md:text-xl font-bold">{currentUser?.data.name || "Unknown"}</span>
                         </div>
                         <div className="backdrop-blur-sm bg-white/30 p-3 md:p-4 rounded-2xl shadow-lg hover:bg-white/40 transition-all duration-300 flex-1 text-center">
-                            <span className="text-white text-lg md:text-xl font-bold">{currentUser?.data.lastName || "Unknown"}</span>
+                            <span className="text-white text-lg md:text-xl font-bold">{currentUser?.data.lastname || "Unknown"}</span>
                         </div>
                     </div>
 
@@ -169,7 +171,7 @@ const User = () => {
                                     </div>
                                 ))}
                             </div>
-                            
+
                             {/* Save Button */}
                             <button
                                 onClick={handleChange}
