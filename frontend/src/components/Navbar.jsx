@@ -98,7 +98,7 @@ const Navbar = () => {
                                         {fullProfile.role == "admin" && <li className="text-red-900 font-semibold hover:bg-zinc-200 rounded"><Link to="/admin">Admin Panel</Link></li>}
                                         {fullProfile.role == "recrutor" && <li className="text-purple-900 font-semibold hover:bg-zinc-200 rounded"><Link to="/company">Companie Panel</Link></li>}
 
-                                        <li className="hover:bg-zinc-200 rounded"><button>Profil</button></li>
+                                        <li className="hover:bg-zinc-200 rounded"><button><Link to="/user_panel">Profil</Link></button></li>
                                         <li className="hover:bg-zinc-200 rounded" onClick={onDisconnect}><button>Logout</button></li>
                                     </ul>
                                 </div>
