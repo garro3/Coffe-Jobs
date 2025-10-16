@@ -40,13 +40,13 @@ const BigCard = ({ job }) => {
 
   return (
     <div>
-      <div className="border rounded-lg border-zinc-200 p-4">
+      <div className="border rounded-lg border-zinc-200 p-4 bg-white">
         {/* Intitulé */}
         <div className="">
-          <h1 className="text-4xl font-bold">
+          <h1 className="text-2xl md:text-4xl font-bold">
             {job?.title || "Intitulé du post"}
           </h1>
-          <h3 className="text-xl text-zinc-700">
+          <h3 className="text-lg md:text-xl text-zinc-700">
             {job?.company?.name || "Nom de la boite"}
           </h3>
           <div className="mt-2">
@@ -106,8 +106,8 @@ const BigCard = ({ job }) => {
 
         {/* Description  */}
         <div className="mt-8">
-          <h1 className="text-3xl font-semibold">Description</h1>
-          <p className="w-[50%] mt-2">
+          <h1 className="text-xl md:text-3xl font-semibold">Description</h1>
+          <p className="mt-2 text-sm md:text-base">
             {job?.description ||
               "Lorem Ipsum is simply dummy text of the printing and typesetting industry..."}
           </p>
@@ -115,7 +115,7 @@ const BigCard = ({ job }) => {
 
         {/* Salaire */}
         <div>
-          <h1 className="text-3xl font-semibold mt-6">Salaire</h1>
+          <h1 className="text-xl md:text-3xl font-semibold mt-6">Salaire</h1>
           <h3>Estimation de salaire :</h3>
           <div className="mt-2">
             <p>
