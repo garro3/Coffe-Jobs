@@ -42,6 +42,7 @@ ALTER TABLE `applications` ADD FOREIGN KEY (`job_id`) REFERENCES `jobs` (`id`);
 ALTER TABLE `applications` ADD FOREIGN KEY (`job_id`) REFERENCES `applications` (`id`);
 
 
+
 INSERT INTO companies (name, location, description) VALUES
 ('TechCorp', 'Paris', 'Entreprise spécialisée en technologies web'),
 ('DataSolutions', 'Lyon', 'Solutions data et analytics'),

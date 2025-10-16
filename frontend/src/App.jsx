@@ -8,6 +8,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import User_panel from "./pages/User_panel";
 import User_panel2 from "./pages/User_panel2";
 import CompanyPanel from "./pages/CompanyPanel";
+import Footer from "./components/Footer";
 
 
 
@@ -26,6 +27,7 @@ function App() {
           <Route path="/user_panel" element={<User_panel />}></Route>
           <Route path="/user_panel2" element={<User_panel2 />}></Route>
         </Routes>
+        <Footer />
       </Router>
     </>
   )
