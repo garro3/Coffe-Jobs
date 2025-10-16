@@ -39,7 +39,7 @@ router.delete("/:id", verifyToken, checkRole('admin'), users.delete);
 // multer config
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
-        cb(null, '../uploads/');
+        cb(null, path.join(__dirname, '../../uploads/')); // Chemin absolu
     },
     filename: (req, file, cb) => {
         cb(null, `${Date.now()}-${file.originalname}`)
@@ -52,13 +52,19 @@ const upload = multer({ storage })
 router.post('/upload-profile-image', verifyToken, upload.single('profile_image'), async (req, res) => {
     try {
         console.log("fichier reçu :", req.file)
+        
+        if (!req.file) {
+            return res.status(400).send({ message: "Aucun fichier n'a été uploadé" });
+        }
+
         const userId = req.user.id;
         const imagePath = `/uploads/${req.file.filename}`;
 
         await User.update({ profile_image: imagePath }, { where: { id: userId } });
-        res.status(200).send({ message: "Image uploded successfully.", profile_image: imagePath })
+        res.status(200).send({ message: "Image uploadée avec succès", profile_image: imagePath })
     } catch (err) {
-        console.log("Error when upload image: ", err)
+        console.error("Error when upload image: ", err)
+        res.status(500).send({ message: "Erreur lors de l'upload de l'image", error: err.message });
     }
 })
 
