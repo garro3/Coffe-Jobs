@@ -24,7 +24,7 @@ const Company = () => {
 
   return (
     <div>
-      <div className="flex flex-col items-center justify-center bg-gray-50">
+      <div className="flex flex-col items-center justify-center p-4 bg-gray-50">
         <nav>
           <ul className="flex space-x-8">
             <li>
