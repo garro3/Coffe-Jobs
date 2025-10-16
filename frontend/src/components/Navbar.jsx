@@ -81,7 +81,7 @@ const Navbar = () => {
                             <div className="relative flex items-center gap-x-4">
                                 <p className="text-zinc-700">Hello, {fullProfile.name}! Want to get a job today?</p>
                                 <button onClick={() => setProfilClick(!profilClick)} className="z-10">
-                                    <img src="user.png" alt="" className="w-10 rounded-full border" />
+                                    <img src={`http://localhost:4000${infosOfUser?.data?.profile_image || 'user.png'}`} alt="" className="w-10 h-10 rounded-full border object-cover" />
                                 </button>
                                 <span class="absolute top-0.5 right-0.5 grid min-h-[24px] min-w-[24px] translate-x-2/4 -translate-y-2/4 z-15 place-items-center rounded-full bg-red-700 py-1 px-1 text-xs font-medium leading-none text-white content-['']">
                                     5

@@ -51,8 +51,7 @@ const upload = multer({ storage })
 // route pour upload l'image
 router.post('/upload-profile-image', verifyToken, upload.single('profile_image'), async (req, res) => {
     try {
-        console.log("fichier reçu :", req.file)
-        
+
         if (!req.file) {
             return res.status(400).send({ message: "Aucun fichier n'a été uploadé" });
         }
@@ -60,8 +59,14 @@ router.post('/upload-profile-image', verifyToken, upload.single('profile_image')
         const userId = req.user.id;
         const imagePath = `/uploads/${req.file.filename}`;
 
-        await User.update({ profile_image: imagePath }, { where: { id: userId } });
-        res.status(200).send({ message: "Image uploadée avec succès", profile_image: imagePath })
+        const updatedUser = await User.update({ profile_image: imagePath }, { where: { id: userId } });
+
+        if (updatedUser[0] === 1) {
+            res.status(200).send({ message: 'Image uploadée avec succès', profile_image: imagePath });
+        } else {
+            console.log(updatedUser)
+            res.status(404).send({ message: "Utilisateur introuvable ou non mis à jour" });
+        }
     } catch (err) {
         console.error("Error when upload image: ", err)
         res.status(500).send({ message: "Erreur lors de l'upload de l'image", error: err.message });
