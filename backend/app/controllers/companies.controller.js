@@ -7,14 +7,14 @@ const Company = db.companies;
 // Créer une nouvelle company
 exports.create = async (req, res) => {
     if(!req.body.name){
-        return res.status(400).send({ message: "Le nom de l'entreprise ne peut pas être vide mon reuf !"});
+    return res.status(400).send({ message: "Company name cannot be empty."});
     }
 
     try {
         // Vérifier si email déjà utilisé
         const existingCompany = await Company.findOne({ where: { email: req.body.email } });
         if (existingCompany) {
-            return res.status(400).send({ message: "Une entreprise avec cet email existe déjà !" });
+            return res.status(400).send({ message: "A company with this email already exists." });
         }
 
         // Hacher le mot de passe
@@ -35,7 +35,7 @@ exports.create = async (req, res) => {
         res.status(201).send(data);
     } catch (err) {
         res.status(500).send({
-            message: err.message || "Erreur lors de la création de la company"
+            message: err.message || "An error occurred while creating the company."
         });
     }
 }
@@ -67,7 +67,7 @@ exports.login = async (req, res) => {
             httpOnly: true
         })
 
-        res.status(200).send({ message: "Connexion etablished", type: "success" })
+    res.status(200).send({ message: "Connection established.", type: "success" })
 
     } catch (err) {
         res.status(500).send({ message: `Error when login: ${err}`, type: "error" });
@@ -84,7 +84,7 @@ exports.findAll = (req, res) => {
     })
     .then(data => res.send(data))
     .catch(err => res.status(500).send({
-        message: err.message || "Erreur lors de la récupération des companies"
+        message: err.message || "An error occurred while retrieving companies."
     }))
 }
 
@@ -103,12 +103,12 @@ exports.findOne = (req, res) => {
             res.send(data);
         } else {
             res.status(404).send({
-                message: `Company avec l'id=${id} introuvable !`
+                message: `Company with id=${id} not found.`
             });
         }
     })
     .catch(err => res.status(500).send({
-        message: "Erreur lors de la récupération de la company id=" + id
+        message: "An error occurred while retrieving the company id=" + id
     }))
 }
 
@@ -122,16 +122,16 @@ exports.update = (req, res) => {
     .then(num => {
         if(num == 1) {
             res.send({
-                message: "Company mise à jour avec succès !"
+                message: "Company updated successfully."
             });
         } else {
             res.send({
-                message: `Impossible de mettre à jour la company avec l'id=${id}. Company introuvable ou req.body vide !`
+                message: `Unable to update the company with id=${id}. Company not found or no changes made.`
             });
         }
     })
     .catch(err => res.status(500).send({
-        message: "Erreur lors de la mise à jour de la company id=" + id
+        message: "An error occurred while updating the company id=" + id
     }))
 }
 
@@ -157,12 +157,12 @@ exports.delete = async (req, res) => {
 
     await t.commit();
 
-    if (num === 1) return res.status(200).send({ message: "Company et données liées supprimées." });
-    return res.status(404).send({ message: `Company id=${id} introuvable.` });
+    if (num === 1) return res.status(200).send({ message: "Company and related data deleted successfully." });
+    return res.status(404).send({ message: `Company with id=${id} not found.` });
 
   } catch (err) {
     await t.rollback();
     console.error(err);
-    return res.status(500).send({ message: `Impossible de supprimer la company id=${id} (${err.message})` });
+    return res.status(500).send({ message: `Unable to delete the company id=${id} (${err.message})` });
   }
 }

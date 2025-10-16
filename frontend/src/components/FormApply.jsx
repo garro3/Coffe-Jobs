@@ -51,7 +51,7 @@ export default function FormApply({ jobId }) {
       );
 
       // 6. Succès : afficher le message et vider le formulaire
-      console.log("✅ Candidature créée:", response.data);
+      console.log("Candidature créée:", response.data);
       setSuccess("Application submitted successfully!");
       setMessage("");
     } catch (err) {

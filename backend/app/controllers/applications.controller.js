@@ -4,7 +4,7 @@ const Application = db.applications;
 // Créer une nouvelle application
 exports.create = (req, res) => {
     if(!req.body.user_id || !req.body.job_id){
-        return res.status(400).send({ message: "user_id et job_id sont obligatoires mon reuf !"});
+    return res.status(400).send({ message: "user_id and job_id are required."});
     }
 
     const application = {
@@ -16,7 +16,7 @@ exports.create = (req, res) => {
     Application.create(application)
     .then(data => res.status(201).send(data))
     .catch(err => res.status(500).send({
-        message: err.message || "Erreur lors de la création de l'application"
+        message: err.message || "An error occurred while creating the application."
     }))
 }
 
@@ -40,7 +40,7 @@ exports.findAll = (req, res) => {
     })
     .then(data => res.send(data))
     .catch(err => res.status(500).send({
-        message: err.message || "Erreur lors de la récupération des applications"
+        message: err.message || "An error occurred while retrieving applications."
     }))
 }
 
@@ -69,12 +69,12 @@ exports.findOne = (req, res) => {
             res.send(data);
         } else {
             res.status(404).send({
-                message: `Application avec l'id=${id} introuvable !`
+                message: `Application with id=${id} not found.`
             });
         }
     })
     .catch(err => res.status(500).send({
-        message: "Erreur lors de la récupération de l'application id=" + id
+        message: "An error occurred while retrieving the application id=" + id
     }))
 }
 
@@ -101,7 +101,7 @@ exports.findByUser = (req, res) => {
     })
     .then(data => res.send(data))
     .catch(err => res.status(500).send({
-        message: err.message || "Erreur lors de la récupération des applications du user"
+        message: err.message || "An error occurred while retrieving user applications."
     }))
 }
 
@@ -115,16 +115,16 @@ exports.update = (req, res) => {
     .then(num => {
         if(num == 1) {
             res.send({
-                message: "Application mise à jour avec succès !"
+                message: "Application updated successfully."
             });
         } else {
             res.send({
-                message: `Impossible de mettre à jour l'application avec l'id=${id}. Application introuvable ou req.body vide !`
+                message: `Unable to update the application with id=${id}. Application not found or no changes made.`
             });
         }
     })
     .catch(err => res.status(500).send({
-        message: "Erreur lors de la mise à jour de l'application id=" + id
+        message: "An error occurred while updating the application id=" + id
     }))
 }
 
@@ -138,15 +138,15 @@ exports.delete = (req, res) => {
     .then(num => {
         if(num == 1) {
             res.send({
-                message: "Application supprimée avec succès !"
+                message: "Application deleted successfully."
             });
         } else {
             res.send({
-                message: `Impossible de supprimer l'application avec l'id=${id}. Application introuvable !`
+                message: `Unable to delete the application with id=${id}. Application not found.`
             });
         }
     })
     .catch(err => res.status(500).send({
-        message: "Impossible de supprimer l'application id=" + id
+        message: "Unable to delete the application id=" + id
     }))
 }

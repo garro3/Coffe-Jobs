@@ -13,12 +13,12 @@ const User = db.users;
 router.get("/getInfos", verifyToken, users.getInfosByEmail);
 // check si token tjs valide
 router.get('/checkAuth', verifyToken, (req, res) => {
-    res.status(200).send({ message: "Token valid" })
+    res.status(200).send({ message: "Token is valid." })
 })
 // déconnexion
 router.post("/logout", (req, res) => {
     res.clearCookie('token');
-    res.status(200).send({ message: "User deconnected" })
+    res.status(200).send({ message: "User disconnected." })
 })
 // créer nv user
 router.post("/", users.create);
@@ -53,7 +53,7 @@ router.post('/upload-profile-image', verifyToken, upload.single('profile_image')
     try {
 
         if (!req.file) {
-            return res.status(400).send({ message: "Aucun fichier n'a été uploadé" });
+            return res.status(400).send({ message: "No file was uploaded." });
         }
 
         const userId = req.user.id;
@@ -62,14 +62,14 @@ router.post('/upload-profile-image', verifyToken, upload.single('profile_image')
         const updatedUser = await User.update({ profile_image: imagePath }, { where: { id: userId } });
 
         if (updatedUser[0] === 1) {
-            res.status(200).send({ message: 'Image uploadée avec succès', profile_image: imagePath });
+            res.status(200).send({ message: 'Image uploaded successfully.', profile_image: imagePath });
         } else {
             console.log(updatedUser)
-            res.status(404).send({ message: "Utilisateur introuvable ou non mis à jour" });
+            res.status(404).send({ message: "User not found or not updated." });
         }
     } catch (err) {
         console.error("Error when upload image: ", err)
-        res.status(500).send({ message: "Erreur lors de l'upload de l'image", error: err.message });
+    res.status(500).send({ message: "Error during image upload.", error: err.message });
     }
 })
 
