@@ -4,14 +4,11 @@ import { useEffect } from "react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-
 const Navbar = () => {
-
     const [isConnected, setIsConnected] = useState();
     const [infosOfUser, setInfosOfUser] = useState();
     const [profilClick, setProfilClick] = useState(false);
-
-    
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     useEffect(() => {
         // récupérer les informations de l'utilisateur
@@ -31,10 +28,7 @@ const Navbar = () => {
             }
         }
         getInfos()
-
     }, [])
-
-
 
     const onDisconnect = async () => {
         try {
@@ -59,63 +53,289 @@ const Navbar = () => {
     console.log("USER INFO", fullProfile)
 
     return (
+        <div className="bg-white shadow-lg border-b border-gray-200 sticky top-0 z-50">
+            <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="flex justify-between items-center h-16">
+                    
+                    {/* Logo */}
+                    <div className="flex-shrink-0 flex items-center">
+                        <Link to="/" className="flex items-center space-x-2 group">
+                            <div className="w-8 h-8 bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:rotate-12 group-hover:shadow-lg">
+                                <span className="text-white font-bold text-lg transition-transform duration-300 group-hover:scale-125">C</span>
+                            </div>
+                            <span className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent transition-all duration-300 group-hover:from-purple-700 group-hover:to-blue-700">
+                                offeeJob
+                            </span>
+                        </Link>
+                    </div>
 
-        <div className="bg-zinc-50 p-4 border border-zinc-500/20">
-            <nav className="text-zinc-900 flex items-center justify-between">
-                {/* Logo + liens principaux */}
-                <div className="flex items-center font-black gap-x-12 text-2xl">
-                    <p className="ml-6">
-                        <span className="text-purple-600 text-3xl">C</span>offeeJob
-                    </p>
-                    <ul className="flex gap-x-10 font-normal text-lg">
-                        <li className="text-zinc-600 hover:text-zinc-900"><Link to="/">Home page</Link></li>
-                        <li className="text-zinc-600 hover:text-zinc-900"><Link to="/searchjob">Find a job</Link></li>
-                        <li className="text-zinc-600 hover:text-zinc-900"><Link to="/">Enterprise</Link></li>
-                    </ul>
+                    {/* Navigation Links - Desktop */}
+                    <div className="hidden md:block">
+                        <div className="ml-10 flex items-baseline space-x-8">
+                            <Link 
+                                to="/" 
+                                className="relative text-gray-600 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 group"
+                            >
+                                <span className="relative z-10">Home</span>
+                                <div className="absolute inset-0 bg-gradient-to-r from-purple-100 to-blue-100 rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-600 to-blue-600 group-hover:w-full transition-all duration-300"></div>
+                            </Link>
+                            <Link 
+                                to="/searchjob" 
+                                className="relative text-gray-600 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 group"
+                            >
+                                <span className="relative z-10 flex items-center">
+                                    <svg className="w-4 h-4 mr-2 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                    </svg>
+                                    Find Jobs
+                                </span>
+                                <div className="absolute inset-0 bg-gradient-to-r from-purple-100 to-blue-100 rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-600 to-blue-600 group-hover:w-full transition-all duration-300"></div>
+                            </Link>
+                            <Link 
+                                to="/" 
+                                className="relative text-gray-600 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 group"
+                            >
+                                <span className="relative z-10 flex items-center">
+                                    <svg className="w-4 h-4 mr-2 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-4m-5 0H9m0 0H5m4 0v-5a1 1 0 011-1h4a1 1 0 011 1v5m-4 0h4" />
+                                    </svg>
+                                    Companies
+                                </span>
+                                <div className="absolute inset-0 bg-gradient-to-r from-purple-100 to-blue-100 rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-600 to-blue-600 group-hover:w-full transition-all duration-300"></div>
+                            </Link>
+                        </div>
+                    </div>
+
+                    {/* User Section */}
+                    <div className="hidden md:block">
+                        {isConnected ? (
+                            <div className="flex items-center space-x-4">
+                                <div className="text-sm text-gray-600">
+                                    Hello, <span className="font-semibold text-gray-900">{fullProfile.name}</span>!
+                                </div>
+                                
+                                {/* Profile Dropdown */}
+                                <div className="relative">
+                                    <button 
+                                        onClick={() => setProfilClick(!profilClick)}
+                                        className="relative flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-50 transition-colors duration-200"
+                                    >
+                                        <div className="relative">
+                                            <img 
+                                                src={`http://localhost:4000${infosOfUser?.data?.profile_image || '/uploads/default-profile.png'}`} 
+                                                alt="Profile" 
+                                                className="w-10 h-10 rounded-full border-2 border-gray-200 object-cover"
+                                            />
+                                            <span className="absolute -top-1 -right-1 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">
+                                                5
+                                            </span>
+                                        </div>
+                                    </button>
+
+                                    {/* Dropdown Menu */}
+                                    {profilClick && (
+                                        <div className="absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
+                                            {/* Role Badge */}
+                                            <div className="px-4 py-2 border-b border-gray-100">
+                                                <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                                                    fullProfile.role === "admin" 
+                                                        ? "bg-red-100 text-red-800" 
+                                                        : fullProfile.role === "recrutor"
+                                                        ? "bg-purple-100 text-purple-800"
+                                                        : "bg-blue-100 text-blue-800"
+                                                }`}>
+                                                    {fullProfile.role === "admin" ? "Administrator" : fullProfile.role}
+                                                </span>
+                                            </div>
+
+                                            {/* Menu Items */}
+                                            <div className="py-1">
+                                                {fullProfile.role === "admin" && (
+                                                    <Link 
+                                                        to="/admin" 
+                                                        className="flex items-center px-4 py-2 text-sm text-red-700 hover:bg-red-50 transition-colors duration-200"
+                                                    >
+                                                        <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                        </svg>
+                                                        Admin Panel
+                                                    </Link>
+                                                )}
+                                                {fullProfile.role === "recrutor" && (
+                                                    <Link 
+                                                        to="/company" 
+                                                        className="flex items-center px-4 py-2 text-sm text-purple-700 hover:bg-purple-50 transition-colors duration-200"
+                                                    >
+                                                        <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-4m-5 0H9m0 0H5m4 0v-5a1 1 0 011-1h4a1 1 0 011 1v5m-4 0h4" />
+                                                        </svg>
+                                                        Company Panel
+                                                    </Link>
+                                                )}
+                                                <Link 
+                                                    to="/user_panel" 
+                                                    className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors duration-200"
+                                                >
+                                                    <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                                    </svg>
+                                                    Profile
+                                                </Link>
+                                                <button 
+                                                    onClick={onDisconnect}
+                                                    className="flex items-center w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors duration-200"
+                                                >
+                                                    <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                                                    </svg>
+                                                    Logout
+                                                </button>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        ) : (
+                            <div className="flex items-center space-x-4">
+                                <Link 
+                                    to="/login" 
+                                    className="text-gray-600 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200"
+                                >
+                                    Sign In
+                                </Link>
+                                <Link 
+                                    to="/register" 
+                                    className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-medium px-6 py-2 rounded-lg text-sm transition-all duration-200 transform hover:scale-105"
+                                >
+                                    Sign Up
+                                </Link>
+                            </div>
+                        )}
+                    </div>
+
+                    {/* Mobile menu button */}
+                    <div className="md:hidden">
+                        <button
+                            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                            className="inline-flex items-center justify-center p-2 rounded-md text-gray-600 hover:text-purple-600 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-purple-500 transition-colors duration-200"
+                        >
+                            <svg className="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+                                {mobileMenuOpen ? (
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                                ) : (
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+                                )}
+                            </svg>
+                        </button>
+                    </div>
                 </div>
 
-                {/* Connexion + bouton */}
-                {isConnected ?
-                    (
-                        <div className="flex flex-col">
-                            <div className="relative flex items-center gap-x-4">
-                                <p className="text-zinc-700">Hello, {fullProfile.name}! Want to get a job today?</p>
-                                <button onClick={() => setProfilClick(!profilClick)} className="z-10">
-                                    <img src={`http://localhost:4000${infosOfUser?.data?.profile_image || 'user.png'}`} alt="" className="w-10 h-10 rounded-full border object-cover" />
-                                </button>
-                                <span class="absolute top-0.5 right-0.5 grid min-h-[24px] min-w-[24px] translate-x-2/4 -translate-y-2/4 z-15 place-items-center rounded-full bg-red-700 py-1 px-1 text-xs font-medium leading-none text-white content-['']">
-                                    5
+                {/* Mobile menu */}
+                {mobileMenuOpen && (
+                    <div className="md:hidden bg-white border-t border-gray-200">
+                        <div className="px-2 pt-2 pb-3 space-y-1">
+                            <Link 
+                                to="/" 
+                                className="relative block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-purple-600 hover:bg-gray-50 transition-all duration-300 group overflow-hidden"
+                            >
+                                <span className="relative z-10">Home</span>
+                                <div className="absolute left-0 top-0 w-1 h-0 bg-gradient-to-b from-purple-600 to-blue-600 group-hover:h-full transition-all duration-300"></div>
+                            </Link>
+                            <Link 
+                                to="/searchjob" 
+                                className="relative block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-purple-600 hover:bg-gray-50 transition-all duration-300 group overflow-hidden"
+                            >
+                                <span className="relative z-10 flex items-center">
+                                    <svg className="w-4 h-4 mr-3 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                    </svg>
+                                    Find Jobs
                                 </span>
+                                <div className="absolute left-0 top-0 w-1 h-0 bg-gradient-to-b from-purple-600 to-blue-600 group-hover:h-full transition-all duration-300"></div>
+                            </Link>
+                            <Link 
+                                to="/" 
+                                className="relative block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-purple-600 hover:bg-gray-50 transition-all duration-300 group overflow-hidden"
+                            >
+                                <span className="relative z-10 flex items-center">
+                                    <svg className="w-4 h-4 mr-3 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-4m-5 0H9m0 0H5m4 0v-5a1 1 0 011-1h4a1 1 0 011 1v5m-4 0h4" />
+                                    </svg>
+                                    Companies
+                                </span>
+                                <div className="absolute left-0 top-0 w-1 h-0 bg-gradient-to-b from-purple-600 to-blue-600 group-hover:h-full transition-all duration-300"></div>
+                            </Link>
+                        </div>
 
-
-                            </div>
-                            {/* Menu déroulant */}
-                            {profilClick && (
-                                <div className="absolute bg-zinc-50 border border-zinc-500/20 p-6 mt-14 ml-40.5 w-44 h-auto rounded z-5">
-                                    <p className="mb-2 text-center bg-red-800/80 border border-red-900 rounded-lg text-white">{fullProfile.role == "admin" ? `Administrator` : `${fullProfile.role}`}</p>
-                                    <div className="bg-zinc-200 h-0.5 rounded mb-2"></div>
-                                    <ul>
-                                        {fullProfile.role == "admin" && <li className="text-red-900 font-semibold hover:bg-zinc-200 rounded"><Link to="/admin">Admin Panel</Link></li>}
-                                        {fullProfile.role == "recrutor" && <li className="text-purple-900 font-semibold hover:bg-zinc-200 rounded"><Link to="/company">Companie Panel</Link></li>}
-
-                                        <li className="hover:bg-zinc-200 rounded"><button><Link to="/user_panel">Profil</Link></button></li>
-                                        <li className="hover:bg-zinc-200 rounded" onClick={onDisconnect}><button>Logout</button></li>
-                                    </ul>
+                        {/* Mobile user section */}
+                        {isConnected ? (
+                            <div className="pt-4 pb-3 border-t border-gray-200">
+                                <div className="flex items-center px-5">
+                                    <div className="flex-shrink-0">
+                                        <img 
+                                            className="h-10 w-10 rounded-full border-2 border-gray-200 object-cover" 
+                                            src={`http://localhost:4000${infosOfUser?.data?.profile_image || '/uploads/default-profile.png'}`} 
+                                            alt="Profile"
+                                        />
+                                    </div>
+                                    <div className="ml-3">
+                                        <div className="text-base font-medium text-gray-800">{fullProfile.name}</div>
+                                        <div className="text-sm font-medium text-gray-500">{fullProfile.email}</div>
+                                    </div>
                                 </div>
-                            )}
-
-                        </div>
-                    )
-                    :
-                    (
-                        <div className="flex items-center gap-x-4">
-                            <Link to="/login">Sign In</Link>
-                            <button className="bg-purple-500 hover:bg-purple-700 text-white font-semibold px-6 py-2 rounded">
-                                <Link to="/register">Sign Up</Link>
-                            </button>
-                        </div>
-                    )}
-
+                                <div className="mt-3 px-2 space-y-1">
+                                    {fullProfile.role === "admin" && (
+                                        <Link 
+                                            to="/admin" 
+                                            className="block px-3 py-2 rounded-md text-base font-medium text-red-700 hover:bg-red-50 transition-colors duration-200"
+                                        >
+                                            Admin Panel
+                                        </Link>
+                                    )}
+                                    {fullProfile.role === "recrutor" && (
+                                        <Link 
+                                            to="/company" 
+                                            className="block px-3 py-2 rounded-md text-base font-medium text-purple-700 hover:bg-purple-50 transition-colors duration-200"
+                                        >
+                                            Company Panel
+                                        </Link>
+                                    )}
+                                    <Link 
+                                        to="/user_panel" 
+                                        className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 transition-colors duration-200"
+                                    >
+                                        Profile
+                                    </Link>
+                                    <button 
+                                        onClick={onDisconnect}
+                                        className="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50 transition-colors duration-200"
+                                    >
+                                        Logout
+                                    </button>
+                                </div>
+                            </div>
+                        ) : (
+                            <div className="pt-4 pb-3 border-t border-gray-200 px-2 space-y-1">
+                                <Link 
+                                    to="/login" 
+                                    className="block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-purple-600 hover:bg-gray-50 transition-colors duration-200"
+                                >
+                                    Sign In
+                                </Link>
+                                <Link 
+                                    to="/register" 
+                                    className="block px-3 py-2 rounded-md text-base font-medium bg-gradient-to-r from-purple-600 to-blue-600 text-white text-center transition-all duration-200"
+                                >
+                                    Sign Up
+                                </Link>
+                            </div>
+                        )}
+                    </div>
+                )}
             </nav>
         </div>
     )
