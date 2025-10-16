@@ -7,7 +7,7 @@ import TutoJob from "../components/TutoJob";
 const Home = () => {
   return (
     <div>
-      <Searchbar />
+      {/* <Searchbar /> */}
       <div className="flex flex-col items-center justify-center">
         <main className="flex flex-col items-center justify-center w-full flex-1 text-center -mt-20.5">
           <div
