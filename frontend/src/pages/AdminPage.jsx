@@ -4,6 +4,7 @@ import ListUser from "../components/admin_components/ListUser";
 import CreateUser from "../components/admin_components/CreateUser";
 import ListCompanies from "../components/admin_components/ListCompanies";
 import AdminApprobation from "../components/admin_components/AdminApprobation";
+import UploadImage from "../components/UploadImage";
 
 const AdminPage = () => {
     const [choose, setChoose] = useState("");
@@ -56,6 +57,7 @@ const AdminPage = () => {
                         <div className="h-screen flex flex-col justify-center items-center">
                             <h1 className="text-7xl">Welcome on the Admin Page!</h1>
                             <h3 className="italic text-3xl">Manage whatever you want</h3>
+                            <UploadImage />
                         </div>
                     </div>
                 )}
