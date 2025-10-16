@@ -1,17 +1,17 @@
 import axios from 'axios'
 import { useEffect, useState } from 'react';
+import { getAllCompanies, getAllJobs, getAllUsers } from '../services/api';
 
 const Card = ({ onShowBigCard }) => {
     const [infoJobs, setinfoJobs] = useState([]);
     const [infoApply, setInfoApply] = useState([]);
     const [infoUserID, setInfoUserID] = useState([]);
+    const [infoCompanies, setInfoCompanies] = useState([]);
 
-    // Fonction pour afficher la BigCard avec les données du job
     function OnClickButton(job) {
-        onShowBigCard(job); // Passe les données du job au parent
+        onShowBigCard(job); 
     }
 
-    // Récupérer les jobs
     useEffect(() => {
         const getJobs = async () => {
             const response = await axios.get('http://localhost:4000/api/jobs');
@@ -20,42 +20,31 @@ const Card = ({ onShowBigCard }) => {
             return response.data;
         }
         getJobs();
+
+        const fetchData = async () => {
+            const [users, applications, companies] = await Promise.all([
+                getAllUsers(),
+                getAllJobs(),
+                getAllCompanies(),
+            ])
+            setInfoUserID(users.data?.id)
+            setInfoApply(applications.data)
+            setInfoCompanies(companies)
+        }
+        fetchData();
     }, [])
 
-    // Current User
-    useEffect(() => {
-        const getUser = async () => {
-            const response = await axios.get(`http://localhost:4000/api/users/getInfos`);
-            console.log('User info :', response.data);
-            console.log('User ID info :', response.data.id);
-            setInfoUserID(response.data.id);
-        };
-        getUser();
-    }, []);
 
-    // Récupérer les Applications
-    useEffect(() => {
-        const getApplications = async () => {
-            const response = await axios.get(`http://localhost:4000/api/applications`);
-            console.log('ALL Applications :', response.data);
-            setInfoApply(response.data);
-        };
-        getApplications();
-    }, []);
-
-    // Fonction pour filtrer les jobs non postulés par l'utilisateur
     const getJobsNotApplied = () => {
         if (!infoUserID || !infoApply.length || !infoJobs.length) {
             return infoJobs;
         }
-        // Récupérer les IDs des jobs auxquels l'utilisateur a postulé
         const appliedJobIds = infoApply
             .filter(application => application.user_id === infoUserID)
             .map(application => application.job_id);
 
         console.log('Jobs ID postulé par user :', appliedJobIds);
 
-        // Filtrer les jobs pour ne garder que ceux non postulés
         const jobsNotApplied = infoJobs.filter(job => !appliedJobIds.includes(job.id));
         
         console.log('Jobs non postulés :', jobsNotApplied);
@@ -64,6 +53,16 @@ const Card = ({ onShowBigCard }) => {
 
     // liste des jobs filtrés
     const filteredJobs = getJobsNotApplied();
+    console.log("FILTERED JOBS : ", filteredJobs)
+    console.log("INFO COMPANIES : ", infoCompanies)
+
+    const companyList = Array.isArray(infoCompanies) ? infoCompanies : [];
+
+    const approvedCompanyIds = companyList
+        .filter(c => c && (c.approved === undefined ? true : c.approved))
+        .map(c => c.id);
+
+    const filteredJobsApproved = filteredJobs.filter(job => approvedCompanyIds.includes(job.company_id));
 
 
 
@@ -75,7 +74,7 @@ const Card = ({ onShowBigCard }) => {
             </div>
             
             <div className="space-y-3 overflow-y-auto max-h-[calc(100vh-250px)] p-4">
-                {filteredJobs.length === 0 ? (
+                {filteredJobsApproved.length === 0 ? (
                     <div className="text-center py-12">
                         <svg className="w-16 h-16 text-zinc-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -84,7 +83,7 @@ const Card = ({ onShowBigCard }) => {
                         <p className="text-zinc-400 text-sm mt-1">Check back later for new opportunities</p>
                     </div>
                 ) : (
-                    filteredJobs.map((item, key) => (
+                    filteredJobsApproved.map((item, key) => (
                         <div 
                             className="bg-gradient-to-br from-white to-zinc-50 rounded-lg border border-zinc-200 p-4 hover:shadow-md hover:border-purple-200 transition-all duration-200 cursor-pointer" 
                             key={key}
