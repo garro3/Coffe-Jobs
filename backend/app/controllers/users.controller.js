@@ -8,12 +8,12 @@ const Company = db.companies;
 // Créer un nouveau user
 exports.create = async (req, res) => {
     if (!req.body.email) {
-        return res.status(400).send({ message: "L'email ne peut pas être vide !" });
+    return res.status(400).send({ message: "Email cannot be empty." });
     }
 
     const existingUser = await User.findOne({ where: { email: req.body.email } });
     if (existingUser) {
-        return res.status(400).send({ message: "Un utilisateur avec cet email existe déjà !" });
+        return res.status(400).send({ message: "A user with this email already exists." });
     }
 
     // encryption bcrypt
@@ -32,7 +32,7 @@ exports.create = async (req, res) => {
     User.create(user)
         .then(data => res.status(201).send(data))
         .catch(err => res.status(500).send({
-            message: err.message || "Erreur lors de la création du user"
+            message: err.message || "An error occurred while creating the user."
         }))
 }
 
@@ -62,7 +62,7 @@ exports.login = async (req, res) => {
             httpOnly: true
         })
 
-        res.status(200).send({ message: "Connexion etablished" })
+    res.status(200).send({ message: "Connection established." })
 
     } catch (err) {
         res.status(500).send({ message: `Error when login: ${err}` });

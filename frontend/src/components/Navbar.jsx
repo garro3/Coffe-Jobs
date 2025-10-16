@@ -50,7 +50,18 @@ const Navbar = () => {
         description: infosOfUser?.data.description || "",
     }
 
+    let actualRole = "";
+    if(fullProfile.role === "admin"){
+        actualRole = "Administrator";
+    }else if(fullProfile.role === "recrutor"){
+        actualRole = "Company";
+    }else if (fullProfile.role === "applicant"){
+        actualRole = "Applicant";
+    }
+    
+
     console.log("USER INFO", fullProfile)
+    console.log(infosOfUser?.data)
 
     return (
         <div className="bg-white shadow-lg border-b border-gray-200 sticky top-0 z-50">
@@ -125,7 +136,7 @@ const Navbar = () => {
                                     >
                                         <div className="relative">
                                             <img 
-                                                src={`http://localhost:4000${infosOfUser?.data?.profile_image || '/uploads/default-profile.png'}`} 
+                                                src={`${infosOfUser?.data?.profile_image !== null && "http://localhost:4000" + infosOfUser?.data?.profile_image || '/user.png'}`} 
                                                 alt="Profile" 
                                                 className="w-10 h-10 rounded-full border-2 border-gray-200 object-cover"
                                             />
@@ -147,7 +158,7 @@ const Navbar = () => {
                                                         ? "bg-purple-100 text-purple-800"
                                                         : "bg-blue-100 text-blue-800"
                                                 }`}>
-                                                    {fullProfile.role === "admin" ? "Administrator" : fullProfile.role}
+                                                    {actualRole}
                                                 </span>
                                             </div>
 
@@ -278,7 +289,7 @@ const Navbar = () => {
                                     <div className="flex-shrink-0">
                                         <img 
                                             className="h-10 w-10 rounded-full border-2 border-gray-200 object-cover" 
-                                            src={`http://localhost:4000${infosOfUser?.data?.profile_image || '/uploads/default-profile.png'}`} 
+                                            src={`http://localhost:4000${infosOfUser?.data?.profile_image || '/user.png'}`} 
                                             alt="Profile"
                                         />
                                     </div>
