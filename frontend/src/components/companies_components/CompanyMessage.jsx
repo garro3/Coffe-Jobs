@@ -25,18 +25,16 @@ const CompanyMessage = () => {
     }, [])
 
     const jobCompany = company.jobs ? company.jobs : [];
-    console.log(applications)
 
     // filtrage des applications voulue
     const applicationsFilter = () => {
         const applicationsFiltered = applications.filter((application) => application.job.company_id === company.id);
         return applicationsFiltered;
     }
-    const applicationsOfJobs = applicationsFilter();
 
+    const applicationsOfJobs = applicationsFilter();
     const applicationsChoosen = applicationsOfJobs.filter((job) => job.job_id === jobChoosen);
 
-    console.log("AOJ", jobCompany)
 
     return (
 
@@ -59,7 +57,7 @@ const CompanyMessage = () => {
                         (
                             <div>
                                 {jobCompany.map((item, key) => {
-                                    console.log("item", item)
+                                    console.log("jobCOmpany", jobCompany.length)
                                     return (
 
                                         <div className="border border-zinc-400 rounded p-2" key={key} onClick={() => setJobChoosen(item.id)}>
@@ -69,7 +67,7 @@ const CompanyMessage = () => {
                                                 <div className="bg-yellow-500 text-zinc-50 border border-yellow-200 rounded-lg px-2 flex items-center">best one</div>
                                             </div>
 
-                                            <h2>nombre de candidature</h2>
+                                            <h2>{jobCompany?.length} application(s)</h2>
                                             <h3 className="mt-2 text-zinc-700">{item?.description}</h3>
                                             <p className="mt-4 text-sm text-zinc-500">Tip: you can edit this job in your jobs section!</p>
                                         </div>
