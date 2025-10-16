@@ -36,14 +36,19 @@ Job Board est une plateforme permettant aux entreprises de publier des offres d'
 - **Sequelize** - ORM pour MySQL
 - **MySQL** - Base de données relationnelle
 - **CORS** - Gestion des requêtes cross-origin
+- **bcrypt** - Hachage des mots de passe
+- **jsonwebtoken** - Authentification JWT
+- **cookie-parser** - Gestion des cookies
+- **multer** - Upload de fichiers
 
 ## Fonctionnalités
 
 ### Pour les entreprises
 -  Créer et publier des offres d'emploi
--  Gérer les informations de l'entreprise
+-  Gérer les informations de l'entreprise (profil complet avec description, SIRET, localisation)
 -  Consulter les candidatures reçues
 -  Modifier/supprimer les offres
+-  Interface de profil entreprise moderne et professionnelle
 
 ### Pour les candidats
 -  Parcourir les offres d'emploi
@@ -52,10 +57,13 @@ Job Board est une plateforme permettant aux entreprises de publier des offres d'
 -  Gérer son profil utilisateur
 
 ### Fonctionnalités générales
--  Interface responsive
--  API RESTful
+-  Interface responsive avec Tailwind CSS
+-  API RESTful avec messages d'erreur professionnels en anglais
+-  Système d'authentification avec JWT et cookies
 -  Relations entre entités (entreprises, emplois, utilisateurs, candidatures)
--  Gestion d'erreurs robuste
+-  Gestion d'erreurs robuste et standardisée
+-  Upload d'images de profil
+-  Système d'approbation des entreprises
 
 ## Architecture
 
@@ -105,9 +113,10 @@ Créer un fichier `.env` dans le dossier backend :
 ```env
 DB_HOST=localhost
 DB_USER=mysql
-DB_PASSWORD=2410
+DB_PASSWORD=your_password
 DB_NAME=jobboard4
 PORT=4000
+JWT_TOKEN=your_secret_jwt_key
 ```
 
 ## Utilisation
@@ -136,22 +145,30 @@ L'application sera accessible sur `http://localhost:5173`
 - `DELETE /api/jobs/:id` - Supprimer un emploi
 
 ### Companies
-- `GET /api/companies` - Récupérer toutes les entreprises
-- `GET /api/companies/:id` - Récupérer une entreprise par ID
-- `POST /api/companies` - Créer une nouvelle entreprise
-- `PUT /api/companies/:id` - Mettre à jour une entreprise
-- `DELETE /api/companies/:id` - Supprimer une entreprise
+- `GET /api/compagnies` - Récupérer toutes les entreprises
+- `GET /api/compagnies/:id` - Récupérer une entreprise par ID avec ses jobs
+- `POST /api/compagnies` - Créer une nouvelle entreprise
+- `POST /api/compagnies/login` - Connexion entreprise
+- `PUT /api/compagnies/:id` - Mettre à jour une entreprise
+- `DELETE /api/compagnies/:id` - Supprimer une entreprise et ses données liées
 
 ### Users
-- `GET /api/users` - Récupérer tous les utilisateurs
-- `GET /api/users/:id` - Récupérer un utilisateur par ID
+- `GET /api/users` - Récupérer tous les utilisateurs (protégé)
+- `GET /api/users/:id` - Récupérer un utilisateur par ID (protégé, admin uniquement)
 - `POST /api/users` - Créer un nouvel utilisateur
-- `PUT /api/users/:id` - Mettre à jour un utilisateur
-- `DELETE /api/users/:id` - Supprimer un utilisateur
+- `POST /api/users/login` - Connexion utilisateur
+- `POST /api/users/unified-login` - Connexion unifiée (user ou company)
+- `POST /api/users/logout` - Déconnexion
+- `GET /api/users/checkAuth` - Vérifier la validité du token (protégé)
+- `GET /api/users/getInfos` - Récupérer les infos de l'utilisateur connecté (protégé)
+- `PUT /api/users/:id` - Mettre à jour un utilisateur (protégé)
+- `DELETE /api/users/:id` - Supprimer un utilisateur (protégé, admin uniquement)
+- `POST /api/users/upload-profile-image` - Upload d'image de profil (protégé)
 
 ### Applications
-- `GET /api/applications` - Récupérer toutes les candidatures
-- `GET /api/applications/:id` - Récupérer une candidature par ID
+- `GET /api/applications` - Récupérer toutes les candidatures avec informations associées
+- `GET /api/applications/:id` - Récupérer une candidature par ID avec user et job
+- `GET /api/applications/user/:userId` - Récupérer les candidatures d'un utilisateur
 - `POST /api/applications` - Créer une nouvelle candidature
 - `PUT /api/applications/:id` - Mettre à jour une candidature
 - `DELETE /api/applications/:id` - Supprimer une candidature
@@ -187,6 +204,9 @@ jobboard/
 │       │   ├── companies.controller.js
 │       │   ├── jobs.controller.js
 │       │   └── users.controller.js
+│       ├── middleware/
+│       │   ├── auth.middleware.js
+│       │   └── role.middleware.js
 │       ├── models/
 │       │   ├── index.js
 │       │   ├── applications.models.js
@@ -212,9 +232,25 @@ jobboard/
 │       └── components/
 │           ├── BigCard.jsx
 │           ├── Card.jsx
+│           ├── CardCompanies.jsx
 │           ├── Footer.jsx
+│           ├── FormApply.jsx
 │           ├── Navbar.jsx
-│           └── Searchbar.jsx
+│           ├── Photo_profil.jsx
+│           ├── Register.jsx
+│           ├── RegisterApply.jsx
+│           ├── Searchbar.jsx
+│           ├── SignIn.jsx
+│           ├── TutoJob.jsx
+│           ├── User.jsx
+│           ├── admin_components/
+│           │   ├── CreateUser.jsx
+│           │   ├── ListCompanies.jsx
+│           │   └── ListUser.jsx
+│           └── companies_components/
+│               ├── Company.jsx
+│               ├── CompanyJobs.jsx
+│               └── CompanyProfil.jsx
 └── database/
     ├── Untitled.sql
     └── Untitled.png
@@ -226,7 +262,6 @@ Le projet utilise une branche principale `main` et des branches de fonctionnalit
 
 ### Branches actuelles
 - `main` - Branche principale
-- `btn-apply` - Fonctionnalité de candidature
 
 ## Contribution
 
@@ -254,11 +289,17 @@ Le projet utilise une branche principale `main` et des branches de fonctionnalit
 - Backend: `http://localhost:4000`
 - Base de données: `localhost:3306`
 
-## Problèmes connus
+## Améliorations récentes
 
-- Les messages d'erreur contiennent parfois des expressions familières (ex: "mon pote", "lol") qui devraient être standardisées
-- La validation des données pourrait être renforcée
-- L'authentification n'est pas encore implémentée
+- ✅ Messages d'erreur standardisés en anglais professionnel
+- ✅ Système d'authentification JWT implémenté
+- ✅ Middleware de vérification des rôles
+- ✅ Upload d'images de profil
+- ✅ Interface de profil entreprise moderne
+- ✅ Gestion des cookies sécurisée
+
+## Fonctionnalités à venir
+
 
 ## Licence
 
