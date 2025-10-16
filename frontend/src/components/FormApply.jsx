@@ -15,7 +15,7 @@ export default function FormApply({ jobId }) {
   // ===== FONCTION POUR RÉCUPÉRER L'ID DE L'UTILISATEUR =====
   const getUserId = async () => {
     const response = await axios.get(`http://localhost:4000/api/users/getInfos`);
-    return response.data.id;
+    return response.data.data.id;
   };
 
   // ===== FONCTION POUR SOUMETTRE LA CANDIDATURE =====
