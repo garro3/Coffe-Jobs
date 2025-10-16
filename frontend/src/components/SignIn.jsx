@@ -1,73 +1,132 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faUserCheck, faCircleExclamation } from '@fortawesome/free-solid-svg-icons';
+import { faUserCheck, faCircleExclamation, faEnvelope, faLock } from '@fortawesome/free-solid-svg-icons';
 import axios from "axios";
 import { useState } from "react";
 
 const SignIn = () => {
-
     const [message, setMessage] = useState("");
     const [success, setSuccess] = useState("");
-
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-
+    const [loading, setLoading] = useState(false);
 
     const onSubmitButton = async (event) => {
         event.preventDefault();
-        setMessage("")
-        setSuccess("")
+        setMessage("");
+        setSuccess("");
+        setLoading(true);
+        
         if (!email || !password) {
-            setMessage("Please fill properly the labels.")
+            setMessage("Please fill in all fields");
+            setLoading(false);
             return;
         }
+        
         try {
-            // Utilise la route unifiée
             const response = await axios.post('http://localhost:4000/api/users/unified-login', {
                 email: email,
                 password: password,
-            })
+            });
             
             if (response.data.message === "Connexion etablished") {
-                setSuccess(`Connexion established! Welcome ${response.data.type}. Redirecting...`)
+                setSuccess(`Connection established! Welcome ${response.data.type}. Redirecting...`);
                 setTimeout(() => window.location.reload(), 2000);
             }
         } catch (err) {
-            console.log("Error when posting data: ", err.response)
+            console.log("Error when posting data: ", err.response);
             setMessage(err.response?.data?.message || "Connection failed");
+        } finally {
+            setLoading(false);
         }
-    }
+    };
+
     return (
-
-        <div className="mt-26">
-            {/* Enterprise */}
-            <div className="mt-6">
-                <form className="max-w-md mx-auto" onSubmit={onSubmitButton}>
-                    <div className="relative z-0 w-full mb-5 group">
-                        <input type="email" name="floating_email" id="floating_email" className="block py-2.5 px-0 w-full text-sm  bg-transparent border-0 border-b-2 border-gray-300 appearance-none  dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " onChange={(e) => setEmail(e.target.value)} required />
-                        <label htmlFor="floating_email" className="peer-focus:font-medium absolute text-sm  dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Email address</label>
-                    </div>
-                    <div className="relative z-0 w-full mb-5 group">
-                        <input type="password" name="floating_password" id="floating_password" className="block py-2.5 px-0 w-full text-sm  bg-transparent border-0 border-b-2 border-gray-300 appearance-none  dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " onChange={(e) => setPassword(e.target.value)} required />
-                        <label htmlFor="floating_password" className="peer-focus:font-medium absolute text-sm  dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Password</label>
+        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 px-4 sm:px-6 lg:px-8">
+            <div className="max-w-md w-full">
+                <div className="bg-white rounded-2xl shadow-xl p-8 border border-slate-200">
+                    <div className="text-center mb-8">
+                        <h1 className="text-3xl font-bold text-gray-900 mb-2">Welcome Back</h1>
+                        <p className="text-gray-600">Sign in to your account</p>
                     </div>
 
-                    <button type="submit" className="text-white bg-purple-700 hover:bg-purple-800 focus:ring-4 focus:outline-none focus:ring-purple-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-blue-800">Connexion</button>
-                </form>
-                {message && (
-                    <div className="bg-red-200 mt-8 p-4 w-[20%] mx-auto rounded-lg border border-red-500/20 flex items-center justify-center gap-2">
-                        <FontAwesomeIcon icon={faCircleExclamation} color="red" />
-                        <p className="text-red-700 font-semibold text-center">{message}</p>
-                    </div>
-                )}
-                {success && (
-                    <div className="bg-green-200 mt-8 p-4 w-[20%] mx-auto rounded-lg border border-green-500/20 flex items-center justify-center gap-2">
-                        <FontAwesomeIcon icon={faUserCheck} color="green" />
-                        <p className="text-green-700 font-semibold text-center">{success}</p>
-                    </div>
-                )}
+                    <form onSubmit={onSubmitButton} className="space-y-6">
+                        <div>
+                            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                                Email Address
+                            </label>
+                            <div className="relative">
+                                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <FontAwesomeIcon icon={faEnvelope} className="h-5 w-5 text-gray-400" />
+                                </div>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                                    placeholder="Enter your email"
+                                    required
+                                />
+                            </div>
+                        </div>
 
+                        <div>
+                            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
+                                Password
+                            </label>
+                            <div className="relative">
+                                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <FontAwesomeIcon icon={faLock} className="h-5 w-5 text-gray-400" />
+                                </div>
+                                <input
+                                    type="password"
+                                    id="password"
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                                    placeholder="Enter your password"
+                                    required
+                                />
+                            </div>
+                        </div>
+
+                        <button
+                            type="submit"
+                            disabled={loading}
+                            className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                        >
+                            {loading ? "Signing in..." : "Sign In"}
+                        </button>
+                    </form>
+
+                    {message && (
+                        <div className="mt-6 bg-red-50 border border-red-200 rounded-lg p-4">
+                            <div className="flex items-center">
+                                <FontAwesomeIcon icon={faCircleExclamation} className="h-5 w-5 text-red-400 mr-2" />
+                                <p className="text-sm text-red-800">{message}</p>
+                            </div>
+                        </div>
+                    )}
+
+                    {success && (
+                        <div className="mt-6 bg-green-50 border border-green-200 rounded-lg p-4">
+                            <div className="flex items-center">
+                                <FontAwesomeIcon icon={faUserCheck} className="h-5 w-5 text-green-400 mr-2" />
+                                <p className="text-sm text-green-800">{success}</p>
+                            </div>
+                        </div>
+                    )}
+
+                    <div className="mt-6 text-center">
+                        <p className="text-sm text-gray-600">
+                            Don't have an account?{" "}
+                            <a href="/register" className="font-medium text-blue-600 hover:text-blue-500 transition-colors">
+                                Sign up here
+                            </a>
+                        </p>
+                    </div>
+                </div>
             </div>
-
         </div>
     )
 
