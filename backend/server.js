@@ -39,8 +39,8 @@ app.use(cors(corsOption))
 app.use(express.json())
 app.use(cookieParser())
 
-// Servir les fichiers statiques (images)
 app.use('/uploads', express.static('uploads'));
+app.use('/uploads_company', express.static('uploads_company'));
 
 db.sequelize.sync().then(() => {
     console.log("[SUCCESS] Database Connected")

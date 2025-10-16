@@ -23,7 +23,7 @@ const UploadImage = () => {
         formData.append("profile_image", selectedFile);
 
         try {
-            const response = await axios.post("users/upload-profile-image", formData, {
+            const response = await axios.post("compagnies/upload-profile-image", formData, {
                 headers: {
                     "Content-Type": "multipart/form-data",
                 },
