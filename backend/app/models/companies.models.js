@@ -40,6 +40,11 @@ module.exports = (sequelize, DataTypes) => {
         },
         role: {
             type: DataTypes.STRING
+        },
+        profile_image: {
+            type: DataTypes.STRING,
+            allowNull: true,
+
         }
 
     }, {

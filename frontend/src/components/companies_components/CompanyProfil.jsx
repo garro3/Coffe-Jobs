@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import UploadImage from "../UploadImage";
 
 const CompanyProfil = () => {
   const [companyInfo, setCompanyInfo] = useState(null);
@@ -54,6 +55,7 @@ const CompanyProfil = () => {
   }
 
   const company = companyInfo.data;
+  console.log(company)
 
   return (
     <div className="min-h-screen w-full bg-gradient-to-br from-purple-100 via-zinc-50 to-blue-100 flex flex-col items-center py-12">
@@ -61,11 +63,11 @@ const CompanyProfil = () => {
         <div className="flex flex-col md:flex-row items-center md:items-start gap-12 mb-12">
           {/* Logo and main info */}
           <div className="flex flex-col items-center md:items-start md:w-1/3">
-            {company.logo ? (
+            {company.profile_image ? (
               <img
-                src={company.logo}
+                src={`${company.profile_image !== null && "http://localhost:4000" + company.profile_image || '/user.png'}`}
                 alt="Company Logo"
-                className="object-contain h-32 w-32 rounded-full border-4 border-purple-300 shadow-lg mb-4"
+                className="object-contain h-32 w-32 rounded-full border-4 border-zinc-100 shadow-lg mb-4"
               />
             ) : (
               <div className="h-32 w-32 flex items-center justify-center rounded-full bg-zinc-100 border-4 border-purple-300 shadow-lg mb-4">
@@ -97,6 +99,8 @@ const CompanyProfil = () => {
             >
               Edit Profile
             </button>
+
+            <UploadImage />
           </div>
           {/* Details */}
           <div className="flex-1 flex flex-col gap-8 justify-center">
