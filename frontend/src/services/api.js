@@ -16,7 +16,7 @@ export const unifiedLogin = async (email, password) => {
         return response.data;
     } catch (err) {
         console.log("Error: ", err);
-        throw err;
+        throw new Error("Login failed. Please check your credentials and try again.");
     }
 };
 
@@ -30,7 +30,7 @@ export const checkAuth = async () => {
         return response.data;
     } catch (err) {
         console.log("Error: ", err);
-        throw err;
+        throw new Error("Authentication check failed. Please log in again.");
     }
 };
 
@@ -44,7 +44,7 @@ export const logout = async () => {
         return response.data;
     } catch (err) {
         console.log("Error: ", err);
-        throw err;
+        throw new Error("Logout failed. Please try again.");
     }
 };
 
@@ -58,7 +58,7 @@ export const getInfos = async () => {
         return response.data;
     } catch (err) {
         console.log("Error: ", err);
-        throw err;
+        throw new Error("Failed to retrieve user or company information.");
     }
 };
 
@@ -72,7 +72,7 @@ export const getAllUsers = async () => {
         return response.data;
     } catch (err) {
         console.log("Error: ", err);
-        throw err;
+        throw new Error("Failed to retrieve users list.");
     }
 };
 

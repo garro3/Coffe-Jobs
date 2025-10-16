@@ -57,7 +57,7 @@ const Register = () => {
             }
         } catch (err) {
             console.log("Error when posting data: ", err.response)
-            setMessage(err.response.data.message);
+            setMessage("Registration failed. Please try again.");
         }
 
 

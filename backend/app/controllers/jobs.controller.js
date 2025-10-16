@@ -4,7 +4,7 @@ const Job = db.jobs;
 // Créer un nouveau job
 exports.create = (req, res) => {
     if(!req.body.title){
-        return res.status(400).send({ message: "Le titre ne peut pas être vide mon pote !"});
+    return res.status(400).send({ message: "Job title cannot be empty."});
     }
 
     // préparer le nouveau job (en faisant un objet)
@@ -21,7 +21,7 @@ exports.create = (req, res) => {
     Job.create(job)
     .then(data => res.status(201).send(data))
     .catch(err => res.status(500).send({
-        message: err.message || "Erreur lors de la création du job"
+        message: err.message || "An error occurred while creating the job."
     }))
 }
 
@@ -38,7 +38,7 @@ exports.findAll = (req, res) => {
     })
     .then(data => res.send(data))
     .catch(err => res.status(500).send({
-        message: err.message || "Erreur lors de la récupération des jobs"
+        message: err.message || "An error occurred while retrieving jobs."
     }))
 }
 
@@ -63,12 +63,12 @@ exports.findOne = (req, res) => {
         // sinon ça veut dire que le job existe pas
         } else {
             res.status(404).send({
-                message: `Job avec l'id=${id} introuvable !`
+                message: `Job with id=${id} not found.`
             });
         }
     })
     .catch(err => res.status(500).send({
-        message: "Erreur lors de la récupération du job id=" + id
+        message: "An error occurred while retrieving the job id=" + id
     }))
 }
 
@@ -84,16 +84,16 @@ exports.update = (req, res) => {
     .then(num => {
         if(num == 1) {
             res.send({
-                message: "Job mis à jour avec succès !"
+                message: "Job updated successfully."
             });
         } else {
             res.send({
-                message: `Impossible de mettre à jour le job avec l'id=${id}. Job introuvable ou req.body vide !`
+                message: `Unable to update the job with id=${id}. Job not found or no changes made.`
             });
         }
     })
     .catch(err => res.status(500).send({
-        message: "Erreur lors de la mise à jour du job id=" + id
+        message: "An error occurred while updating the job id=" + id
     }))
 }
 
@@ -107,15 +107,15 @@ exports.delete = (req, res) => {
     .then(num => {
         if(num == 1) {
             res.send({
-                message: "Job supprimé avec succès !"
+                message: "Job deleted successfully."
             });
         } else {
             res.send({
-                message: `Impossible de supprimer le job avec l'id=${id}. Job introuvable !`
+                message: `Unable to delete the job with id=${id}. Job not found.`
             });
         }
     })
     .catch(err => res.status(500).send({
-        message: "Impossible de supprimer le job id=" + id
+        message: "Unable to delete the job id=" + id
     }))
 }
