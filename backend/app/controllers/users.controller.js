@@ -99,7 +99,11 @@ exports.unifiedLogin = async (req, res) => {
             }
         }
 
-        const existingCompany = await db.companies.findOne({ where: { email } });
+        const existingCompany = await db.companies.findOne({
+            where: { email },
+            attributes: ['id', 'email', 'password_hash', 'role', 'name'] // on ignore siret
+        });
+
         console.log("Company found:", existingCompany ? "YES" : "NO");
         if (existingCompany) {
             console.log("Company data:", { id: existingCompany.id, email: existingCompany.email, role: existingCompany.role });
@@ -216,10 +220,10 @@ exports.findOne = (req, res) => {
 }
 
 // Mettre à jour un user
-exports.update =  async (req, res) => {
+exports.update = async (req, res) => {
     const id = req.params.id;
 
-     if (req.body.password_hash) {
+    if (req.body.password_hash) {
         req.body.password_hash = await bcrypt.hash(req.body.password_hash, 10);
     }
 

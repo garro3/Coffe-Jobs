@@ -45,8 +45,11 @@ const User = () => {
             }
 
             const payload = {
-                password_hash: passwordInput
+                password_hash: passwordInput,
+                name: firstNameInput,
+                lastName: lastNameInput
             };
+
 
 
             const response = await axios.put(
@@ -125,7 +128,7 @@ const User = () => {
                 <div class="bg-zinc-100 h-screen items-center justify-center flex">
                     <div class=" h-[85%] w-[900px] flex-col flex items-center">
                         <a class="  mb-15 font-bold text-6xl">Change your informations</a>
-                        <div class= "bg-gradient-to-b from-purple-300 to-purple-400  p-5 rounded-xl">
+                        <div class="bg-gradient-to-b from-purple-300 to-purple-400  p-5 rounded-xl">
                             <div class="flex gap-30 mb-5">
                                 <div>
                                     <a class=" text-2xl font-bold bg-white/25 p-2 mb-1 rounded-xl w-fit flex flex-col">First Name</a>
