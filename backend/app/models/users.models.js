@@ -15,7 +15,7 @@ module.exports = (sequelize, DataTypes) => {
         },
         lastname: {
             type: DataTypes.STRING,
-            allowNull: false,
+            allowNull: true,
             validate: {
                 len: [2, 50], // le nom doit contenir entre 2 et 50 caractères
                 is: /^[a-zA-ZÀ-ÿ '-]+$/i // le nom ne doit contenir que des lettres, espaces, apostrophes et tirets

@@ -10,6 +10,7 @@ import User_panel2 from "./pages/User_panel2";
 import CompanyPanel from "./pages/CompanyPanel";
 import Footer from "./components/Footer";
 import SignInPage from "./pages/SignInPage";
+import CompanyPage from "./pages/CompanyPage";
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
             <Route path="/signin" element={<SignInPage />} />
             <Route path="/admin" element={<AdminPage />} />
             <Route path="/company" element={<CompanyPanel />} />
+            <Route path="/compagnies" element={<CompanyPage />} />
             <Route path="/user_panel" element={<User_panel />} />
             <Route path="/user_panel2" element={<User_panel2 />} />
           </Routes>
