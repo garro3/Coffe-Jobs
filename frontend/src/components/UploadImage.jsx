@@ -25,24 +25,18 @@ const UploadImage = ({ infosOfUser, setInfosOfUser, small = false }) => {
     setPreview(localUrl);
     setUploading(true);
 
-        const formData = new FormData();
-        formData.append("profile_image", selectedFile);
+    const formData = new FormData();
+    formData.append("profile_image", file);
 
-        try {
-            const response = await axios.post("compagnies/upload-profile-image", formData, {
-                headers: {
-                    "Content-Type": "multipart/form-data",
-                },
-            });
-            setMessage("Image successfully uploaded.")
-            console.log("Image uploaded: ", response.data.profile_image)
-            setTimeout(() => {
-                window.location.reload();
-            }, 2000)
-        } catch (err) {
-            console.log(err)
+    try {
+      const response = await axios.post(
+        "http://localhost:4000/api/users/upload-profile-image",
+        formData,
+        {
+          headers: { "Content-Type": "multipart/form-data" },
+          withCredentials: true,
         }
-      
+      );
 
       if (response.data.profile_image) {
         setInfosOfUser((prev) => ({
@@ -56,8 +50,7 @@ const UploadImage = ({ infosOfUser, setInfosOfUser, small = false }) => {
         // Met à jour la preview avec l'URL finale du serveur
         setPreview(`http://localhost:4000${response.data.profile_image}`);
       }
-    }
-     catch (error) {
+    } catch (error) {
       console.error("❌ Erreur lors de l’upload :", error);
     } finally {
       setUploading(false);
@@ -101,6 +94,6 @@ const UploadImage = ({ infosOfUser, setInfosOfUser, small = false }) => {
       />
     </div>
   );
-}
+};
 
 export default UploadImage;
