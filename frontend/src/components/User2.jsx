@@ -1,19 +1,25 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Link } from "react-router-dom";
+import UploadImage from "../components/UploadImage";
 
 const User2 = () => {
     const [currentUser, setCurrentUser] = useState();
+    const [infosOfUser, setInfosOfUser] = useState();
+    
 
-   
 
-    // Récupérer les infos de l'utilisateur connecté
+
     useEffect(() => {
         const getInfos = async () => {
             try {
-                const response = await axios.get("http://localhost:4000/api/users/getInfos", { withCredentials: true });
+                const response = await axios.get(
+                    "http://localhost:4000/api/users/getInfos",
+                    { withCredentials: true }
+                );
                 console.log("Réponse API:", response.data);
-                setCurrentUser(response.data); // Sequelize renvoie directement l'utilisateur
+                setCurrentUser(response.data);
+                setInfosOfUser(response.data); // ← ajouté
             } catch (err) {
                 console.log(err);
             }
@@ -21,9 +27,9 @@ const User2 = () => {
         getInfos();
     }, []);
 
-  
 
-   
+
+
     console.log("currentUser", currentUser)
 
     return (
@@ -32,15 +38,14 @@ const User2 = () => {
                 {/* Profile Card */}
                 <div className="bg-gradient-to-br from-purple-400 to-purple-500 p-4 md:p-8 rounded-2xl w-full max-w-[500px] flex-col flex items-center shadow-xl">
                     {/* Profile Picture */}
+
                     <div className="relative">
-                        <button className="bg-white rounded-full w-48 h-48 border-4 border-purple-200 shadow-lg hover:scale-105 transition-transform duration-300 overflow-hidden">
-                            {/* Add profile picture here */}
-                        </button>
-                        <div className="absolute -bottom-2 right-0 bg-purple-600 p-2 rounded-full shadow-lg">
-                            <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
-                            </svg>
-                        </div>
+                        <UploadImage
+                            infosOfUser={infosOfUser}
+                            setInfosOfUser={setInfosOfUser}
+                        />
+
+
                     </div>
 
                     {/* Name Section */}

@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import UploadImage from "../components/UploadImage";
 
 
-
 const User = () => {
     const [currentUser, setCurrentUser] = useState();
     const [infosOfUser, setInfosOfUser] = useState();
@@ -97,9 +96,12 @@ const User = () => {
                 <div className="bg-gradient-to-br from-purple-400 to-purple-500 p-4 md:p-8 rounded-2xl w-full max-w-[500px] flex-col flex items-center shadow-xl">
 
 
-                    <div className="relative flex flex-col items-center gap-2">
-                        <UploadImage/>
-                    </div>
+                    <UploadImage
+                        infosOfUser={infosOfUser}
+                        setInfosOfUser={setInfosOfUser}
+                    />
+
+
 
 
 
