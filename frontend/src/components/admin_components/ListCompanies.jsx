@@ -10,14 +10,14 @@ const ListCompanies = () => {
 
     const [page, setPage] = useState(1);
     const perPage = 6;
-    
+
     // Filter companies based on search term
-    const filteredCompanies = companies.filter(company => 
+    const filteredCompanies = companies.filter(company =>
         company.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         company.location?.toLowerCase().includes(searchTerm.toLowerCase()) ||
         company.description?.toLowerCase().includes(searchTerm.toLowerCase())
     );
-    
+
     const totalPages = Math.max(1, Math.ceil(filteredCompanies.length / perPage));
     const paginatedCompanies = filteredCompanies.slice((page - 1) * perPage, page * perPage);
 
@@ -73,12 +73,12 @@ const ListCompanies = () => {
                     name: newName,
                 }
             })
-            
-            setCompanies(companies.map(company => 
+
+            setCompanies(companies.map(company =>
                 company.id === id ? { ...company, name: newName } : company
             ))
             setCurrentCompany({ ...currentCompany, name: newName })
-            
+
             setMessage("Changes saved successfully")
             setTimeout(() => setMessage(""), 3000)
 
@@ -124,11 +124,10 @@ const ListCompanies = () => {
 
             {/* Alert Messages */}
             {message && (
-                <div className={`mb-6 p-4 rounded-lg border ${
-                    message.includes('successfully') 
-                        ? 'bg-green-50 border-green-200 text-green-800' 
-                        : 'bg-red-50 border-red-200 text-red-800'
-                }`}>
+                <div className={`mb-6 p-4 rounded-lg border ${message.includes('successfully')
+                    ? 'bg-green-50 border-green-200 text-green-800'
+                    : 'bg-red-50 border-red-200 text-red-800'
+                    }`}>
                     <div className="flex items-center">
                         <svg className="h-5 w-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
                             <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
@@ -145,7 +144,7 @@ const ListCompanies = () => {
                         <div className="p-4 lg:p-6 border-b border-gray-200">
                             <h2 className="text-lg font-semibold text-gray-900">Liste des Entreprises</h2>
                         </div>
-                        
+
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 lg:p-6">
                             {paginatedCompanies.length === 0 ? (
                                 <div className="col-span-full text-center py-12">
@@ -159,11 +158,10 @@ const ListCompanies = () => {
                                 </div>
                             ) : (
                                 paginatedCompanies.map((company) => (
-                                    <div 
-                                        key={company.id} 
-                                        className={`bg-gray-50 border-2 rounded-lg p-4 transition-all duration-200 hover:shadow-md cursor-pointer ${
-                                            currentCompany?.id === company.id ? 'border-purple-500 bg-purple-50' : 'border-gray-200 hover:border-gray-300'
-                                        }`}
+                                    <div
+                                        key={company.id}
+                                        className={`bg-gray-50 border-2 rounded-lg p-4 transition-all duration-200 hover:shadow-md cursor-pointer ${currentCompany?.id === company.id ? 'border-purple-500 bg-purple-50' : 'border-gray-200 hover:border-gray-300'
+                                            }`}
                                         onClick={() => handleEdit(company.id)}
                                     >
                                         <div className="flex items-start justify-between">
@@ -183,7 +181,7 @@ const ListCompanies = () => {
                                                 </div>
                                             </div>
                                         </div>
-                                        
+
                                         <div className="mt-4 flex gap-2">
                                             <button
                                                 onClick={(e) => {
@@ -245,7 +243,7 @@ const ListCompanies = () => {
                             <div className="p-4 lg:p-6 border-b border-gray-200">
                                 <h2 className="text-lg font-semibold text-gray-900">Détails de l'entreprise</h2>
                             </div>
-                            
+
                             <div className="p-4 lg:p-6">
                                 {/* Company Info */}
                                 <div className="flex items-center gap-4 mb-6">
@@ -275,7 +273,7 @@ const ListCompanies = () => {
 
                                 {/* Edit Form */}
                                 <div className="space-y-4 mb-6">
-                                    <div>
+                                    <div className="">
                                         <label className="block text-sm font-medium text-gray-700 mb-2">Nom de l'entreprise</label>
                                         <input
                                             type="text"
@@ -284,6 +282,25 @@ const ListCompanies = () => {
                                             placeholder={currentCompany.name}
                                             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                                         />
+                                    </div>
+                                    <div class="flex gap-10">
+                                        <div class="inline-flex items-center">
+                                            <label class="relative flex items-center cursor-pointer" for="html">
+                                                <input name="framework" type="radio" class="peer h-5 w-5 cursor-pointer appearance-none rounded-full border border-slate-300 checked:border-slate-400 transition-all" id="html" />
+                                                    <span class="absolute bg-slate-800 w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transition-opacity duration-200 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                                                    </span>
+                                            </label>
+                                            <label class="ml-2 text-slate-600 cursor-pointer text-sm" for="html">HTML</label>
+                                        </div>
+
+                                        <div class="inline-flex items-center">
+                                            <label class="relative flex items-center cursor-pointer" for="react">
+                                                <input name="framework" type="radio" class="peer h-5 w-5 cursor-pointer appearance-none rounded-full border border-slate-300 checked:border-slate-400 transition-all" id="react" checked="" />
+                                                    <span class="absolute bg-slate-800 w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transition-opacity duration-200 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                                                    </span>
+                                            </label>
+                                            <label class="ml-2 text-slate-600 cursor-pointer text-sm" for="react">React</label>
+                                        </div>
                                     </div>
 
                                     <button
