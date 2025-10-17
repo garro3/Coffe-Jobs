@@ -1,51 +1,76 @@
+import React, { useState, useRef } from "react";
 import axios from "axios";
-import { useState } from "react";
 
+const PhotoProfil = ({ currentImage, onUploadSuccess }) => {
+  const [preview, setPreview] = useState(
+    currentImage ? `http://localhost:4000${currentImage}` : "/user.png"
+  );
+  const fileInputRef = useRef(null);
 
-const UploadImage = () => {
+  const handleImageClick = () => {
+    fileInputRef.current.click();
+  };
 
-    const [selectedFile, setSelectedFile] = useState(null);
-    const [preview, setPreview] = useState(null);
-    const [message, setMessage] = useState("");
+  const handleFileChange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
 
-    const handleFileChange = (e) => {
-        const file = e.target.files[0];
-        setSelectedFile(file);
-        setPreview(URL.createObjectURL(file));
-    }
+    const imageUrl = URL.createObjectURL(file);
+    setPreview(imageUrl);
 
-    const handleUpload = async () => {
-        if (!selectedFile) {
-            return;
+    const formData = new FormData();
+    formData.append("profile_image", file);
+
+    try {
+      const response = await axios.post(
+        "http://localhost:4000/api/users/upload-profile-image",
+        formData,
+        {
+          headers: { "Content-Type": "multipart/form-data" },
+          withCredentials: true,
         }
+      );
 
-        const formData = new FormData();
-        formData.append("profile_image", selectedFile);
+      console.log("✅ Image uploadée :", response.data);
 
-        try {
-            const response = await axios.post("users/upload-profile-image", formData, {
-                headers: {
-                    "Content-Type": "multipart/form-data",
-                },
-            });
-            setMessage("Image successfully uploaded.")
-            console.log("Image uploaded: ", response.data.profile_image)
-            setTimeout(() => {
-                window.location.reload();
-            }, 2000)
-        } catch (err) {
-            console.log(err)
-        }
+      if (onUploadSuccess) {
+        onUploadSuccess(response.data.profile_image);
+      }
+    } catch (error) {
+      console.error("Erreur lors de l’upload :", error);
     }
+  };
 
-    return (
-        <div>
-            <h1>Changer votre image de profil</h1>
-            <input type="file" accept="image/*" onChange={handleFileChange} />
-            {preview && <img src={preview} alt="Prévisualisation" style={{ width: "100px", height: "100px" }} />}
-            <button onClick={handleUpload}>Uploader</button>
-            <p>{message}</p>
+  return (
+    <div className="relative text-center mt-5">
+      {/* Cercle cliquable */}
+      <div
+        onClick={handleImageClick}
+        className="w-48 h-48 bg-white rounded-full border-4 border-purple-400 shadow-lg cursor-pointer overflow-hidden hover:scale-105 transition-transform duration-300 relative group"
+        title="Cliquez pour changer la photo"
+      >
+        <img
+          src={preview}
+          alt="Avatar"
+          className="w-full h-full object-cover rounded-full"
+        />
+
+        {/* Overlay visible au survol */}
+        <div className="absolute inset-0 bg-purple-500/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
+          <span className="text-white font-semibold">Changer</span>
         </div>
-    )
-}
-export default UploadImage;
+      </div>
+
+      {/* Input caché */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onChange={handleFileChange}
+      />
+    </div>
+  );
+};
+
+export default PhotoProfil;
