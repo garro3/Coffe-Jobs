@@ -1,6 +1,6 @@
 import axios from 'axios'
 import { useEffect, useState } from 'react';
-import { getAllCompanies, getAllJobs, getAllUsers } from '../services/api';
+import { getAllCompanies, getAllJobs, getAllUsers, getCompanyById } from '../services/api';
 
 const Card = ({ onShowBigCard }) => {
     const [infoJobs, setinfoJobs] = useState([]);
@@ -9,7 +9,7 @@ const Card = ({ onShowBigCard }) => {
     const [infoCompanies, setInfoCompanies] = useState([]);
 
     function OnClickButton(job) {
-        onShowBigCard(job); 
+        onShowBigCard(job);
     }
 
     useEffect(() => {
@@ -32,7 +32,18 @@ const Card = ({ onShowBigCard }) => {
             setInfoCompanies(companies)
         }
         fetchData();
+
+
     }, [])
+    const getInfoCompany = async (id) => {
+        try {
+            const response = await getCompanyById(id);
+            console.log("data", response?.data)
+            return response.data.partner
+        } catch (err) {
+            console.log(err)
+        }
+    }
 
 
     const getJobsNotApplied = () => {
@@ -46,7 +57,7 @@ const Card = ({ onShowBigCard }) => {
         console.log('Jobs ID postulé par user :', appliedJobIds);
 
         const jobsNotApplied = infoJobs.filter(job => !appliedJobIds.includes(job.id));
-        
+
         console.log('Jobs non postulés :', jobsNotApplied);
         return jobsNotApplied;
     };
@@ -64,15 +75,15 @@ const Card = ({ onShowBigCard }) => {
 
     const filteredJobsApproved = filteredJobs.filter(job => approvedCompanyIds.includes(job.company_id));
 
-
+    console.log(infoCompanies)
 
     return (
         <div className="bg-white rounded-xl shadow border border-zinc-100 overflow-hidden">
             <div className="p-4 border-b border-zinc-100 bg-gradient-to-r from-purple-50 to-blue-50">
                 <h2 className="text-lg font-bold text-zinc-800">Available Positions</h2>
-                <p className="text-sm text-zinc-600 mt-1">{filteredJobs.length} jobs found</p>
+                <p className="text-sm text-zinc-600 mt-1">{filteredJobsApproved.length} jobs found</p>
             </div>
-            
+
             <div className="space-y-3 overflow-y-auto max-h-[calc(100vh-250px)] p-4">
                 {filteredJobsApproved.length === 0 ? (
                     <div className="text-center py-12">
@@ -84,14 +95,30 @@ const Card = ({ onShowBigCard }) => {
                     </div>
                 ) : (
                     filteredJobsApproved.map((item, key) => (
-                        <div 
-                            className="bg-gradient-to-br from-white to-zinc-50 rounded-lg border border-zinc-200 p-4 hover:shadow-md hover:border-purple-200 transition-all duration-200 cursor-pointer" 
+                        <div
+                            className="bg-gradient-to-br from-white to-zinc-50 rounded-lg border border-zinc-200 p-4 hover:shadow-md hover:border-purple-200 transition-all duration-200 cursor-pointer"
                             key={key}
                             onClick={() => OnClickButton(item)}
                         >
                             <div className="flex items-start justify-between gap-3">
                                 <div className="flex-1 min-w-0">
-                                    <h3 className="text-base font-bold text-zinc-800 truncate">{item.title}</h3>
+                                    <div className='flex items-center gap-1'>
+
+                                        <h3 className="text-base font-bold text-zinc-800 truncate">{item.title}</h3>
+                                        {getInfoCompany(item.company.id) && (
+                                            <div className="relative inline-flex items-center group">
+                                                <svg class="w-5 h-5 text-yellow-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                                    <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+                                                </svg>
+
+
+                                                {/* tooltip */}
+                                                <div className="pointer-events-none absolute -top-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 bg-zinc-900 text-white text-xs rounded px-2 py-1 whitespace-nowrap transition-opacity">
+                                                    Partner
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
                                     <p className="text-sm text-purple-600 font-medium mt-1">
                                         {item.company ? item.company.name : "Company Unknown"}
                                     </p>
@@ -116,7 +143,7 @@ const Card = ({ onShowBigCard }) => {
                                     </div>
                                     <p className="text-xs text-zinc-600 mt-2 line-clamp-2">{item.description}</p>
                                 </div>
-                                <button 
+                                <button
                                     onClick={(e) => {
                                         e.stopPropagation();
                                         OnClickButton(item);

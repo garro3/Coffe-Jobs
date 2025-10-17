@@ -8,6 +8,8 @@ const ListCompanies = () => {
     const [message, setMessage] = useState("");
     const [searchTerm, setSearchTerm] = useState("");
 
+    const [isPartner, setIsPartner] = useState(false);
+
     const [page, setPage] = useState(1);
     const perPage = 6;
 
@@ -58,6 +60,14 @@ const ListCompanies = () => {
         }
     }
 
+    // Sync the partner toggle when a company is loaded for editing
+    useEffect(() => {
+        if (currentCompany) {
+            // assume backend may provide a `partner` boolean; fallback to false
+            setIsPartner(Boolean(currentCompany.partner));
+        }
+    }, [currentCompany]);
+
     const sendChange = async (id) => {
         if (newName === "") {
             setMessage("Veuillez remplir le nom de l'entreprise")
@@ -71,6 +81,7 @@ const ListCompanies = () => {
                 url: `http://localhost:4000/api/compagnies/${id}`,
                 data: {
                     name: newName,
+                    partner: isPartner || false,
                 }
             })
 
@@ -116,7 +127,7 @@ const ListCompanies = () => {
                     </div>
                     <div className="flex items-center gap-4 text-sm text-gray-600">
                         <span className="bg-purple-50 text-purple-700 px-3 py-1 rounded-full font-medium">
-                            {filteredCompanies.length} entreprise{filteredCompanies.length > 1 ? 's' : ''}
+                            {filteredCompanies.length} compan{filteredCompanies.length > 1 ? 'ies' : 'y'}
                         </span>
                     </div>
                 </div>
@@ -252,12 +263,29 @@ const ListCompanies = () => {
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                                         </svg>
                                     </div>
-                                    <div>
+                                    <div className="">
                                         <h3 className="font-semibold text-gray-900">{currentCompany.name}</h3>
                                         <p className="text-sm text-gray-600">{currentCompany.location}</p>
-                                        <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium mt-1 bg-purple-100 text-purple-800">
-                                            Entreprise
-                                        </span>
+                                        <div className="flex gap-2 items-center">
+                                            <div>
+
+                                                <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium mt-1 bg-purple-100 text-purple-800">
+                                                    Entreprise
+                                                </span>
+                                            </div>
+                                            {isPartner && (
+                                                <div className="bg-yellow-500 text-white px-3 py-1 rounded-full text-xs font-semibold">
+                                                    <div className="flex items-center justify-center gap-1">
+                                                        <svg class="w-4 h-4 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                                            <path fill-rule="evenodd" d="M12 2c-.791 0-1.55.314-2.11.874l-.893.893a.985.985 0 0 1-.696.288H7.04A2.984 2.984 0 0 0 4.055 7.04v1.262a.986.986 0 0 1-.288.696l-.893.893a2.984 2.984 0 0 0 0 4.22l.893.893a.985.985 0 0 1 .288.696v1.262a2.984 2.984 0 0 0 2.984 2.984h1.262c.261 0 .512.104.696.288l.893.893a2.984 2.984 0 0 0 4.22 0l.893-.893a.985.985 0 0 1 .696-.288h1.262a2.984 2.984 0 0 0 2.984-2.984V15.7c0-.261.104-.512.288-.696l.893-.893a2.984 2.984 0 0 0 0-4.22l-.893-.893a.985.985 0 0 1-.288-.696V7.04a2.984 2.984 0 0 0-2.984-2.984h-1.262a.985.985 0 0 1-.696-.288l-.893-.893A2.984 2.984 0 0 0 12 2Zm3.683 7.73a1 1 0 1 0-1.414-1.413l-4.253 4.253-1.277-1.277a1 1 0 0 0-1.415 1.414l1.985 1.984a1 1 0 0 0 1.414 0l4.96-4.96Z" clip-rule="evenodd" />
+                                                        </svg>
+
+                                                        <p className="text-center">Partner</p>
+                                                    </div>
+                                                </div>
+
+                                            )}
+                                        </div>
                                     </div>
                                 </div>
 
@@ -283,24 +311,22 @@ const ListCompanies = () => {
                                             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                                         />
                                     </div>
-                                    <div class="flex gap-10">
-                                        <div class="inline-flex items-center">
-                                            <label class="relative flex items-center cursor-pointer" for="html">
-                                                <input name="framework" type="radio" class="peer h-5 w-5 cursor-pointer appearance-none rounded-full border border-slate-300 checked:border-slate-400 transition-all" id="html" />
-                                                    <span class="absolute bg-slate-800 w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transition-opacity duration-200 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                                                    </span>
-                                            </label>
-                                            <label class="ml-2 text-slate-600 cursor-pointer text-sm" for="html">HTML</label>
-                                        </div>
+                                    <div className={`${currentCompany.approved ? "flex gap-4" : "flex flex-col gap-2"}`}>
+                                        <span className="text-sm font-medium text-gray-700">Company Partner</span>
+                                        {currentCompany.approved ? (
+                                            <button
+                                                type="button"
+                                                role="switch"
+                                                aria-checked={isPartner}
+                                                onClick={() => setIsPartner(p => !p)}
+                                                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${isPartner ? 'bg-yellow-400' : 'bg-gray-200'}`}
+                                            >
+                                                <span className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${isPartner ? 'translate-x-5' : 'translate-x-1'}`} />
+                                            </button>
+                                        ) : (
+                                            <p className="text-red-600 text-xs">You must approve this enterprise if you want to make her partner.</p>
+                                        )}
 
-                                        <div class="inline-flex items-center">
-                                            <label class="relative flex items-center cursor-pointer" for="react">
-                                                <input name="framework" type="radio" class="peer h-5 w-5 cursor-pointer appearance-none rounded-full border border-slate-300 checked:border-slate-400 transition-all" id="react" checked="" />
-                                                    <span class="absolute bg-slate-800 w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transition-opacity duration-200 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                                                    </span>
-                                            </label>
-                                            <label class="ml-2 text-slate-600 cursor-pointer text-sm" for="react">React</label>
-                                        </div>
                                     </div>
 
                                     <button
@@ -336,7 +362,7 @@ const ListCompanies = () => {
                     </div>
                 )}
             </div>
-        </div>
+        </div >
     )
 
 }

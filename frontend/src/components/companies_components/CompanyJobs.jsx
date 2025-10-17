@@ -22,7 +22,6 @@ const CompanyJobs = () => {
   const [jobs, setJobs] = useState([]);
   const [company, setCompany] = useState([]);
   const [infosUser, setInfosUser] = useState([]);
-  const [jobChoosen, setJobChoosen] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
   const [editingJobId, setEditingJobId] = useState(null);
 
