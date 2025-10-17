@@ -45,10 +45,14 @@ const Register = () => {
 
         const role = userType === "enterprise" ? "recrutor" : "applicant";
 
+        const nameSplitted = name.split(" ");
+
         try {
+            
             if (userType === "applicant") {
                 await axios.post('http://localhost:4000/api/users', {
-                    name: name,
+                    name: nameSplitted[0],
+                    lastname: nameSplitted[1] ? nameSplitted[1] : "",
                     email: email,
                     password_hash: password,
                     role: role,
