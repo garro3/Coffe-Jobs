@@ -11,6 +11,11 @@ module.exports = (sequelize, DataTypes) => {
             unique: true
 
         },
+        partner: {
+            type: DataTypes.BOOLEAN,
+            allowNull: false,
+
+        },
         location: {
             type: DataTypes.STRING,
             allowNull: true
