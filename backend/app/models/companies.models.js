@@ -11,6 +11,11 @@ module.exports = (sequelize, DataTypes) => {
             unique: true
 
         },
+        partner: {
+            type: DataTypes.BOOLEAN,
+            allowNull: false,
+
+        },
         location: {
             type: DataTypes.STRING,
             allowNull: true
@@ -40,6 +45,11 @@ module.exports = (sequelize, DataTypes) => {
         },
         role: {
             type: DataTypes.STRING
+        },
+        profile_image: {
+            type: DataTypes.STRING,
+            allowNull: true,
+
         }
 
     }, {

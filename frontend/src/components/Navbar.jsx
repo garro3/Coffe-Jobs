@@ -1,6 +1,6 @@
 
 import axios from "axios";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -9,6 +9,7 @@ const Navbar = () => {
     const [infosOfUser, setInfosOfUser] = useState();
     const [profilClick, setProfilClick] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const profileRef = useRef(null);
 
     useEffect(() => {
         // récupérer les informations de l'utilisateur
@@ -29,6 +30,26 @@ const Navbar = () => {
         }
         getInfos()
     }, [])
+
+    useEffect(() => {
+        const handleClickOutside = (e) => {
+            console.log("handle click outside")
+            if (profileRef.current && !profileRef.current.contains(e.target)) {
+                setProfilClick(false);
+            }
+        };
+        const handleEscape = (e) => {
+            if (e.key === 'Escape') { setProfilClick(false) };
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        document.addEventListener('touchstart', handleClickOutside);
+        document.addEventListener('keydown', handleEscape);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener('touchstart', handleClickOutside);
+            document.removeEventListener('keydown', handleEscape);
+        };
+    }, []);
 
     const onDisconnect = async () => {
         try {
@@ -58,6 +79,8 @@ const Navbar = () => {
     } else if (fullProfile.role === "applicant") {
         actualRole = "Applicant";
     }
+
+    console.log(infosOfUser?.data?.profile_image)
 
 
     return (
@@ -107,7 +130,7 @@ const Navbar = () => {
                                 <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-600 to-blue-600 group-hover:w-full transition-all duration-300"></div>
                             </Link>
                             <Link
-                                to="/"
+                                to="/compagnies"
                                 className="relative text-gray-600 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 group"
                             >
                                 <span className="relative z-10 flex items-center">
@@ -147,7 +170,7 @@ const Navbar = () => {
 
                                     {/* Dropdown Menu */}
                                     {profilClick && (
-                                        <div className="absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
+                                        <div className="absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50" ref={profileRef}>
                                             {/* Role Badge */}
                                             <div className="px-4 py-2 border-b border-gray-100">
                                                 <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${fullProfile.role === "admin"

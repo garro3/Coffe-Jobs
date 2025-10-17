@@ -25,16 +25,22 @@ const UploadImage = ({ infosOfUser, setInfosOfUser, small = false }) => {
     setPreview(localUrl);
     setUploading(true);
 
-    const formData = new FormData();
-    formData.append("profile_image", file);
+        const formData = new FormData();
+        formData.append("profile_image", selectedFile);
 
-    try {
-      const response = await axios.post(
-        "http://localhost:4000/api/users/upload-profile-image",
-        formData,
-        {
-          headers: { "Content-Type": "multipart/form-data" },
-          withCredentials: true,
+        try {
+            const response = await axios.post("compagnies/upload-profile-image", formData, {
+                headers: {
+                    "Content-Type": "multipart/form-data",
+                },
+            });
+            setMessage("Image successfully uploaded.")
+            console.log("Image uploaded: ", response.data.profile_image)
+            setTimeout(() => {
+                window.location.reload();
+            }, 2000)
+        } catch (err) {
+            console.log(err)
         }
       );
 
