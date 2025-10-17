@@ -42,7 +42,7 @@ const UploadImage = ({ infosOfUser, setInfosOfUser, small = false }) => {
         } catch (err) {
             console.log(err)
         }
-      );
+      
 
       if (response.data.profile_image) {
         setInfosOfUser((prev) => ({
@@ -56,7 +56,8 @@ const UploadImage = ({ infosOfUser, setInfosOfUser, small = false }) => {
         // Met à jour la preview avec l'URL finale du serveur
         setPreview(`http://localhost:4000${response.data.profile_image}`);
       }
-    } catch (error) {
+    }
+     catch (error) {
       console.error("❌ Erreur lors de l’upload :", error);
     } finally {
       setUploading(false);
@@ -100,6 +101,6 @@ const UploadImage = ({ infosOfUser, setInfosOfUser, small = false }) => {
       />
     </div>
   );
-};
+}
 
 export default UploadImage;
