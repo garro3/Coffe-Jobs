@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
 import FormApply from "./FormApply";
 import RegisterApply from "./RegisterApply";
 import axios from "axios";
@@ -8,6 +8,7 @@ const BigCard = ({ job }) => {
   const [showForm, setShowForm] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [user, setUser] = useState([])
 
   // Fonction pour vérifier l'authentification de l'utilisateur
   const checkAuth = async () => {
@@ -23,6 +24,21 @@ const BigCard = ({ job }) => {
       return false; // Utilisateur non connecté
     }
   };
+
+  useEffect(() => {
+
+    const fetchData = async () => {
+      try {
+        const response = await axios.get("http://localhost:4000/api/users/getInfos")
+        setUser(response.data)
+      } catch (err) {
+        console.log(err)
+      }
+    }
+    fetchData();
+  }, [])
+
+  console.log("user,", user?.type)
 
   // Fonction pour afficher les formulaires quand on clique sur le bouton
   const OnClickButton = async () => {
@@ -52,9 +68,6 @@ const BigCard = ({ job }) => {
             </svg>
             <div className="flex gap-2 items-center">
               {job?.company?.name || "Company Name"}
-              <div className="px-3 rounded-lg border border-2 text-sm">
-                Company Partner
-              </div>
 
             </div>
 
@@ -89,7 +102,7 @@ const BigCard = ({ job }) => {
       <div className="p-6 md:p-8 space-y-6">
         {/* Apply Button */}
         <div>
-          {!showForm ? (
+          {!showForm && user.type !== "company" ? (
             <button
               onClick={OnClickButton}
               disabled={loading}
@@ -104,27 +117,36 @@ const BigCard = ({ job }) => {
                   Loading...
                 </>
               ) : (
-                <>
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                  </svg>
-                  Apply Now
-                </>
+                <div>
+                  <>
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+
+                    Apply Now
+                  </>
+                </div>
               )}
             </button>
           ) : (
-            <button
-              onClick={() => {
-                setShowForm(false);
-                setIsAuthenticated(null);
-              }}
-              className="w-full md:w-auto bg-zinc-500 hover:bg-zinc-600 text-white px-6 py-3 rounded-lg font-semibold text-base transition-colors duration-200 flex items-center justify-center gap-2"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-              Cancel Application
-            </button>
+            <div>
+
+              {user?.type !== "company" && (
+
+                <button
+                  onClick={() => {
+                    setShowForm(false);
+                    setIsAuthenticated(null);
+                  }}
+                  className="w-full md:w-auto bg-zinc-500 hover:bg-zinc-600 text-white px-6 py-3 rounded-lg font-semibold text-base transition-colors duration-200 flex items-center justify-center gap-2"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                  Cancel Application
+                </button>
+              )}
+            </div>
           )}
         </div>
 
