@@ -22,14 +22,30 @@ const Card = ({ onShowBigCard }) => {
         getJobs();
 
         const fetchData = async () => {
-            const [users, applications, companies] = await Promise.all([
-                getAllUsers(),
-                getAllJobs(),
-                getAllCompanies(),
-            ])
-            setInfoUserID(users.data?.id)
-            setInfoApply(applications.data)
-            setInfoCompanies(companies)
+            try {
+                const [users, applications, companies] = await Promise.all([
+                    getAllUsers().catch(() => ({ data: null })), // Gérer le cas où l'utilisateur n'est pas connecté
+                    getAllJobs(),
+                    getAllCompanies(),
+                ])
+                setInfoUserID(users.data?.id)
+                setInfoApply(applications.data || applications)
+                setInfoCompanies(companies)
+            } catch (error) {
+                console.log("Erreur lors du chargement des données:", error);
+                // Charger au minimum les jobs et companies même si l'utilisateur n'est pas connecté
+                try {
+                    const [applications, companies] = await Promise.all([
+                        getAllJobs(),
+                        getAllCompanies(),
+                    ])
+                    setInfoUserID(null)
+                    setInfoApply(applications.data || applications)
+                    setInfoCompanies(companies)
+                } catch (err) {
+                    console.log("Erreur critique:", err);
+                }
+            }
         }
         fetchData();
 
@@ -47,9 +63,19 @@ const Card = ({ onShowBigCard }) => {
 
 
     const getJobsNotApplied = () => {
-        if (!infoUserID || !infoApply.length || !infoJobs.length) {
+        // Si l'utilisateur n'est pas connecté, afficher tous les jobs
+        if (!infoUserID || !infoJobs.length) {
+            console.log('Utilisateur non connecté ou pas de jobs - affichage de tous les jobs');
             return infoJobs;
         }
+        
+        // Si pas d'applications chargées, afficher tous les jobs
+        if (!infoApply.length) {
+            console.log('Pas d\'applications chargées - affichage de tous les jobs');
+            return infoJobs;
+        }
+        
+        // Utilisateur connecté : filtrer les jobs non postulés
         const appliedJobIds = infoApply
             .filter(application => application.user_id === infoUserID)
             .map(application => application.job_id);
