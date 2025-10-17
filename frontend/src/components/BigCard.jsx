@@ -50,7 +50,14 @@ const BigCard = ({ job }) => {
             <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
             </svg>
-            {job?.company?.name || "Company Name"}
+            <div className="flex gap-2 items-center">
+              {job?.company?.name || "Company Name"}
+              <div className="px-3 rounded-lg border border-2 text-sm">
+                Company Partner
+              </div>
+
+            </div>
+
           </span>
         </div>
       </div>
@@ -165,24 +172,22 @@ const BigCard = ({ job }) => {
         </div>
 
         {/* Salary Section */}
-        {(job?.salary_min || job?.salary_max) && (
+        {(job?.salary) && (
           <div>
             <h2 className="text-xl md:text-2xl font-bold text-zinc-800 mb-3 flex items-center gap-2">
               <svg className="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              Salary Range
+              Salary
             </h2>
             <div className="bg-gradient-to-r from-green-50 to-blue-50 rounded-lg p-4 border border-green-100">
               <p className="text-sm text-zinc-600 mb-2">Expected compensation:</p>
               <div className="flex flex-wrap items-center gap-3">
                 <span className="bg-white text-green-700 font-bold px-4 py-2 rounded-lg border border-green-200 text-lg">
-                  {job?.salary_min || "1889"}€
+                  {job?.salary || "1889"}€
                 </span>
                 <span className="text-zinc-400 font-bold">—</span>
-                <span className="bg-white text-green-700 font-bold px-4 py-2 rounded-lg border border-green-200 text-lg">
-                  {job?.salary_max || "2199"}€
-                </span>
+
                 <span className="text-sm text-zinc-500">per month</span>
               </div>
             </div>
