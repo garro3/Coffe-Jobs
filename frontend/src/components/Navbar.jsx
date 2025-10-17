@@ -290,7 +290,7 @@ const Navbar = () => {
                                 <div className="absolute left-0 top-0 w-1 h-0 bg-gradient-to-b from-purple-600 to-blue-600 group-hover:h-full transition-all duration-300"></div>
                             </Link>
                             <Link
-                                to="/"
+                                to="/compagnies"
                                 className="relative block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:text-purple-600 hover:bg-gray-50 transition-all duration-300 group overflow-hidden"
                             >
                                 <span className="relative z-10 flex items-center">
