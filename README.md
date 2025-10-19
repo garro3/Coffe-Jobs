@@ -1,4 +1,4 @@
-# Job Board Application 
+# Job Board Application
 
 Une application web complète de gestion d'offres d'emploi développée avec React et Node.js.
 
@@ -8,7 +8,7 @@ Une application web complète de gestion d'offres d'emploi développée avec Rea
 - [Technologies utilisées](#technologies-utilisées)
 - [Fonctionnalités](#fonctionnalités)
 - [Architecture](#architecture)
-- [Installation](#installation)
+- [Installation](#installation) - _comptes utilisateurs ici_
 - [Configuration](#configuration)
 - [Utilisation](#utilisation)
 - [API Endpoints](#api-endpoints)
@@ -24,6 +24,7 @@ Job Board est une plateforme permettant aux entreprises de publier des offres d'
 ## 🛠 Technologies utilisées
 
 ### Frontend
+
 - **React 19** - Bibliothèque JavaScript pour l'interface utilisateur
 - **Vite** - Outil de build rapide
 - **Tailwind CSS** - Framework CSS utilitaire
@@ -31,6 +32,7 @@ Job Board est une plateforme permettant aux entreprises de publier des offres d'
 - **ESLint** - Linter pour la qualité du code
 
 ### Backend
+
 - **Node.js** - Runtime JavaScript
 - **Express.js** - Framework web
 - **Sequelize** - ORM pour MySQL
@@ -44,26 +46,30 @@ Job Board est une plateforme permettant aux entreprises de publier des offres d'
 ## Fonctionnalités
 
 ### Pour les entreprises
--  Créer et publier des offres d'emploi
--  Gérer les informations de l'entreprise (profil complet avec description, SIRET, localisation)
--  Consulter les candidatures reçues
--  Modifier/supprimer les offres
--  Interface de profil entreprise moderne et professionnelle
+
+- Créer et publier des offres d'emploi
+- Gérer les informations de l'entreprise (profil complet avec description, SIRET, localisation)
+- Consulter les candidatures reçues
+- Modifier/supprimer les offres
+- Interface de profil entreprise moderne et professionnelle
+- Système d'entreprise partenaire
 
 ### Pour les candidats
--  Parcourir les offres d'emploi
--  Rechercher par critères (titre, localisation, entreprise)
--  Postuler aux offres avec un message personnalisé
--  Gérer son profil utilisateur
+
+- Parcourir les offres d'emploi
+- Rechercher par critères (titre, localisation, entreprise)
+- Postuler aux offres avec un message personnalisé
+- Gérer son profil utilisateur
 
 ### Fonctionnalités générales
--  Interface responsive avec Tailwind CSS
--  API RESTful avec messages d'erreur professionnels en anglais
--  Système d'authentification avec JWT et cookies
--  Relations entre entités (entreprises, emplois, utilisateurs, candidatures)
--  Gestion d'erreurs robuste et standardisée
--  Upload d'images de profil
--  Système d'approbation des entreprises
+
+- Interface responsive avec Tailwind CSS
+- API RESTful avec messages d'erreur professionnels
+- Système d'authentification avec JWT et cookies
+- Relations entre entités (entreprises, emplois, utilisateurs, candidatures)
+- Gestion d'erreurs robuste et standardisée
+- Upload d'images de profil
+- Système d'approbation des entreprises
 
 ## Architecture
 
@@ -79,23 +85,27 @@ jobboard/
 ## Installation
 
 ### Prérequis
+
 - Node.js (v16 ou supérieur)
 - MySQL (v8 ou supérieur)
 - npm ou yarn
 
 ### 1. Cloner le repository
+
 ```bash
 git clone https://github.com/EpitechMscProPromo2028/T-WEB-501-NAN_1.git
 cd T-WEB-501-NAN_1
 ```
 
 ### 2. Installation du backend
+
 ```bash
 cd backend
 npm install
 ```
 
 ### 3. Installation du frontend
+
 ```bash
 cd ../frontend
 npm install
@@ -104,40 +114,55 @@ npm install
 ## ⚙️ Configuration
 
 ### Base de données
-1. Créer une base de données MySQL nommée `jobboard4`
+
+1. Créer une base de données MySQL nommée `jobboard`
 2. Importer le schéma depuis `database/Untitled.sql`
 3. Configurer les paramètres de connexion dans `backend/app/config/db.config.js`
 
 ### Variables d'environnement
-Créer un fichier `.env` dans le dossier backend :
+
+Fichier `.env` dans le dossier backend :
+
 ```env
-DB_HOST=localhost
-DB_USER=mysql
-DB_PASSWORD=your_password
-DB_NAME=jobboard
-PORT=4000
-JWT_TOKEN=your_secret_jwt_key
+MYSQL_USER=<user>
+MYSQL_PASSWORD=<password>
+MYSQL_TABLE=<table>
+JWT_TOKEN=<une clé bien forte>
 ```
+
+-> à toi de choisir les noms mathis
+
+## Comptes Utilisateurs / Candidats / Admin
+
+Tous les mots de passe sont : 225566 (pour que tu puisses tester)
+Email admin : admin@joboard.com
+Email candidat (au hasard) : marie.dupont@email.com
+Email entreprise (au hasard) : jobs@greentech.fr
+
+Il y a déjà différents jobs ect... de postés pour que tu puisses tester
 
 ## Utilisation
 
 ### Démarrer le backend
+
 ```bash
 cd backend
 node server.js
 ```
-Le serveur sera accessible sur `http://localhost:4000`
 
 ### Démarrer le frontend
+
 ```bash
 cd frontend
 npm run dev
 ```
-L'application sera accessible sur `http://localhost:5173`
+
+Accessible sur `http://localhost:5173`
 
 ## API Endpoints
 
 ### Jobs
+
 - `GET /api/jobs` - Récupérer tous les emplois
 - `GET /api/jobs/:id` - Récupérer un emploi par ID
 - `POST /api/jobs` - Créer un nouvel emploi
@@ -145,6 +170,7 @@ L'application sera accessible sur `http://localhost:5173`
 - `DELETE /api/jobs/:id` - Supprimer un emploi
 
 ### Companies
+
 - `GET /api/compagnies` - Récupérer toutes les entreprises
 - `GET /api/compagnies/:id` - Récupérer une entreprise par ID avec ses jobs
 - `POST /api/compagnies` - Créer une nouvelle entreprise
@@ -153,10 +179,11 @@ L'application sera accessible sur `http://localhost:5173`
 - `DELETE /api/compagnies/:id` - Supprimer une entreprise et ses données liées
 
 ### Users
+
 - `GET /api/users` - Récupérer tous les utilisateurs (protégé)
 - `GET /api/users/:id` - Récupérer un utilisateur par ID (protégé, admin uniquement)
 - `POST /api/users` - Créer un nouvel utilisateur
-- `POST /api/users/login` - Connexion utilisateur
+- `POST /api/users/login` - Connexion utilisateur (plus utilisée, ne comporte pas de faille bien sûr)
 - `POST /api/users/unified-login` - Connexion unifiée (user ou company)
 - `POST /api/users/logout` - Déconnexion
 - `GET /api/users/checkAuth` - Vérifier la validité du token (protégé)
@@ -166,6 +193,7 @@ L'application sera accessible sur `http://localhost:5173`
 - `POST /api/users/upload-profile-image` - Upload d'image de profil (protégé)
 
 ### Applications
+
 - `GET /api/applications` - Récupérer toutes les candidatures avec informations associées
 - `GET /api/applications/:id` - Récupérer une candidature par ID avec user et job
 - `GET /api/applications/user/:userId` - Récupérer les candidatures d'un utilisateur
@@ -176,6 +204,7 @@ L'application sera accessible sur `http://localhost:5173`
 ## Base de données
 
 ### Modèle de données
+
 Le schéma de la base de données comprend 4 tables principales :
 
 - **companies** - Informations des entreprises
@@ -184,6 +213,7 @@ Le schéma de la base de données comprend 4 tables principales :
 - **applications** - Candidatures aux offres
 
 ### Relations
+
 - Une entreprise peut avoir plusieurs emplois (1:N)
 - Un utilisateur peut avoir plusieurs candidatures (1:N)
 - Un emploi peut avoir plusieurs candidatures (1:N)
@@ -255,55 +285,6 @@ jobboard/
     ├── Untitled.sql
     └── Untitled.png
 ```
-
-## Workflow Git
-
-Le projet utilise une branche principale `main` et des branches de fonctionnalités. Consultez `GIT_WORKFLOW.md` pour plus de détails sur le processus de contribution.
-
-### Branches actuelles
-- `main` - Branche principale
-
-## Contribution
-
-1. Fork le projet
-2. Créer une branche pour votre fonctionnalité (`git checkout -b feature/AmazingFeature`)
-3. Commit vos changements (`git commit -m 'Add some AmazingFeature'`)
-4. Push vers la branche (`git push origin feature/AmazingFeature`)
-5. Ouvrir une Pull Request
-
-## Notes de développement
-
-### Scripts disponibles
-
-#### Frontend
-- `npm run dev` - Démarrer le serveur de développement
-- `npm run build` - Construire l'application pour la production
-- `npm run lint` - Vérifier la qualité du code
-- `npm run preview` - Prévisualiser la build de production
-
-#### Backend
-- `node server.js` - Démarrer le serveur
-
-### Ports par défaut
-- Frontend: `http://localhost:5173`
-- Backend: `http://localhost:4000`
-- Base de données: `localhost:3306`
-
-## Améliorations récentes
-
-- ✅ Messages d'erreur standardisés en anglais professionnel
-- ✅ Système d'authentification JWT implémenté
-- ✅ Middleware de vérification des rôles
-- ✅ Upload d'images de profil
-- ✅ Interface de profil entreprise moderne
-- ✅ Gestion des cookies sécurisée
-
-## Fonctionnalités à venir
-
-
-## Licence
-
-Ce projet est développé dans le cadre d'un projet étudiant à Epitech.
 
 ---
 
