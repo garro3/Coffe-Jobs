@@ -1,23 +1,23 @@
-import React, { useEffect, useState } from "react";
-import axios from "axios";
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
 import {
   updateJob,
   createJob,
   getAllJobs,
   getCompanyById,
   getInfos,
-} from "../../services/api";
+} from '../../services/api';
 
 const CompanyJobs = () => {
-  // ==================== ÉTATS ====================
-  // États pour le formulaire de création de job
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [salary, setSalary] = useState("");
-  const [location, setLocation] = useState("");
-  const [message, setMessage] = useState("");
+  // ==================== STATES ====================
+  // States for job creation form
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+  const [salary, setSalary] = useState('');
+  const [location, setLocation] = useState('');
+  const [message, setMessage] = useState('');
 
-  // États pour les données
+  // States for data
   const [companyId, setCompanyId] = useState(null);
   const [jobs, setJobs] = useState([]);
   const [company, setCompany] = useState([]);
@@ -25,21 +25,21 @@ const CompanyJobs = () => {
   const [isEditing, setIsEditing] = useState(false);
   const [editingJobId, setEditingJobId] = useState(null);
 
-  // ==================== FONCTIONS ====================
-  // Fonction pour récupérer l'ID de la société
+  // ==================== FUNCTIONS ====================
+  // Function to get company ID
   const getCompanyId = async () => {
     try {
       const companyID = await axios.get(
-        "http://localhost:4000/api/users/getInfos"
+        'http://localhost:4000/api/users/getInfos'
       );
       console.log(companyID.data.data.id);
       setCompanyId(companyID.data.data.id);
     } catch (error) {
-      console.error("Erreur lors de la récupération de l'ID:", error);
+      console.error('Error retrieving ID:', error);
     }
   };
 
-  // Fonction pour charger toutes les données
+  // Function to load all data
   const fetchData = async () => {
     try {
       const [jobsData, getInfo] = await Promise.all([getAllJobs(), getInfos()]);
@@ -50,11 +50,11 @@ const CompanyJobs = () => {
       setCompany(companyData);
       setJobs(jobsData);
     } catch (error) {
-      console.error("Erreur lors du chargement des données:", error);
+      console.error('Error loading data:', error);
     }
   };
 
-  // Fonction pour soumettre le formulaire de création de job
+  // Function to submit job creation form
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
@@ -67,20 +67,20 @@ const CompanyJobs = () => {
       };
 
       await createJob(jobData);
-      setMessage("Job created successfully!");
+      setMessage('Job created successfully!');
 
-      // Réinitialiser le formulaire
-      setTitle("");
-      setDescription("");
-      setSalary("");
-      setLocation("");
+      // Reset form
+      setTitle('');
+      setDescription('');
+      setSalary('');
+      setLocation('');
     } catch (err) {
-      setMessage("Error creating job: " + err.message);
+      setMessage('Error creating job: ' + err.message);
     }
     await fetchData();
   };
 
-  // Fonction pour éditer un job
+  // Function to edit a job
   const handleEditJob = async (e, jobId) => {
     e.preventDefault();
     try {
@@ -93,24 +93,24 @@ const CompanyJobs = () => {
       };
 
       await updateJob(jobId, jobData);
-      setMessage("Job updated successfully!");
+      setMessage('Job updated successfully!');
 
-      // Réinitialiser le formulaire et sortir du mode édition
-      setTitle("");
-      setDescription("");
-      setSalary("");
-      setLocation("");
+      // Reset form and exit edit mode
+      setTitle('');
+      setDescription('');
+      setSalary('');
+      setLocation('');
       setIsEditing(false);
       setEditingJobId(null);
 
-      // Recharger les données pour voir les modifications
+      // Reload data to see changes
       await fetchData();
     } catch (err) {
-      setMessage("Error updating job: " + err.message);
+      setMessage('Error updating job: ' + err.message);
     }
   };
 
-  // Fonction pour initier l'édition d'un job
+  // Function to initiate job editing
   const startEditJob = (job) => {
     setTitle(job.title);
     setDescription(job.description);
@@ -118,18 +118,18 @@ const CompanyJobs = () => {
     setLocation(job.location);
     setIsEditing(true);
     setEditingJobId(job.id);
-    setMessage("");
+    setMessage('');
   };
 
-  // Fonction pour annuler l'édition
+  // Function to cancel editing
   const cancelEdit = () => {
-    setTitle("");
-    setDescription("");
-    setSalary("");
-    setLocation("");
+    setTitle('');
+    setDescription('');
+    setSalary('');
+    setLocation('');
     setIsEditing(false);
     setEditingJobId(null);
-    setMessage("");
+    setMessage('');
   };
 
   useEffect(() => {
@@ -142,15 +142,21 @@ const CompanyJobs = () => {
     <div className="min-h-screen w-full bg-gradient-to-br from-purple-100 via-zinc-50 to-blue-100 py-12">
       <div className="max-w-6xl mx-auto px-4">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Section d'affichage des jobs */}
+          {/* Jobs display section */}
           <div className="bg-white rounded-xl shadow border border-zinc-100 p-6">
-            <h1 className="text-center font-bold text-xl text-zinc-800 mb-4">Jobs List</h1>
+            <h1 className="text-center font-bold text-xl text-zinc-800 mb-4">
+              Jobs List
+            </h1>
             <div className="bg-zinc-200 h-0.5 rounded mb-4"></div>
-            
+
             {Array.isArray(company.jobs) && company.jobs.length === 0 ? (
               <div className="text-center text-zinc-500 text-sm py-8">
                 You don't have posted a job yet. <br />
-                Go to <span className="text-purple-600 font-medium">Jobs section</span> and add some job!
+                Go to{' '}
+                <span className="text-purple-600 font-medium">
+                  Jobs section
+                </span>{' '}
+                and add some job!
               </div>
             ) : (
               <div className="space-y-3 overflow-y-auto max-h-96">
@@ -162,7 +168,9 @@ const CompanyJobs = () => {
                         key={key}
                       >
                         <div className="flex justify-between items-center mb-2">
-                          <h1 className="font-bold text-lg text-zinc-800">{item?.title}</h1>
+                          <h1 className="font-bold text-lg text-zinc-800">
+                            {item?.title}
+                          </h1>
                           <button
                             onClick={() => startEditJob(item)}
                             className="bg-purple-600 text-white px-3 py-1 rounded-lg hover:bg-purple-700 text-sm transition"
@@ -180,10 +188,10 @@ const CompanyJobs = () => {
             )}
           </div>
 
-          {/* Section de création/édition de job */}
+          {/* Job creation/editing section */}
           <div className="bg-white rounded-xl shadow border border-zinc-100 p-6">
             <h3 className="text-xl font-bold text-zinc-800 mb-4 text-center">
-              {isEditing ? "Edit Job" : "Create a Job"}
+              {isEditing ? 'Edit Job' : 'Create a Job'}
             </h3>
             <div className="bg-zinc-200 h-0.5 rounded mb-6"></div>
 
@@ -193,9 +201,11 @@ const CompanyJobs = () => {
               }
               className="grid grid-cols-1 gap-4"
             >
-              {/* Champ Titre */}
+              {/* Title field */}
               <div>
-                <label className="block font-semibold text-zinc-700 mb-2">Title</label>
+                <label className="block font-semibold text-zinc-700 mb-2">
+                  Title
+                </label>
                 <input
                   type="text"
                   value={title}
@@ -205,9 +215,11 @@ const CompanyJobs = () => {
                 />
               </div>
 
-              {/* Champ Description */}
+              {/* Description field */}
               <div>
-                <label className="block font-semibold text-zinc-700 mb-2">Description</label>
+                <label className="block font-semibold text-zinc-700 mb-2">
+                  Description
+                </label>
                 <textarea
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
@@ -217,9 +229,11 @@ const CompanyJobs = () => {
                 />
               </div>
 
-              {/* Champ Salaire */}
+              {/* Salary field */}
               <div>
-                <label className="block font-semibold text-zinc-700 mb-2">Salary</label>
+                <label className="block font-semibold text-zinc-700 mb-2">
+                  Salary
+                </label>
                 <input
                   type="number"
                   value={salary}
@@ -229,9 +243,11 @@ const CompanyJobs = () => {
                 />
               </div>
 
-              {/* Champ Localisation */}
+              {/* Location field */}
               <div>
-                <label className="block font-semibold text-zinc-700 mb-2">Location</label>
+                <label className="block font-semibold text-zinc-700 mb-2">
+                  Location
+                </label>
                 <input
                   type="text"
                   value={location}
@@ -241,15 +257,15 @@ const CompanyJobs = () => {
                 />
               </div>
 
-              {/* Bouton de soumission */}
+              {/* Submit button */}
               <button
                 type="submit"
                 className="bg-purple-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-purple-700 transition mt-2"
               >
-                {isEditing ? "Update Job" : "Create Job"}
+                {isEditing ? 'Update Job' : 'Create Job'}
               </button>
 
-              {/* Bouton d'annulation en mode édition */}
+              {/* Cancel button in edit mode */}
               {isEditing && (
                 <button
                   type="button"
@@ -260,9 +276,11 @@ const CompanyJobs = () => {
                 </button>
               )}
 
-              {/* Message de retour */}
+              {/* Feedback message */}
               {message && (
-                <p className="mt-2 text-green-600 font-semibold text-center">{message}</p>
+                <p className="mt-2 text-green-600 font-semibold text-center">
+                  {message}
+                </p>
               )}
             </form>
           </div>

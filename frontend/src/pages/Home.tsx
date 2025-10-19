@@ -1,8 +1,8 @@
-import Searchbar from "../components/Searchbar";
-import { useEffect, useState } from "react";
-import axios from "axios";
-import CardCompanies from "../components/CardCompanies";
-import TutoJob from "../components/TutoJob";
+import Searchbar from '../components/Searchbar';
+import { useEffect, useState } from 'react';
+import axios from 'axios';
+import CardCompanies from '../components/CardCompanies';
+import TutoJob from '../components/TutoJob';
 
 const Home = () => {
   return (
@@ -15,7 +15,7 @@ const Home = () => {
             style={{ backgroundImage: "url('/2.jpg')" }}
           >
             <h1 className="text-6xl font-bold bg-white/75 p-4 rounded-xl">
-              Welcome to <span className="text-purple-600">CofeeJob!</span>
+              Welcome to <span className="text-purple-600">CoffeeJob!</span>
             </h1>
             <p className="text-2xl mt-5 bg-white/75 p-4 rounded-xl">
               Find a job while you drink your coffee.

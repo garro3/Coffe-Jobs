@@ -136,7 +136,7 @@ JWT_TOKEN=<une clé bien forte>
 
 Tous les mots de passe sont : 225566 (pour que tu puisses tester)
 Email admin : admin@joboard.com
-Email candidat (au hasard) : marie.dupont@email.com
+Email candidat (au hasard) : emily.johnson@email.com
 Email entreprise (au hasard) : jobs@greentech.fr
 
 Il y a déjà différents jobs ect... de postés pour que tu puisses tester

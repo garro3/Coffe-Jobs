@@ -1,6 +1,6 @@
 .env
 
-uploads/
-uploads_company/
+uploads/*
+uploads_company/*
 app/uploads
 app/uploads_company/
