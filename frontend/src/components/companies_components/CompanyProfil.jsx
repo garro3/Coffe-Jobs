@@ -97,9 +97,9 @@ const CompanyProfil = () => {
                   </div>
                 </span>
               ) : (
-                <span className="bg-yellow-400 text-white px-3 py-1 rounded-full text-xs font-semibold">
-                  <div>
-                    <svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                <span className="bg-gray-500 text-white px-3 py-1 rounded-full text-xs font-semibold">
+                  <div className="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                       <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.07144 20v-9l-4 1.125V20h4Zm0 0h7.99996m-7.99996 0V6.66667M16.0714 20v-9l1.5.4219M16.0714 20h1m-1 0V6.66667m2 1.33333-6-4-5.99996 4m4.99996 1h2m-2 3h2m7 8h.01m-.01-3v-4" />
                     </svg>
 
@@ -126,7 +126,7 @@ const CompanyProfil = () => {
               Edit Profile
             </button>
 
-            <UploadImage />
+            {/* <UploadImage /> */}
           </div>
           {/* Details */}
           <div className="flex-1 flex flex-col gap-8 justify-center">
